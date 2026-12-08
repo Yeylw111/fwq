@@ -1,6 +1,7 @@
 --[[ This file is protected by ylw ]]
-local glNF7,_EeM,BPA=string.byte,string.char,table.concat
-local b8SKn=(function()
+local aQ={}
+aQ[1],aQ[2],aQ[3]=string.byte,string.char,table.concat
+aQ[4]=(function()
 local ok,f=pcall(function() return bit32.bxor end)
 if ok and type(f)=="function" then return f end
 return function(a,b)
@@ -13,239 +14,177 @@ end
 return r
 end
 end)()
-local function b0LY(s)
+aQ[6]=function(s)
 local h=0
-for i=1,#s do h=(h*131+glNF7(s,i))%0x100000000 end
+for i=1,#s do h=(h*131+aQ[1](s,i))%0x100000000 end
 return h%0x100000000
 end
-local _QHBj={}
-do local t="XsGWqeAbDczftYVR" for i=1,#t do _QHBj[glNF7(t,i)]=i-1 end end
-local agor={}
-local function _vcA(s,k)
-local c=agor[k..":"..s]
-if c then return c end
+aQ[5]={}
+do local t="tcsfXYqGzDAbVRWe" for i=1,#t do aQ[5][aQ[1](t,i)]=i-1 end end
+aQ[7]=function(s,k,v)
 local n,o=(#s)//2,{}
-for i=1,n do o[i]=_EeM(b8SKn(_QHBj[glNF7(s,i*2-1)]*16+_QHBj[glNF7(s,i*2)],(k+i*13)%256)) end
-c=BPA(o)
-agor[k..":"..s]=c
-return c
-end
-local _pi8j={}
-local function gNlm(s,k)
-local c=_pi8j[k..":"..s]
-if c then return c end
-local n,o=(#s)//2,{}
-for i=1,n do local j=n-i+1 o[j]=_EeM((_QHBj[glNF7(s,i*2-1)]*16+_QHBj[glNF7(s,i*2)]-(k+j*7)%256)%256) end
-c=BPA(o)
-_pi8j[k..":"..s]=c
-return c
-end
-local lUOz={}
-local function _C06ce(s,k)
-local c=lUOz[k..":"..s]
-if c then return c end
-local n,o=(#s)//2,{}
-for i=1,n do local j=n-i+1 local t=b8SKn(_QHBj[glNF7(s,i*2-1)]*16+_QHBj[glNF7(s,i*2)],(k*j)%256) o[j]=_EeM((t%16)*16+(t-t%16)//16) end
-c=BPA(o)
-lUOz[k..":"..s]=c
-return c
-end
-local A7j={}
-local function BP1(s,k)
-local c=A7j[k..":"..s]
-if c then return c end
-local n,o=(#s)//2,{}
-for i=1,n do o[i]=_EeM((_QHBj[glNF7(s,i*2-1)]*16+_QHBj[glNF7(s,i*2)]+(k+i*5)%256)%256) end
-c=BPA(o)
-A7j[k..":"..s]=c
-return c
-end
-local _ZSYEC={}
-local function _dl0fX(s,k)
-local c=_ZSYEC[k..":"..s]
-if c then return c end
-local n,o=(#s)//2,{}
-for i=1,n do o[i]=_EeM(b8SKn(_QHBj[glNF7(s,i*2-1)]*16+_QHBj[glNF7(s,i*2)],(k*2+i*3)%256)) end
-c=BPA(o)
-_ZSYEC[k..":"..s]=c
-return c
-end
-local xHu0u={}
-local function _eeA(s,k)
-local c=xHu0u[k..":"..s]
-if c then return c end
-local n,o=(#s)//2,{}
-for i=1,n do local j=n-i+1 local e=_QHBj[glNF7(s,i*2-1)]*16+_QHBj[glNF7(s,i*2)] o[j]=_EeM((255-((e-(k+j*9)%256))%256)) end
-c=BPA(o)
-xHu0u[k..":"..s]=c
-return c
-end
-local _kTzv={(_C06ce("YAARXADRDAGVqGcRGAeRWGRzRWzRVbARWbWV",(0xb8)) .. _C06ce("zAzYbGsVVAAVqGzRYAGVDbVVzAzVtbbVqbVR",(0xb8)) .. _C06ce("fAGVYAqVVGARtAfVsbDzsGRzqWDfRWeRfAGR",(0xb8)) .. _C06ce("DRcbsRqGXVzAAVsARzfAXVRARVDGDR",(0xb8))),(BP1("zttXfRfbAtzXzb",(0x9b))),(gNlm("XzRARYRD",(0x7c))),(_C06ce("WebsffzWDszY",(0x8b))),(_C06ce("YVteszDAWVGARt",(0x38))),(_vcA("tttetzffzfYRYYYXAfbXeGefWeGRbqXqsf",(0x97)) .. _vcA("tccVVbzVzsDcDetVWYGDXcecGcGtWeqDXA",(0x97)) .. _vcA("tetAcsfcfYDWDsYXAqbtqbebWWAGWbXAsY",(0x97)) .. _vcA("tzcVYbzAfcDGcbzXADbAeseYGtGGWfXWGf",(0x97)) .. _vcA("ceDADbRYVDYXtftbWDGtseXsbcAWGzXcsW",(0x97))),(BP1("fXtDYqtD",(0x8f))),(_vcA("fXffztbDAfqceDGe",(0xd8))),(BP1("XbGtWXsfXqGXscssXDRY",(0x36))),(gNlm("XfRVVVVfYRYeYRzYzDzY",(0x51))),(_eeA("fVffffzVzzzqDzztDeAtAtDY",(0xc7))),(gNlm("AVefsfezeAqfGf",(0xd8))),(gNlm("tVbVetfb",(0xca)) .. gNlm("DztqbzDs",(0xca)) .. gNlm("ctDYfYbD",(0xca)) .. gNlm("tYcbcXfb",(0xca)) .. gNlm("DseR",(0xca))),(_dl0fX("zqttfDYAzAYXzt",(0xc2))),(_vcA("qWGRzDRVtXXqVV",(0x26))),(_vcA("bWsfGtWstGzszV",(0x43))),(_vcA("bDsbGqGseDeWXYARfWRfDDcDXWAA",(0x90))),(_dl0fX("DVRbctcsYzcbcDzq",(0x54))),(_dl0fX("RXVVVVcRczzbzb",(0xe8))),(_dl0fX("cYcRsAeGeVDtcX",(0xf5))),(_dl0fX("DqcDDGDbcY",(0x72))),(gNlm("qGWRGYsW",(0xba)) .. gNlm("qzWXGfGz",(0xba)) .. gNlm("qzGGGtGA",(0xba)) .. gNlm("WYWXWzWX",(0xba)) .. gNlm("GA",(0xba))),(_dl0fX("DfVstWDcVeYzcXVtYecfXtsG",(0x30))),(_C06ce("qbbGRcWVGcWXqGqXefRDbbsGsWeVsY",(0x93))),(_vcA("qGAAbVqfeVGXGXGq",(0xf4))),(gNlm("sVsz",(0x10))),(_vcA("VWcVDstfzAtz",(0xf9))),(_vcA("eXqDecWDeqbRVsfeDqtW",(0xa9)) .. _vcA("WsAVWDezqbYRVXzccVtR",(0xa9)) .. _vcA("XVAcWeeGeYsGDfffRAzD",(0xa9)) .. _vcA("XfGqqqbeXVqRDqRbfGDz",(0xa9)) .. _vcA("eGbRqzWDezbAVWfbcRXG",(0xa9))),(_eeA("sXsXsqXGXsRAVzXA",(0x41))),(_vcA("WzqbeqAs",(0x2d))),(gNlm("tAVGXRztzbRffAcsVezWbcYW",(0xe4))),(_vcA("YRtYYzDDVzYbARsWXt",(0x2c))),(_vcA("tzRVtAYWYAzDfDct",(0x7c))),(_C06ce("YqsRAzfe",(0xb5)))}
-local function _KDrOl(a,b,c)
-return (a*b+c)
-end
-local axEcrC=function(a,b)return (a*18+b)%4069 end
-local OuWXPo=function(a,b)return ((a+b)*45)%3978 end
-local Szgt=function(a,b)return (a*32+b)%1313 end
-do
-local ok3,b=pcall(function() return glNF7("A",1)==65 and _EeM(66)=="B" and BPA({"a","b"})=="ab" end)
-if ok3 and b~=true then error(0x492c) end
-end
-local wCdwL={"336b2843aff72147df97d6058a","f8b3fce8508fe9319f","3f6b2b5a216c12077","92e30308df8ac8a654e","c18e1713cba5dea0d","bf61a98602149e5e540a4c"}
-local function _x7sYU(i)
-return b0LY(wCdwL[i+1])%0x100000000
-end
-if _x7sYU(0)~=1566094925 or _x7sYU(1)~=4171456479 or _x7sYU(2)~=2695826472 or _x7sYU(3)~=2745566539 or _x7sYU(4)~=4066593950 or _x7sYU(5)~=1914100209 then error(0xbcb8) end
-local undefined=load or loadstring
-local ec48d=loadstring or load
-local _QC73v=ec48d(game:HttpGet((_kTzv[1])))()
-local bnvrr=_QC73v:CreateWindow({
-Title=(_kTzv[2]),
-Icon=(_kTzv[3]),
-Author=(_kTzv[4]),
-Folder=(_kTzv[5]),
-Background=(_kTzv[6]),
-Transparent=((not(0x1==0x0))),
-Size=UDim2 .fromOffset(((580+0x348)-0x348),(0x427c-0x40b0)),
-Transparency=(0.0*2/2),
-Theme=(_kTzv[7]),
-SideBarWidth=((200+0x27)-0x27),
-ScrollBarEnabled=(((0x1+0x0)==0x1)),
-})
-local wlNJ=bnvrr.UIElements.Main
-if _x7sYU(0)~=1566094925 then error(0x12fd) end
-if wlNJ then
-local _o7X=Instance.new((_kTzv[8]))
-_o7X.Name=(_kTzv[9])
-_o7X.Thickness=(1.5*1.0)
-_o7X.Color=Color3 .fromRGB(((60+0x67)-0x67),(0x333-0x29d),((255+0x379)-0x379))
-_o7X.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-local _qxz4A=Instance.new((_kTzv[10]))
-if(((_KDrOl(809,1493,3)%45)==0x22))then end
-_qxz4A.Name=(_kTzv[11])
-if _x7sYU(1)~=4171456479 then error(0x6b8a) end
-_qxz4A.Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x330-0x330),Color3 .fromRGB((0x21a-0x152),(0x92e//0xa),((255+0x3c)-0x3c))),
-ColorSequenceKeypoint.new((0.3*1.0),Color3 .fromRGB((0x3c0-0x348),((190+0x12e)-0x12e),(0x3ee-0x2ef))),
-ColorSequenceKeypoint.new((0.6*1.0),Color3 .fromRGB((0x5f0-0x5c8),(0x618//0xc),(0x8f7-0x7f8))),
-ColorSequenceKeypoint.new((0.8+0x0),Color3 .fromRGB((0x9*0x2+0x2),((70+0x19d)-0x19d),(0x5b*0x2+0x12))),
-ColorSequenceKeypoint.new((0x2e5-0x2e4),Color3 .fromRGB(((8+0x2ad)-0x2ad),(0x26c-0x258),(0x12*0x2+0x18)))
-})
-_qxz4A.Enabled=((0x0==0x0))
-_qxz4A.Offset=Vector2 .new((0x0-0x0),(0x0-0x0))
-if(((_KDrOl(720,3802,2)%80)==0x3f))then local siw=0 siw=siw+1 end
-_o7X.Parent=wlNJ
-if(((_KDrOl(283,255,3)%24)==0x17))then local RquT=0 RquT=RquT+1 end
-_qxz4A.Parent=_o7X
-task.spawn(function()
-local z9Dm=(0x92-0x6a)
-while wlNJ and wlNJ.Parent do
-task.wait((0.01*1.0))
-_qxz4A.Rotation=(_qxz4A.Rotation+z9Dm*(0.1*2/2))%(0x2fb-0x193)
-end
-end)
-end
-if _x7sYU(2)~=2695826472 then error(0x1092) end
-bnvrr:EditOpenButton({
-Title=(_kTzv[12]),
-Icon="",
-CornerRadius=UDim.new(((0+0x37a)-0x37a),(0x100//0x10)),
-StrokeThickness=(0x297-0x295),
-Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x20d-0x20d),Color3 .fromRGB((0x3c9-0x301),((235+0x2b3)-0x2b3),(0x20df-0x1fe0))),
-ColorSequenceKeypoint.new((0.45*1.0),Color3 .fromRGB((0x26*0x2+0xe),(0x4e*0x2+0xe),(0x8f7//0x9))),
-ColorSequenceKeypoint.new((0.75*2/2),Color3 .fromRGB((0x21c-0x1fe),(0x9e2-0x974),(0x50*0x2+0x5f))),
-ColorSequenceKeypoint.new((0x311-0x310),Color3 .fromRGB((0x97-0x8d),(0x14a//0xb),(0x17d-0x12d)))
-}),
-Draggable=(((0x1+0x0)==0x1)),
-})
-bnvrr:Tag({
-Title=(_kTzv[13]),
-Color=Color3 .fromHex((_kTzv[14]))
-})
-bnvrr:Tag({
-Title=(_kTzv[15]),
-Color=Color3 .fromHex((_kTzv[16]))
-})
-bnvrr:Tag({
-Title=(_kTzv[17])..os.date((_kTzv[18])),
-Color=Color3 .fromHex((_kTzv[19]))
-})
-if _x7sYU(3)~=2745566539 then error(0xdeba) end
-local _D6K=bnvrr:Tab({
-Title=(_kTzv[20]),
-Icon=(_kTzv[21]),
-})
-local _kjacJ,QXaZ
-do
-local _FdGc2
-local Tij0=31741
-while Tij0~=22144 do
-if Tij0==31741 then
-_FdGc2=game:GetService((_kTzv[22]))
-Tij0=30254
-elseif Tij0==30254 then
-_kjacJ=_FdGc2 .Packets.Packet.RemoteEvent
-Tij0=29286
-elseif Tij0==29286 then
-QXaZ=((0x0==0x1))
-Tij0=22144
+if v==1 then
+for i=1,n do o[i]=aQ[2](aQ[4](aQ[5][aQ[1](s,i*2-1)]*16+aQ[5][aQ[1](s,i*2)],(k+i*13)%256)) end
+elseif v==2 then
+for i=1,n do local j=n-i+1 o[j]=aQ[2]((aQ[5][aQ[1](s,i*2-1)]*16+aQ[5][aQ[1](s,i*2)]-(k+j*7)%256)%256) end
+elseif v==3 then
+for i=1,n do local j=n-i+1 local t=aQ[4](aQ[5][aQ[1](s,i*2-1)]*16+aQ[5][aQ[1](s,i*2)],(k*j)%256) o[j]=aQ[2]((t%16)*16+(t-t%16)//16) end
+elseif v==4 then
+for i=1,n do o[i]=aQ[2]((aQ[5][aQ[1](s,i*2-1)]*16+aQ[5][aQ[1](s,i*2)]+(k+i*5)%256)%256) end
+elseif v==5 then
+for i=1,n do o[i]=aQ[2](aQ[4](aQ[5][aQ[1](s,i*2-1)]*16+aQ[5][aQ[1](s,i*2)],(k*2+i*3)%256)) end
 else
-Tij0=22144
+for i=1,n do local j=n-i+1 local e=aQ[5][aQ[1](s,i*2-1)]*16+aQ[5][aQ[1](s,i*2)] o[j]=aQ[2]((255-((e-(k+j*9)%256))%256)) end
 end
+return aQ[3](o)
 end
+aQ[8]={((aQ[7]("YGfqfcfzfzGXGWGbsYfbsAXWtXtecRtXcAct",(0x1e),5)) .. (aQ[7]("XAfcstfAszscfestfsfXsDXWtttDtXXffqcG",(0x1e),5)) .. (aQ[7]("XqsWfsGDGAGeGWGDGzszfztqctXDtctDtWcq",(0x1e),5)) .. (aQ[7]("XVqRszsDssstGWfDfqffffXWcGcWcR",(0x1e),5))),((aQ[7]("fbszWzsGsfczez",(0xa5),2))),((aQ[7]("WWesRbRt",(0x3d),6))),((aQ[7]("ReecDfWGRYRb",(0x7e),4))),((aQ[7]("bYVDVzVtGYADbt",(0x92),4))),((aQ[7]("WXWRRsVfbfeGeYVzDfqzGAGfYRYGqVsVfftXYDRAeYWX",(0x7f),1)) .. (aQ[7]("WtWWDGzsecWsbtzWDYqWscqDXDXsqRfRfDtetYAVezez",(0x7f),1)) .. (aQ[7]("WReRRYDVARAVbfzDRbqzqfGAXeYtcRsbffcWczWeeeeV",(0x7f),1)) .. (aQ[7]("WzVqDGzXeDebWARsVRfDfAsWcbtGGbqcsVtGcc",(0x7f),1))),((aQ[7]("zsVtzVtD",(0x4d),3))),((aQ[7]("ffsssGXffVfXsbst",(0x1d),4))),((aQ[7]("WGVXRWVbWsVtVYRYRqAY",(0xd1),5))),((aQ[7]("fGeWDqeWYqAWXGGVsXtR",(0x58),3))),((aQ[7]("stcftftteXWAeXVsRDWsRsAc",(0x58),2))),((aQ[7]("GfsDftttYfRDWz",(0x32),1))),((aQ[7]("cDsqVGDVtX",(0x6a),3)) .. (aQ[7]("XVRsGXzAXt",(0x6a),3)) .. (aQ[7]("DDsfYtbezt",(0x6a),3)) .. (aQ[7]("AXfVcX",(0x6a),3))),((aQ[7]("bqYqsVAzXAtszc",(0xb3),3))),((aQ[7]("YfXDtDtfbDsqcV",(0x84),6))),((aQ[7]("tfsccVcGcseGes",(0x1b),4))),((aQ[7]("RWbczsVeqWqRVcqRzGbYYWGqeGRz",(0x2),4))),((aQ[7]("tffstceXfGesWYce",(0x1d),4))),((aQ[7]("eXtXeWtYtseReY",(0x2a),4))),((aQ[7]("fRfYzsRtsqeWeX",(0x40),1))),((aQ[7]("eRtbsbcDAD",(0x9f),3))),((aQ[7]("tctecYtVtXeD",(0x4c),4)) .. (aQ[7]("ctcWtAtXWWtA",(0x4c),4)) .. (aQ[7]("cWcVtqtGtt",(0x4c),4))),((aQ[7]("ctctAeRRWWDXVzRRGDAbVYYb",(0x3b),6))),((aQ[7]("RzGsDtVqqqGebGYAYWAbXYqqDVfqYG",(0xb),4))),((aQ[7]("DcDcDYzfzsGGqbzG",(0xc2),6))),((aQ[7]("eqXb",(0x7b),3))),((aQ[7]("XGseRVczsfVs",(0x9f),6))),((aQ[7]("qfDYbsXzzRGAftzXXYcYqzYReD",(0xd7),6)) .. (aQ[7]("qqzbAAXbGRqqfczVXbcqVDfbYz",(0xd7),6)) .. (aQ[7]("DeYVbDGzXfGqzcsYXqGGtDfWYt",(0xd7),6)) .. (aQ[7]("ctAezcfGDXYVcWqtfYtXfW",(0xd7),6))),((aQ[7]("RYVYbcbfAXDeDbqe",(0x25),2))),((aQ[7]("GezszYzz",(0x3e),5))),((aQ[7]("fzVezqXXYzzAqsXXAWYWztGs",(0xfc),3))),((aQ[7]("ztstcDGftRsWqXeWce",(0x61),4))),((aQ[7]("VzbzAXAqDGDszWqs",(0x18),2))),((aQ[7]("YsXbXXfR",(0x36),2)))}
+do
+local ok3,b=pcall(function() return aQ[1]("A",1)==65 and aQ[2](66)=="B" and aQ[3]({"a","b"})=="ab" end)
+if ok3 and b~=true then error(0x3105) end
 end
-if(((_KDrOl(2635,1773,5)%16)==0xe))then end
-_D6K:Toggle({
-Title=(_kTzv[23]),
-Desc=(_kTzv[24]),
-Type=(_kTzv[25]),
-Default=((2<1)),
-Callback=function(YnZ1h)
-QXaZ=YnZ1h
-if YnZ1h then
+aQ[10]={"e7043ba76116ac79","85b337b83ed59c468aa553dd66c","117435634cb230bd","7634cde7f4b91f15406","d894511fb200"}
+if aQ[6](aQ[10][1])~=2245355535 or aQ[6](aQ[10][2])~=1823530957 or aQ[6](aQ[10][3])~=2227028602 or aQ[6](aQ[10][4])~=1130384717 or aQ[6](aQ[10][5])~=1163904692 then error(0x30a8) end
+aQ[11]=loadstring or load
+local dIDkH=(aQ[11])(game:HttpGet((aQ[8][1])))()
+if(((1161*2815+1)%77)==0x22)then end
+local PG0Z=dIDkH:CreateWindow({
+Title=(aQ[8][2]),
+Icon=(aQ[8][3]),
+Author=(aQ[8][4]),
+Folder=(aQ[8][5]),
+Background=(aQ[8][6]),
+Transparent=((0x0==0x0)),
+Size=UDim2.fromOffset((0x27*0xe+0x22),(0x219-0x4d)),
+Transparency=(0.0*1.0),
+Theme=(aQ[8][7]),
+SideBarWidth=(0x1a*0x7+0x12),
+ScrollBarEnabled=((1<2)),
+})
+local j8rH=PG0Z.UIElements.Main
+if j8rH then
+local _w0W=Instance.new((aQ[8][8]))
+if(((2292*4075+6)%22)==0x10)then end
+_w0W.Name=(aQ[8][9])
+if aQ[6](aQ[10][1])~=2245355535 then error(0x5d2c) end
+_w0W.Thickness=(1.5+0x0)
+if(((653*2826+6)%17)>=0x11)then end
+_w0W.Color=Color3.fromRGB(((60+0x68)-0x68),((150+0x21e)-0x21e),(0x5d*0x2+0x45))
+_w0W.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+local iAH=Instance.new((aQ[8][10]))
+iAH.Name=(aQ[8][11])
+if aQ[6](aQ[10][2])~=1823530957 then error(0x3953) end
+iAH.Color=ColorSequence.new({
+ColorSequenceKeypoint.new((0x1d6-0x1d6),Color3.fromRGB((0x19*0x2+0x96),(0x2c1-0x1d6),(0x47*0x2+0x71))),
+ColorSequenceKeypoint.new((0.3+0x1-0x1),Color3.fromRGB((0xf8-0x80),(0x193c-0x187e),(0x5b*0x2+0x49))),
+ColorSequenceKeypoint.new((0.6*1.0),Color3.fromRGB((0x224-0x1fc),(0x23*0x2+0x3c),(0x31*0x2+0x9d))),
+ColorSequenceKeypoint.new((0.8*1.0),Color3.fromRGB((0x13*0x1+0x1),(0x14*0x3+0xa),(0x14*0xa+0x0))),
+ColorSequenceKeypoint.new((0x19-0x18),Color3.fromRGB((0xbc-0xb4),(0x258-0x244),(0xa*0x6+0x0)))
+})
+if(((3611*4073+6)%84)==0x16)then end
+iAH.Enabled=(((0x1+0x0)==0x1))
+if aQ[6](aQ[10][3])~=2227028602 then error(0x3b50) end
+iAH.Offset=Vector2.new((0x2b4-0x2b4),(0x0-0x0))
+_w0W.Parent=j8rH
+if aQ[6](aQ[10][4])~=1130384717 then error(0x70e6) end
+iAH.Parent=_w0W
 task.spawn(function()
-while QXaZ do
-_kjacJ:FireServer(buffer.fromstring((_kTzv[26])))
-task.wait((0.0001+0x0))
+local wKCC=(0x10b-0xe3)
+while j8rH and j8rH.Parent do
+task.wait((0.01+0x0))
+iAH.Rotation=(iAH.Rotation+wKCC*(0.1*1.0))%(0x6f*0x2+0x8a)
+end
+end)
+end
+PG0Z:EditOpenButton({
+Title=(aQ[8][12]),
+Icon="",
+CornerRadius=UDim.new(((0+0xc3)-0xc3),(0xe0-0xd0)),
+StrokeThickness=(0xa6-0xa4),
+Color=ColorSequence.new({
+ColorSequenceKeypoint.new(((0+0x296)-0x296),Color3.fromRGB(((200+0x74)-0x74),(0x2c7-0x1dc),(0x7f*0x2+0x1))),
+ColorSequenceKeypoint.new((0.45*1.0),Color3.fromRGB((0x5fa-0x5a0),(0xbf4-0xb4a),((255+0x312)-0x312))),
+ColorSequenceKeypoint.new((0.75*1.0),Color3.fromRGB((0x4*0x2+0x16),(0x20*0x2+0x2e),((255+0x278)-0x278))),
+ColorSequenceKeypoint.new((0x21-0x20),Color3.fromRGB((0x5*0x2+0x0),(0x1f8-0x1da),((80+0x15)-0x15)))
+}),
+Draggable=((1<2)),
+})
+PG0Z:Tag({
+Title=(aQ[8][13]),
+Color=Color3.fromHex((aQ[8][14]))
+})
+PG0Z:Tag({
+Title=(aQ[8][15]),
+Color=Color3.fromHex((aQ[8][16]))
+})
+if(((2819*1277+6)%82)>=0x52)then end
+PG0Z:Tag({
+Title=(aQ[8][17])..os.date((aQ[8][18])),
+Color=Color3.fromHex((aQ[8][19]))
+})
+if aQ[6](aQ[10][5])~=1163904692 then error(0xc57b) end
+local VS5KE=PG0Z:Tab({
+Title=(aQ[8][20]),
+Icon=(aQ[8][21]),
+})
+if aQ[6](aQ[10][1])~=2245355535 then error(0x2c89) end
+local zBiZ=game:GetService((aQ[8][22]))
+if(((2425*2892+5)%77)>=0x4d)then end
+local fbZ=zBiZ.Packets.Packet.RemoteEvent
+if(((1515*3999+6)%96)==0x50)then end
+local EInqv=((not(0x0==0x0)))
+if(((2920*3886+6)%41)>=0x29)then end
+VS5KE:Toggle({
+Title=(aQ[8][23]),
+Desc=(aQ[8][24]),
+Type=(aQ[8][25]),
+Default=((not(0x0==0x0))),
+Callback=function(bMKNq)
+EInqv=bMKNq
+if bMKNq then
+task.spawn(function()
+while EInqv do
+fbZ:FireServer(buffer.fromstring((aQ[8][26])))
+task.wait((0.0001+0x1-0x1))
 end
 end)
 end
 end
 })
-if(((_KDrOl(703,656,2)%54)==0x25))then local wKUF=0 wKUF=wKUF+1 end
-local FeY=((0x0==0x1))
-_D6K:Toggle({
-Title=(_kTzv[27]),
-Desc=(_kTzv[28]),
-Type=(_kTzv[29]),
+if(((1780*4041+4)%94)==0x52)then end
+local KhNG=(((0x1-0x1)==0x2))
+if(((3568*2232+5)%84)==0xf)then end
+VS5KE:Toggle({
+Title=(aQ[8][27]),
+Desc=(aQ[8][28]),
+Type=(aQ[8][29]),
 Default=((2<1)),
-Callback=function(_LK9)
-FeY=_LK9
-if _LK9 then
+Callback=function(oNtCZ)
+KhNG=oNtCZ
+if oNtCZ then
 task.spawn(function()
-while FeY do
-_kjacJ:FireServer(buffer.fromstring((_kTzv[30])))
+while KhNG do
+fbZ:FireServer(buffer.fromstring((aQ[8][30])))
 task.wait((1e-15*1.0))
 end
 end)
 end
 end
 })
-if(((_KDrOl(3228,723,6)%66)==0x14))then local _vRQ=0 _vRQ=_vRQ+1 end
-local _Aw7zL=(((0x1-0x1)==0x2))
-_D6K:Toggle({
-Title=(_kTzv[31]),
-Desc=(_kTzv[32]),
-Type=(_kTzv[33]),
-Default=(((1+1)==0x1)),
-Callback=function(J09By)
-_Aw7zL=J09By
-if J09By then
+local _npi=((not(0x0==0x0)))
+if aQ[6](aQ[10][2])~=1823530957 then error(0x7e3a) end
+VS5KE:Toggle({
+Title=(aQ[8][31]),
+Desc=(aQ[8][32]),
+Type=(aQ[8][33]),
+Default=(((0x1-0x1)==0x2)),
+Callback=function(_eEe)
+_npi=_eEe
+if _eEe then
 task.spawn(function()
-while _Aw7zL do
-_kjacJ:FireServer(buffer.fromstring((_kTzv[34])))
-task.wait((0.5*2/2))
+while _npi do
+fbZ:FireServer(buffer.fromstring((aQ[8][34])))
+task.wait((0.5+0x0))
 end
 end)
 end
