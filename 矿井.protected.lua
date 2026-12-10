@@ -1,7 +1,7 @@
 --[[ This file is protected by ylw ]]
-local Lm9={}
-Lm9[1],Lm9[2],Lm9[3]=string.byte,string.char,table.concat
-Lm9[4]=(function()
+local IT={}
+IT[1],IT[2],IT[3]=string.byte,string.char,table.concat
+IT[4]=(function()
 local ok,f=pcall(function() return bit32.bxor end)
 if ok and type(f)=="function" then return f end
 return function(a,b)
@@ -14,170 +14,176 @@ end
 return r
 end
 end)()
-Lm9[6]=function(s)
+IT[6]=function(s)
 local h=0
-for i=1,#s do h=(h*131+Lm9[1](s,i))%0x100000000 end
+for i=1,#s do h=(h*131+IT[1](s,i))%0x100000000 end
 return h%0x100000000
 end
-Lm9[5]={}
-do local t="tfYcADWGqeXzRVsb" for i=1,#t do Lm9[5][Lm9[1](t,i)]=i-1 end end
-Lm9[7]=function(s,k,v)
+IT[5]={}
+do local t="ebtVYGRDAcqXzsfW" for i=1,#t do IT[5][IT[1](t,i)]=i-1 end end
+IT[7]=function(s,k,v)
 local n,o=(#s)//2,{}
 if v==1 then
-for i=1,n do o[i]=Lm9[2](Lm9[4](Lm9[5][Lm9[1](s,i*2-1)]*16+Lm9[5][Lm9[1](s,i*2)],(k+i*13)%256)) end
+for i=1,n do o[i]=IT[2](IT[4](IT[5][IT[1](s,i*2-1)]*16+IT[5][IT[1](s,i*2)],(k+i*13)%256)) end
 elseif v==2 then
-for i=1,n do local j=n-i+1 o[j]=Lm9[2]((Lm9[5][Lm9[1](s,i*2-1)]*16+Lm9[5][Lm9[1](s,i*2)]-(k+j*7)%256)%256) end
+for i=1,n do local j=n-i+1 o[j]=IT[2]((IT[5][IT[1](s,i*2-1)]*16+IT[5][IT[1](s,i*2)]-(k+j*7)%256)%256) end
 elseif v==3 then
-for i=1,n do local j=n-i+1 local t=Lm9[4](Lm9[5][Lm9[1](s,i*2-1)]*16+Lm9[5][Lm9[1](s,i*2)],(k*j)%256) o[j]=Lm9[2]((t%16)*16+(t-t%16)//16) end
+for i=1,n do local j=n-i+1 local t=IT[4](IT[5][IT[1](s,i*2-1)]*16+IT[5][IT[1](s,i*2)],(k*j)%256) o[j]=IT[2]((t%16)*16+(t-t%16)//16) end
 elseif v==4 then
-for i=1,n do o[i]=Lm9[2]((Lm9[5][Lm9[1](s,i*2-1)]*16+Lm9[5][Lm9[1](s,i*2)]+(k+i*5)%256)%256) end
+for i=1,n do o[i]=IT[2]((IT[5][IT[1](s,i*2-1)]*16+IT[5][IT[1](s,i*2)]+(k+i*5)%256)%256) end
 elseif v==5 then
-for i=1,n do o[i]=Lm9[2](Lm9[4](Lm9[5][Lm9[1](s,i*2-1)]*16+Lm9[5][Lm9[1](s,i*2)],(k*2+i*3)%256)) end
+for i=1,n do o[i]=IT[2](IT[4](IT[5][IT[1](s,i*2-1)]*16+IT[5][IT[1](s,i*2)],(k*2+i*3)%256)) end
 else
-for i=1,n do local j=n-i+1 local e=Lm9[5][Lm9[1](s,i*2-1)]*16+Lm9[5][Lm9[1](s,i*2)] o[j]=Lm9[2]((255-((e-(k+j*9)%256))%256)) end
+for i=1,n do local j=n-i+1 local e=IT[5][IT[1](s,i*2-1)]*16+IT[5][IT[1](s,i*2)] o[j]=IT[2]((255-((e-(k+j*9)%256))%256)) end
 end
-return Lm9[3](o)
+return IT[3](o)
 end
-Lm9[8]={((Lm9[7]("WccYWeWADffDDAAGcGcbcYYRfeYftVfAtbbDtfsVbYstVGeGVezRRWGRGDGeXzXfeseGqA",(0x15),2)) .. (Lm9[7]("GGGAWefRDDAecXcbbXcYYWfGfRVGfAbsbAbfsVXVsXVWRsVAqXqfGRGGGtWeXqeWeRqf",(0x15),2))),((Lm9[7]("fAqfsAVsfRtXsX",(0x2e),3))),((Lm9[7]("YGYzfAte",(0x76),6))),((Lm9[7]("cfYcfcYfDDAG",(0x61),3))),((Lm9[7]("bftDtAbRzfsDsR",(0x56),4))),((Lm9[7]("RqqqRDzfXeXbWDXWqeecAeqYWVWsWqYWYffXfcDYAtAWYzfqsGfsfetWRXbGtcsbbAsYVeeXeceGRezbzRzDXY",(0x33),2)) .. (Lm9[7]("RtRtzzGYGWWqWYDVDDDYARAfcDcActYGfXAfcbcDcRcYYVYbYttstYtfbRsbbAseXqstVARDRXqDRYXRXYeb",(0x33),2))),((Lm9[7]("WAGRqqGR",(0xdb),4))),((Lm9[7]("GYWcGsAAAfDeDYDe",(0x12),5))),((Lm9[7]("eYqcGWWXDbGGDRAcAcWA",(0x9e),6))),((Lm9[7]("AqWcGtcWctcXtYfVszsW",(0x10),1))),((Lm9[7]("DDGXGsWeAWWRDWDADAAzAbDt",(0xe8),4))),((Lm9[7]("feYVYRYAVetVfA",(0x2e),4))),((Lm9[7]("WRWWfRDWcbbscsDtsD",(0xc3),6)) .. (Lm9[7]("WXGRfXAtcGttYGYWsW",(0xc3),6))),((Lm9[7]("YYtqftbWbssAbs",(0x19),6))),((Lm9[7]("ebDYWVqVDscA",(0x43),4))),((Lm9[7]("qRbAbcbsbVqsbf",(0xd6),5))),((Lm9[7]("DqcDzYRWWzeDXzDcXcesceqYAbfs",(0xfb),6))),((Lm9[7]("tsAVYAfzbWXeRGGz",(0x29),3))),((Lm9[7]("WbWzWADzAqAYYW",(0xfc),2))),((Lm9[7]("zWqqDDGfqqcG",(0x16),6))),((Lm9[7]("csAtcAcf",(0xbd),2))),((Lm9[7]("qfsGcDWDfscWDfGVAs",(0x59),1)) .. (Lm9[7]("qcbWccWXctctDfAsWV",(0x59),1))),((Lm9[7]("esqeqDGVWfGzWqWtDzcV",(0xe4),2))),((Lm9[7]("GAGeWVWDGfAGAXAYcGAD",(0x8f),6))),((Lm9[7]("AVcYcfDffcfVDqAXDqYbAsAc",(0x54),5))),((Lm9[7]("YqGRWttVAeYbbY",(0xd0),6)) .. (Lm9[7]("GbfbWDAWtDDXAY",(0xd0),6)) .. (Lm9[7]("qYAetVceAWbXAq",(0xd0),6)) .. (Lm9[7]("YqDWWAtVWAYAbA",(0xd0),6)) .. (Lm9[7]("GADstADqcR",(0xd0),6))),((Lm9[7]("DVDeDWAAYX",(0xd1),2)) .. (Lm9[7]("DqDYDXAtcz",(0xd1),2)) .. (Lm9[7]("DDDbDDDcYz",(0xd1),2)) .. (Lm9[7]("AAcb",(0xd1),2))),((Lm9[7]("RsYeRcbRcWtADXfAAbeqcYsV",(0xda),3)) .. (Lm9[7]("GbtqWtVRcWWtbXVAzRGRtYbV",(0xda),3)) .. (Lm9[7]("sReqeYqRYWctWqAWVsXeAYXV",(0xda),3)) .. (Lm9[7]("WeRcARqWefAqcAqsfqDYAR",(0xda),3))),((Lm9[7]("esezXeXzXtzDztzGzDzt",(0xdf),5))),((Lm9[7]("qzzceDefDYWzWeDsDtct",(0xc0),1))),((Lm9[7]("DbefXzAf",(0x21),6)) .. (Lm9[7]("ztDDqXeb",(0x21),6)) .. (Lm9[7]("zsXtAeGc",(0x21),6)) .. (Lm9[7]("DVGRecAY",(0x21),6)) .. (Lm9[7]("qeXt",(0x21),6))),((Lm9[7]("eqVqzeGszWRVWAXDGqAW",(0x26),6)) .. (Lm9[7]("bDefRcVVGcRAzeDzqcqD",(0x26),6)) .. (Lm9[7]("bbsVqGRsRRWVqzzDDfqW",(0x26),6)) .. (Lm9[7]("RVsAGVeRzcWYzGezAq",(0x26),6))),((Lm9[7]("qfzcXeztzWqf",(0x68),5)) .. (Lm9[7]("zYXYzRzqqReW",(0x68),5)) .. (Lm9[7]("zRXAzqzzzX",(0x68),5))),((Lm9[7]("qRWXWAGXWsWXcsGXGYWs",(0xfe),5)) .. (Lm9[7]("qqWVGGWcYAAcGqGXGsGA",(0xfe),5)) .. (Lm9[7]("eqARWtGRGRWfWcGbDGDV",(0xfe),5)) .. (Lm9[7]("ecWVWGWeWGAcGqGXGsGA",(0xfe),5)) .. (Lm9[7]("eqAGGcWVWDGXWY",(0xfe),5))),((Lm9[7]("fYfYzfVbbteWRXVbGzXVRGDV",(0x3d),6))),((Lm9[7]("bWetXssAqAeVVGeYXfRWWW",(0xed),4)) .. (Lm9[7]("zWssqRXbVbqXGWRbXtezRf",(0xed),4)) .. (Lm9[7]("zYqVseqWzAVXqAeeRsWAWq",(0xed),4)) .. (Lm9[7]("bceDqesWeezAVGGAqb",(0xed),4))),((Lm9[7]("bVVYXszYqq",(0xa3),1))),((Lm9[7]("eGXDXReb",(0xb2),4))),((Lm9[7]("ccfqtRfAfWtADeYqftsb",(0x32),5))),((Lm9[7]("zVRYRcqb",(0x40),2)) .. (Lm9[7]("RtzszVzD",(0x40),2)) .. (Lm9[7]("VtRAzVee",(0x40),2)) .. (Lm9[7]("VtRGXbeG",(0x40),2))),((Lm9[7]("fVYVcWcbtbtz",(0xa9),5)) .. (Lm9[7]("cRcRtecftsft",(0xa9),5)) .. (Lm9[7]("tDceYeYX",(0xa9),5))),((Lm9[7]("GtWcWDWb",(0xb9),6)) .. (Lm9[7]("WqGYWGDq",(0xb9),6)) .. (Lm9[7]("WqqtWWDR",(0xb9),6)) .. (Lm9[7]("GDGYDqDY",(0xb9),6)) .. (Lm9[7]("DR",(0xb9),6)))}
+IT[8]={((IT[7]("WbstzDXeXffezAsXDVRWRzeRGttXVXVYbzbYWRfVWAsAsY",(0x8c),1)) .. (IT[7]("WRzAzDqGqVqfzccDRfRVVYDbGeVXtVtXGAYDXtXWXeAGzG",(0x8c),1)) .. (IT[7]("WzzezefWqGXWARceDttbDRYcGztzReVbeAbWfsXffcstzV",(0x8c),1))),((IT[7]("XVXRfRcDAXARcR",(0xda),6))),((IT[7]("ceAbcqDf",(0xd8),1))),((IT[7]("zszXcGzbsDzc",(0x56),5))),((IT[7]("DXRAtARDRVGAVA",(0xe5),2))),((IT[7]("eqbbezeVebzVXVqffbsffYsVsXzVAqXqzbXqDDczqVXt",(0x59),4)) .. (IT[7]("efbYzczYXWXAfffAsXfYcWsszDsAAXzcXDXVXXDtqRcf",(0x59),4)) .. (IT[7]("eVebeXztWXfqfsfsqcsfsszzzszRXXXXzbzYXRqWqscq",(0x59),4)) .. (IT[7]("eRWzzczqzDXWXYXYXVqsqYqecccVcGAGztXXqW",(0x59),4))),((IT[7]("DctbVbts",(0x9d),5))),((IT[7]("VfAsWAzRWVXtzfDA",(0x2d),3))),((IT[7]("WzWXWAWYfWzDstsXzXcq",(0x51),2))),((IT[7]("sezbzzWzWeWeWfWWWVsY",(0xc1),5))),((IT[7]("qVqeqecVAWAcRWcbRqGbGbDt",(0xac),6))),((IT[7]("VAGctAffDebtRR",(0xa2),3))),((IT[7]("tWGtDzbAYsqAWtAecR",(0xbc),1)) .. (IT[7]("tzDAGGbRYGXtWeqqcA",(0xbc),1))),((IT[7]("AtAzDYDfRRDeYR",(0x1c),2))),((IT[7]("fbWWttWRzWbe",(0x22),2))),((IT[7]("zGXGYRYXGzbDeY",(0xd9),1))),((IT[7]("GADsGetVYeYbtcYGRVVbYzRqsXzY",(0x5d),5))),((IT[7]("efDDbzbbGqbDbAtY",(0x14),5))),((IT[7]("stYAbRGzWsVDfA",(0xda),3))),((IT[7]("fsVsVRqbzGRe",(0x1e),3))),((IT[7]("AqAVAVcG",(0x72),5))),((IT[7]("GRteetGtVcGb",(0x57),5)) .. (IT[7]("GYeAVDGWVADV",(0x57),5)) .. (IT[7]("GRbfteGWVtRV",(0x57),5))),((IT[7]("zbqzqAqeAYcfAXAVDfRe",(0x7),2))),((IT[7]("bRebWsWGscWVfesAsVXG",(0x5c),2))),((IT[7]("DAcAsfbcqAVfXqRqsffAAczf",(0xa0),3))),((IT[7]("GtbbRRYfWGYctssqbRWzXW",(0x9d),6)) .. (IT[7]("bXRqVbWGtbtfftVetAzAef",(0x9d),6)) .. (IT[7]("DDRbeDGXVWfzbqtAsbtAfA",(0x9d),6))),((IT[7]("qccXDbRARfRcRzRYDR",(0x7c),5)) .. (IT[7]("cWqsDGRXDGRXRqDG",(0x7c),5))),((IT[7]("eRfXeWqtYRXfXfWtDDfqtfRV",(0x54),3)) .. (IT[7]("XDzqqzAtYRsqbfVtAYefbfDV",(0x54),3)) .. (IT[7]("tYGqGfstGRAqAzqefRsXGftV",(0x54),3)) .. (IT[7]("qXeWbtWRtXqzstXRRqYfzt",(0x54),3))),((IT[7]("VfRqDRttcfqqtRetRsXc",(0x4c),3))),((IT[7]("tWeGbsbDtRbseceAfYWR",(0xb3),5))),((IT[7]("AAqbYRDXcetzGfDAef",(0xee),6)) .. (IT[7]("cGqzYGRYDXtqAtRYes",(0xee),6))),((IT[7]("ffXVfXetccsqqsDX",(0x5b),6)) .. (IT[7]("XqeXeeqtzqzzAGzG",(0x5b),6)) .. (IT[7]("fYefqqsWWYceztsz",(0x5b),6)) .. (IT[7]("eRXVbeWfcAsWssDf",(0x5b),6)) .. (IT[7]("WeeDqeXWsRAGsq",(0x5b),6))),((IT[7]("VcYqRfbeeR",(0x23),3)) .. (IT[7]("fcsqtfGebG",(0x23),3)) .. (IT[7]("XcqXcWebbR",(0x23),3)) .. (IT[7]("beGG",(0x23),3))),((IT[7]("VGtGbctGbVessVesWWeceDWqWAfzqXzYsXsXsbsbzGqDXczV",(0x39),4)) .. (IT[7]("VctztqbfffWebeefWzWRWzsAfWfWfGfGscXtsfzAzzzszD",(0x39),4))),((IT[7]("AWWVtXRXbbeeGeGRRbVcRYRe",(0x5a),1))),((IT[7]("tfzAWzbbqszfsccezRsXDDqczVGc",(0x39),6)) .. (IT[7]("sbWVbsXReffGcXXsXYAbsRXfRGcb",(0x39),6)) .. (IT[7]("estYXsszWVqtWXfXAcscscRXczqs",(0x39),6))),((IT[7]("YzVfVRVqbb",(0xbd),2))),((IT[7]("qActRsRA",(0xd9),1))),((IT[7]("YRYbbWfYtWbXbVecbVff",(0x93),2))),((IT[7]("qVAsRADVDbYVGett",(0xde),1)) .. (IT[7]("XccDRqRRYWYsYXVt",(0xde),1))),((IT[7]("ARXqbWqe",(0x24),3)) .. (IT[7]("sRWqXfzt",(0x24),3)) .. (IT[7]("sDcqXfeb",(0x24),3)) .. (IT[7]("sDYXGftb",(0x24),3))),((IT[7]("GsDDRGDY",(0x6),5)) .. (IT[7]("RRDbDYRz",(0x6),5)) .. (IT[7]("RqDRYRRz",(0x6),5)) .. (IT[7]("ReReDYDW",(0x6),5)) .. (IT[7]("Rq",(0x6),5)))}
 do
-local ok3,b=pcall(function() return Lm9[1]("A",1)==65 and Lm9[2](66)=="B" and Lm9[3]({"a","b"})=="ab" end)
-if ok3 and b~=true then error(0xf7eb) end
+local ok3,b=pcall(function() return IT[1]("A",1)==65 and IT[2](66)=="B" and IT[3]({"a","b"})=="ab" end)
+if ok3 and b~=true then error(0x6096) end
 end
-Lm9[10]={"6c48018519a69176b149543d0","58263caf103c31f28324af450","d1c4c7cc75aa3c9","7a92fb3802947efb9fd1b7eb","5a1933337171686b9c","6b339d3b3cd6a64788"}
-if Lm9[6](Lm9[10][1])~=3324016893 or Lm9[6](Lm9[10][2])~=3426137532 or Lm9[6](Lm9[10][3])~=757269761 or Lm9[6](Lm9[10][4])~=1069262467 or Lm9[6](Lm9[10][5])~=2077355724 or Lm9[6](Lm9[10][6])~=1685277380 then error(0x88c5) end
-Lm9[11]=loadstring or load
-local rPety=(Lm9[11])(game:HttpGet((Lm9[8][1])))()
-local x2gC=rPety:CreateWindow({
-Title=(Lm9[8][2]),
-Icon=(Lm9[8][3]),
-Author=(Lm9[8][4]),
-Folder=(Lm9[8][5]),
-Background=(Lm9[8][6]),
-Transparent=((not(0x1==0x0))),
-Size=UDim2.fromOffset((0x4ff-0x2bb),((460+0xf1)-0xf1)),
+IT[10]={"7b4a37d8f355b1c04f07a","4dd79a6e695e7589","c5d33c64bd22b078e6a26ac56","cf45234923eeaf27","c2e19110819df78d5876e7d8"}
+if IT[6](IT[10][1])~=3012658103 or IT[6](IT[10][2])~=847341432 or IT[6](IT[10][3])~=651677699 or IT[6](IT[10][4])~=3933778257 or IT[6](IT[10][5])~=594980755 then error(0xe345) end
+IT[11]=loadstring or load
+local CoZc=(IT[11])(game:HttpGet((IT[8][1])))()
+local _D8EM=CoZc:CreateWindow({
+Title=(IT[8][2]),
+Icon=(IT[8][3]),
+Author=(IT[8][4]),
+Folder=(IT[8][5]),
+Background=(IT[8][6]),
+Transparent=(((2-1)==0x1)),
+Size=UDim2.fromOffset(((580+0xbd)-0xbd),(0x280-0xb4)),
 Transparency=(0.0+0x0),
-Theme=(Lm9[8][7]),
-SideBarWidth=(0x15e0-0x1518),
+Theme=(IT[8][7]),
+SideBarWidth=(0x31*0x2+0x66),
 ScrollBarEnabled=((not(0x1==0x0))),
 })
-local e9rl=x2gC.UIElements.Main
-if Lm9[6](Lm9[10][1])~=3324016893 then error(0x628e) end
-if e9rl then
-local HZy=Instance.new((Lm9[8][8]))
-HZy.Name=(Lm9[8][9])
-HZy.Thickness=(1.5+0x0)
-if Lm9[6](Lm9[10][2])~=3426137532 then error(0x33f8) end
-HZy.Color=Color3.fromRGB((0x10*0x2+0x1c),(0x42*0x2+0x12),(0x474-0x375))
-HZy.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-local _SHM=Instance.new((Lm9[8][10]))
-_SHM.Name=(Lm9[8][11])
-_SHM.Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x0-0x0),Color3.fromRGB(((200+0x145)-0x145),(0x2*0x2+0xe7),(0x28*0x6+0xf))),
-ColorSequenceKeypoint.new((0.3*1.0),Color3.fromRGB((0x960-0x8e8),(0x1c*0x6+0x16),(0x17*0xb+0x2))),
-ColorSequenceKeypoint.new((0.6+0x1-0x1),Color3.fromRGB((0x358-0x330),((130+0x211)-0x211),((255+0x5d)-0x5d))),
-ColorSequenceKeypoint.new((0.8+0x1-0x1),Color3.fromRGB((0x104-0xf0),(0xa64-0xa1e),(0x3e*0x2+0x4c))),
-ColorSequenceKeypoint.new((0x65-0x64),Color3.fromRGB(((8+0x1b2)-0x1b2),(0x6*0x2+0x8),(0xf*0x2+0x1e)))
+if IT[6](IT[10][1])~=3012658103 then error(0xff22) end
+local kBH=_D8EM.UIElements.Main
+if kBH then
+local pEC=Instance.new((IT[8][8]))
+if IT[6](IT[10][2])~=847341432 then error(0x8920) end
+pEC.Name=(IT[8][9])
+pEC.Thickness=(1.5+0x0)
+pEC.Color=Color3.fromRGB((0x380-0x344),(0x41*0x2+0x14),(0x9f6-0x8f7))
+if IT[6](IT[10][3])~=651677699 then error(0x839e) end
+pEC.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+if(((790*2455+2)%15)==0x9)then end
+local ByK=Instance.new((IT[8][10]))
+ByK.Name=(IT[8][11])
+ByK.Color=ColorSequence.new({
+ColorSequenceKeypoint.new((0x308-0x308),Color3.fromRGB((0x640-0x578),((235+0x384)-0x384),(0x31*0x2+0x9d))),
+ColorSequenceKeypoint.new((0.3+0x0),Color3.fromRGB((0x9*0x2+0x66),(0x8*0x17+0x6),(0x8f7-0x7f8))),
+ColorSequenceKeypoint.new((0.6*1.0),Color3.fromRGB((0x3*0x2+0x22),(0xa*0xd+0x0),((255+0x28)-0x28))),
+ColorSequenceKeypoint.new((0.8+0x1-0x1),Color3.fromRGB(((20+0xda)-0xda),(0x15*0x2+0x1c),(0x5*0x28+0x0))),
+ColorSequenceKeypoint.new((0x1ff-0x1fe),Color3.fromRGB((0x2*0x4+0x0),(0x2b7-0x2a3),(0x924-0x8e8)))
 })
-_SHM.Enabled=((1<2))
-_SHM.Offset=Vector2.new((0x36a-0x36a),(0x209-0x209))
-if Lm9[6](Lm9[10][3])~=757269761 then error(0x1da1) end
-HZy.Parent=e9rl
-if(((1338*3293+6)%29)==0xb)then end
-_SHM.Parent=HZy
-if(((3131*1648+5)%73)>=0x49)then end
+if(((2706*2124+6)%74)==0x1f)then end
+ByK.Enabled=((not(0x1==0x0)))
+if IT[6](IT[10][4])~=3933778257 then error(0xaf32) end
+ByK.Offset=Vector2.new((0x1b4-0x1b4),(0x0-0x0))
+if(((1307*1326+4)%65)==0x24)then end
+pEC.Parent=kBH
+if(((2054*1279+4)%31)==0x1)then end
+ByK.Parent=pEC
+if(((745*1298+2)%66)==0x1)then end
 task.spawn(function()
-local Ep2=((40+0x2ef)-0x2ef)
-while e9rl and e9rl.Parent do
-task.wait((0.01+0x0))
-_SHM.Rotation=(_SHM.Rotation+Ep2*(0.1+0x0))%(0x11*0x15+0x3)
+local n2Qmh=(0x3*0x2+0x22)
+while kBH and kBH.Parent do
+task.wait((0.01+0x1-0x1))
+ByK.Rotation=(ByK.Rotation+n2Qmh*(0.1*1.0))%(0xad*0x2+0xe)
 end
 end)
 end
-x2gC:EditOpenButton({
-Title=(Lm9[8][12]),
+_D8EM:EditOpenButton({
+Title=(IT[8][12]),
 Icon="",
-CornerRadius=UDim.new((0x96-0x96),(0x90-0x80)),
-StrokeThickness=(0x2*0x1+0x0),
+CornerRadius=UDim.new((0x0-0x0),(0x189-0x179)),
+StrokeThickness=((2+0x103)-0x103),
 Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x8f-0x8f),Color3.fromRGB(((200+0x24a)-0x24a),(0x14*0xb+0xf),(0x27*0x6+0x15))),
-ColorSequenceKeypoint.new((0.45+0x0),Color3.fromRGB((0xc*0x7+0x6),(0x4b*0x2+0x14),(0x38*0x2+0x8f))),
-ColorSequenceKeypoint.new((0.75+0x0),Color3.fromRGB((0xe*0x2+0x2),(0x180-0x112),((255+0x30c)-0x30c))),
-ColorSequenceKeypoint.new((0x66-0x65),Color3.fromRGB((0x5*0x2+0x0),(0xd*0x2+0x4),((80+0x12c)-0x12c)))
+ColorSequenceKeypoint.new((0x30c-0x30c),Color3.fromRGB((0x1ce8-0x1c20),((235+0xe6)-0xe6),(0xe*0x12+0x3))),
+ColorSequenceKeypoint.new((0.45*1.0),Color3.fromRGB((0x924-0x8ca),(0x37d-0x2d3),(0x223-0x124))),
+ColorSequenceKeypoint.new((0.75+0x0),Color3.fromRGB((0x1a*0x1+0x4),(0xd*0x2+0x54),(0x7c*0x2+0x7))),
+ColorSequenceKeypoint.new((0xb-0xa),Color3.fromRGB((0xc8-0xbe),(0x1e*0x1+0x0),(0x910-0x8c0)))
 }),
-Draggable=(((0x1+0x0)==0x1)),
+Draggable=((not(0x1==0x0))),
 })
-if(((67*1743+5)%37)>=0x25)then end
-x2gC:Tag({
-Title=(Lm9[8][13]),
-Color=Color3.fromHex((Lm9[8][14]))
+if IT[6](IT[10][5])~=594980755 then error(0x15bd) end
+_D8EM:Tag({
+Title=(IT[8][13]),
+Color=Color3.fromHex((IT[8][14]))
 })
-if Lm9[6](Lm9[10][4])~=1069262467 then error(0xc83b) end
-x2gC:Tag({
-Title=(Lm9[8][15]),
-Color=Color3.fromHex((Lm9[8][16]))
+_D8EM:Tag({
+Title=(IT[8][15]),
+Color=Color3.fromHex((IT[8][16]))
 })
-x2gC:Tag({
-Title=(Lm9[8][17])..os.date((Lm9[8][18])),
-Color=Color3.fromHex((Lm9[8][19]))
+if IT[6](IT[10][1])~=3012658103 then error(0x3e37) end
+_D8EM:Tag({
+Title=(IT[8][17])..os.date((IT[8][18])),
+Color=Color3.fromHex((IT[8][19]))
 })
-local YA7=x2gC:Tab({
-Title=(Lm9[8][20]),
-Icon=(Lm9[8][21]),
+if(((697*418+1)%23)>=0x17)then end
+local Zak=_D8EM:Tab({
+Title=(IT[8][20]),
+Icon=(IT[8][21]),
 })
-if(((941*826+3)%43)==0x3)then end
-YA7:Keybind({
-Title=(Lm9[8][22]),
-Desc=(Lm9[8][23]),
-Value=(Lm9[8][24]),
-Callback=function(_Nv3L)
-x2gC:Toggle()
+Zak:Keybind({
+Title=(IT[8][22]),
+Desc=(IT[8][23]),
+Value=(IT[8][24]),
+Callback=function(_bXwKr)
+_D8EM:Toggle()
 end,
 })
-YA7:Button({
-Title=(Lm9[8][25]),
-Desc=(Lm9[8][26]),
+if IT[6](IT[10][2])~=847341432 then error(0x58eb) end
+Zak:Button({
+Title=(IT[8][25]),
+Desc=(IT[8][26]),
 Callback=function()
-local _P9aKf
-_P9aKf=hookmetamethod(game:GetService((Lm9[8][27]))[(Lm9[8][28])].Mine,(Lm9[8][29]),function(self,...)
-local _E1T={...}
-if getnamecallmethod()==(Lm9[8][30])then
-_E1T[((2+0x20e)-0x20e)]=(0x3-0x2)
+local VJv
+VJv=hookmetamethod(game:GetService((IT[8][27]))[(IT[8][28])].Mine,(IT[8][29]),function(self,...)
+local _ABr97={...}
+if getnamecallmethod()==(IT[8][30])then
+_ABr97[((2+0x31b)-0x31b)]=(0x26-0x25)
 end
-return _P9aKf(self,unpack(_E1T))
+return VJv(self,unpack(_ABr97))
 end)
 end
 })
-local beuvm=(((0x1-0x1)==0x2))
-if Lm9[6](Lm9[10][5])~=2077355724 then error(0x5948) end
-YA7:Toggle({
-Title=(Lm9[8][31]),
-Desc=(Lm9[8][32]),
-Value=(((0x1-0x1)==0x2)),
-Callback=function(_HGjn8)
-beuvm=_HGjn8
-while beuvm and task.wait()do
-for yFBOr,_e4f6V in pairs(workspace.Items:GetChildren())do
-if _e4f6V then
-local xd2xU={_e4f6V.Name}
-game:GetService((Lm9[8][33])):FindFirstChild((Lm9[8][34])).CollectItem:FireServer(unpack(xd2xU))
+if IT[6](IT[10][3])~=651677699 then error(0x4e69) end
+local _jjWf=((2<1))
+Zak:Toggle({
+Title=(IT[8][31]),
+Desc=(IT[8][32]),
+Value=(((1+1)==0x1)),
+Callback=function(Rnogp)
+_jjWf=Rnogp
+while _jjWf and task.wait()do
+for _tvPjA,BkxF6 in pairs(workspace.Items:GetChildren())do
+if BkxF6 then
+local YedsC={BkxF6.Name}
+game:GetService((IT[8][33])):FindFirstChild((IT[8][34])).CollectItem:FireServer(unpack(YedsC))
 end
 end
 end
 end
 })
-local kMd=(((1+1)==0x1))
-if(((1645*3173+5)%62)==0x11)then end
-YA7:Toggle({
-Title=(Lm9[8][35]),
-Desc=(Lm9[8][36]),
+if(((3962*1025+2)%29)>=0x1d)then end
+local Awz7=((not(0x0==0x0)))
+if IT[6](IT[10][4])~=3933778257 then error(0x5efa) end
+Zak:Toggle({
+Title=(IT[8][35]),
+Desc=(IT[8][36]),
 Value=(((1+1)==0x1)),
-Callback=function(sa6yq)
-kMd=sa6yq
-while kMd and task.wait()do
-for exG,Dpvek in pairs(workspace:GetChildren())do
-if Dpvek:IsA((Lm9[8][37]))and Dpvek:GetAttribute((Lm9[8][38]))==(Lm9[8][39])then
-game.Players.LocalPlayer.Character:FindFirstChild((Lm9[8][40])).CFrame=Dpvek:FindFirstChild((Lm9[8][41])).CFrame
-game:GetService((Lm9[8][42])).Ml.SellInventory:FireServer()
+Callback=function(_r0v)
+Awz7=_r0v
+while Awz7 and task.wait()do
+for Dtb8o,PgzL in pairs(workspace:GetChildren())do
+if PgzL:IsA((IT[8][37]))and PgzL:GetAttribute((IT[8][38]))==(IT[8][39])then
+game.Players.LocalPlayer.Character:FindFirstChild((IT[8][40])).CFrame=PgzL:FindFirstChild((IT[8][41])).CFrame
+game:GetService((IT[8][42])).Ml.SellInventory:FireServer()
 break
 end
 end

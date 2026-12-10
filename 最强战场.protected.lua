@@ -1,7 +1,7 @@
 --[[ This file is protected by ylw ]]
-local pk={}
-pk[1],pk[2],pk[3]=string.byte,string.char,table.concat
-pk[4]=(function()
+local Ao9={}
+Ao9[1],Ao9[2],Ao9[3]=string.byte,string.char,table.concat
+Ao9[4]=(function()
 local ok,f=pcall(function() return bit32.bxor end)
 if ok and type(f)=="function" then return f end
 return function(a,b)
@@ -14,427 +14,430 @@ end
 return r
 end
 end)()
-pk[6]=function(s)
+Ao9[6]=function(s)
 local h=0
-for i=1,#s do h=(h*131+pk[1](s,i))%0x100000000 end
+for i=1,#s do h=(h*131+Ao9[1](s,i))%0x100000000 end
 return h%0x100000000
 end
-pk[5]={}
-do local t="eRYGbVcfXAqszWtD" for i=1,#t do pk[5][pk[1](t,i)]=i-1 end end
-pk[7]=function(s,k,v)
+Ao9[5]={}
+do local t="zfWcVbRXGDeYAtqs" for i=1,#t do Ao9[5][Ao9[1](t,i)]=i-1 end end
+Ao9[7]=function(s,k,v)
 local n,o=(#s)//2,{}
 if v==1 then
-for i=1,n do o[i]=pk[2](pk[4](pk[5][pk[1](s,i*2-1)]*16+pk[5][pk[1](s,i*2)],(k+i*13)%256)) end
+for i=1,n do o[i]=Ao9[2](Ao9[4](Ao9[5][Ao9[1](s,i*2-1)]*16+Ao9[5][Ao9[1](s,i*2)],(k+i*13)%256)) end
 elseif v==2 then
-for i=1,n do local j=n-i+1 o[j]=pk[2]((pk[5][pk[1](s,i*2-1)]*16+pk[5][pk[1](s,i*2)]-(k+j*7)%256)%256) end
+for i=1,n do local j=n-i+1 o[j]=Ao9[2]((Ao9[5][Ao9[1](s,i*2-1)]*16+Ao9[5][Ao9[1](s,i*2)]-(k+j*7)%256)%256) end
 elseif v==3 then
-for i=1,n do local j=n-i+1 local t=pk[4](pk[5][pk[1](s,i*2-1)]*16+pk[5][pk[1](s,i*2)],(k*j)%256) o[j]=pk[2]((t%16)*16+(t-t%16)//16) end
+for i=1,n do local j=n-i+1 local t=Ao9[4](Ao9[5][Ao9[1](s,i*2-1)]*16+Ao9[5][Ao9[1](s,i*2)],(k*j)%256) o[j]=Ao9[2]((t%16)*16+(t-t%16)//16) end
 elseif v==4 then
-for i=1,n do o[i]=pk[2]((pk[5][pk[1](s,i*2-1)]*16+pk[5][pk[1](s,i*2)]+(k+i*5)%256)%256) end
+for i=1,n do o[i]=Ao9[2]((Ao9[5][Ao9[1](s,i*2-1)]*16+Ao9[5][Ao9[1](s,i*2)]+(k+i*5)%256)%256) end
 elseif v==5 then
-for i=1,n do o[i]=pk[2](pk[4](pk[5][pk[1](s,i*2-1)]*16+pk[5][pk[1](s,i*2)],(k*2+i*3)%256)) end
+for i=1,n do o[i]=Ao9[2](Ao9[4](Ao9[5][Ao9[1](s,i*2-1)]*16+Ao9[5][Ao9[1](s,i*2)],(k*2+i*3)%256)) end
 else
-for i=1,n do local j=n-i+1 local e=pk[5][pk[1](s,i*2-1)]*16+pk[5][pk[1](s,i*2)] o[j]=pk[2]((255-((e-(k+j*9)%256))%256)) end
+for i=1,n do local j=n-i+1 local e=Ao9[5][Ao9[1](s,i*2-1)]*16+Ao9[5][Ao9[1](s,i*2)] o[j]=Ao9[2]((255-((e-(k+j*9)%256))%256)) end
 end
-return pk[3](o)
+return Ao9[3](o)
 end
-pk[9]=function(Bv,hht,...)
-local amz={}
-local UC=0
-local MBb={...}
-local rBp=1
-while rBp<=#Bv do
-local HZ=Bv[rBp]
-if HZ==5 then rBp=rBp+1 UC=UC+1 amz[UC]=hht[Bv[rBp]]
-elseif HZ==18 then rBp=rBp+1 UC=UC+1 amz[UC]=MBb[Bv[rBp]]
-elseif HZ==1 then UC=UC-1 amz[UC]=amz[UC]+amz[UC+1]
-elseif HZ==13 then UC=UC-1 amz[UC]=amz[UC]-amz[UC+1]
-elseif HZ==15 then UC=UC-1 amz[UC]=amz[UC]*amz[UC+1]
-elseif HZ==17 then UC=UC-1 amz[UC]=amz[UC]/amz[UC+1]
-elseif HZ==10 then UC=UC-1 amz[UC]=amz[UC]%amz[UC+1]
-elseif HZ==6 then UC=UC-1 amz[UC]=amz[UC]//amz[UC+1]
-elseif HZ==8 then UC=UC-1 amz[UC]=amz[UC]^amz[UC+1]
-elseif HZ==12 then UC=UC-1 amz[UC]=amz[UC]..amz[UC+1]
-elseif HZ==2 then UC=UC-1 amz[UC]=amz[UC]==amz[UC+1]
-elseif HZ==11 then UC=UC-1 amz[UC]=amz[UC]~=amz[UC+1]
-elseif HZ==9 then UC=UC-1 amz[UC]=amz[UC]<amz[UC+1]
-elseif HZ==16 then UC=UC-1 amz[UC]=amz[UC]<=amz[UC+1]
-elseif HZ==7 then UC=UC-1 amz[UC]=amz[UC]>amz[UC+1]
-elseif HZ==3 then UC=UC-1 amz[UC]=amz[UC]>=amz[UC+1]
-elseif HZ==14 then amz[UC]=-amz[UC]
-elseif HZ==4 then amz[UC]=not amz[UC]
-elseif HZ==19 then amz[UC]=#amz[UC]
+Ao9[9]=function(_MdN,iEw,...)
+local VaY={}
+local _xa=0
+local _FM={...}
+local _t3n=1
+while _t3n<=#_MdN do
+local wCH=_MdN[_t3n]
+if wCH==7 then _t3n=_t3n+1 _xa=_xa+1 VaY[_xa]=iEw[_MdN[_t3n]]
+elseif wCH==16 then _t3n=_t3n+1 _xa=_xa+1 VaY[_xa]=_FM[_MdN[_t3n]]
+elseif wCH==1 then _xa=_xa-1 VaY[_xa]=VaY[_xa]+VaY[_xa+1]
+elseif wCH==8 then _xa=_xa-1 VaY[_xa]=VaY[_xa]-VaY[_xa+1]
+elseif wCH==15 then _xa=_xa-1 VaY[_xa]=VaY[_xa]*VaY[_xa+1]
+elseif wCH==5 then _xa=_xa-1 VaY[_xa]=VaY[_xa]/VaY[_xa+1]
+elseif wCH==19 then _xa=_xa-1 VaY[_xa]=VaY[_xa]%VaY[_xa+1]
+elseif wCH==13 then _xa=_xa-1 VaY[_xa]=VaY[_xa]//VaY[_xa+1]
+elseif wCH==4 then _xa=_xa-1 VaY[_xa]=VaY[_xa]^VaY[_xa+1]
+elseif wCH==6 then _xa=_xa-1 VaY[_xa]=VaY[_xa]..VaY[_xa+1]
+elseif wCH==9 then _xa=_xa-1 VaY[_xa]=VaY[_xa]==VaY[_xa+1]
+elseif wCH==3 then _xa=_xa-1 VaY[_xa]=VaY[_xa]~=VaY[_xa+1]
+elseif wCH==18 then _xa=_xa-1 VaY[_xa]=VaY[_xa]<VaY[_xa+1]
+elseif wCH==11 then _xa=_xa-1 VaY[_xa]=VaY[_xa]<=VaY[_xa+1]
+elseif wCH==17 then _xa=_xa-1 VaY[_xa]=VaY[_xa]>VaY[_xa+1]
+elseif wCH==10 then _xa=_xa-1 VaY[_xa]=VaY[_xa]>=VaY[_xa+1]
+elseif wCH==12 then VaY[_xa]=-VaY[_xa]
+elseif wCH==14 then VaY[_xa]=not VaY[_xa]
+elseif wCH==2 then VaY[_xa]=#VaY[_xa]
 end
-rBp=rBp+1
+_t3n=_t3n+1
 end
-return amz[UC]
+return VaY[_xa]
 end
 do
-local ok3,b=pcall(function() return pk[1]("A",1)==65 and pk[2](66)=="B" and pk[3]({"a","b"})=="ab" end)
-if ok3 and b~=true then error(0x9380) end
+local ok3,b=pcall(function() return Ao9[1]("A",1)==65 and Ao9[2](66)=="B" and Ao9[3]({"a","b"})=="ab" end)
+if ok3 and b~=true then error(0xcf93) end
 end
-pk[10]={"ce44c86894cf09e12110a866069","5c68ef9ae966ecb6b241633910","797c22203278a","19764120f2a4dff"}
-if pk[6](pk[10][1])~=1642772514 or pk[6](pk[10][2])~=1388681906 or pk[6](pk[10][3])~=1922668461 or pk[6](pk[10][4])~=981375323 then error(0xa573) end
-pk[11]=loadstring or load
-local r8G=(pk[11])(game:HttpGet(((pk[7]("cRcXcGVqVXRqeqeVbGYWGtDeYbYRYfRcRtec",(0x2),4)) .. (pk[7]("ctcfVbVzbXbDbAbqGcGqGsDeYeYfYeWWeYeA",(0x2),4)) .. (pk[7]("fYceccRsRcRReqeGeeGtYzYXGetfRsRGeqeX",(0x2),4)) .. (pk[7]("czYGVzbsbtbteqbGGYGVGVDeGRGeYf",(0x2),4)))))()
-local _RgfO2=r8G:CreateWindow({
-Title=((pk[7]("fGYfYzYtcsRfGb",(0x1e),5))),
-Icon=((pk[7]("cGVeVVbD",(0x9),1))),
-Author=((pk[7]("ARVGWGDRGVff",(0x51),3))),
-Folder=((pk[7]("VfcscqcYRfbsVY",(0xf0),4))),
-Background=((pk[7]("WGszqRAYAzzcYcGAbbVAbAYYYYecVDRWtb",(0xae),1)) .. (pk[7]("WctfXzXfAcAeftYfRYeRRYYeGteVRtVRDA",(0xae),1)) .. (pk[7]("WqsDDqAeXqAqfqGAbsVVVzYtYbbsRzRDtY",(0xae),1)) .. (pk[7]("WVtfszXDXtAsczbAbfVDbqYbGsesReRqWb",(0xae),1)) .. (pk[7]("XqDDtzWbWDzAGeYtRfeVetfXctbqeRRetz",(0xae),1))),
+Ao9[10]={"c35bb4f3e2ed906364c2","f92b6dc3c996","531f7052eb3390ca9a3fa0f89e","66da3fc711cacf2e29cfd3","b84e65ae0db7d6c934f"}
+if Ao9[6](Ao9[10][1])~=1001318017 or Ao9[6](Ao9[10][2])~=3082550944 or Ao9[6](Ao9[10][3])~=2220275555 or Ao9[6](Ao9[10][4])~=1099352801 or Ao9[6](Ao9[10][5])~=66199062 then error(0x7733) end
+Ao9[11]=loadstring or load
+local _kL2lJ=(Ao9[11])(game:HttpGet(((Ao9[7]("fRssqAtbAfGbqcsRDVDWXXWcXtVqVzWDcYcDftzRqXstssARtGYXYbYcDqtDRXXqXczVRf",(0x71),1)) .. (Ao9[7]("fYsWsVtWGcGqstsRAYtAXWRGXAbVfYWDWYcezAzRetqWstAztGqAYtYAGcDDWeRbRRbs",(0x71),1)))))()
+local fV3O=_kL2lJ:CreateWindow({
+Title=((Ao9[7]("ssqAeAqYqXtAYA",(0x69),2))),
+Icon=((Ao9[7]("RVRGbfVR",(0xb3),6))),
+Author=((Ao9[7]("VRVGfqcWcVfW",(0x17),1))),
+Folder=((Ao9[7]("GqDfAfXWRRRfXf",(0xb5),6))),
+Background=((Ao9[7]("RzDzVcVXcsWDRcfWfszbcssRsYqeqzfWzXsqsbeReGDWDtezAfXeRsXWDqRfVbVDcVcRWsbqbbVfsssDqAqcqR",(0x46),6)) .. (Ao9[7]("bGVGctXRRWRzbRVYVccRWAWXWcfVzGzfsqAXYDYcDADRGYXDXGXeXRRXbAbDVVcsXzWGWVWczqVcsRsAsRqD",(0x46),6))),
 Transparent=((0x0==0x0)),
-Size=UDim2.fromOffset((0x5618-0x53d4),(0x26*0xc+0x4)),
+Size=UDim2.fromOffset((0x31d8-0x2f94),(0x3ee4-0x3d18)),
 Transparency=(0.0*1.0),
-Theme=((pk[7]("Gttctczq",(0x6d),1))),
-SideBarWidth=((200+0x296)-0x296),
-ScrollBarEnabled=((0x0==0x0)),
+Theme=((Ao9[7]("teYRezDs",(0xdb),3))),
+SideBarWidth=((200+0xcd)-0xcd),
+ScrollBarEnabled=((not(0x1==0x0))),
 })
-local CuDr2=_RgfO2.UIElements.Main
-if CuDr2 then
-local zZV4O=Instance.new(((pk[7]("VzbWbeGbYAbRbYYW",(0x7a),6))))
-if pk[6](pk[10][1])~=1642772514 then error(0xa10f) end
-zZV4O.Name=((pk[7]("zzDRDVtezAtVWtWczWzY",(0x71),4)))
-zZV4O.Thickness=(1.5+0x0)
-zZV4O.Color=Color3.fromRGB((0x34b-0x30f),(0x1e*0x5+0x0),(0x28*0x2+0xaf))
-zZV4O.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-if(((3968*2865+3)%87)==0x0)then end
-local _op0NI=Instance.new(((pk[7]("DbDRDRtbteWqzetYWfzY",(0xf),6))))
-_op0NI.Name=((pk[7]("DfWbztWsXcscqcqtqbsVsWqY",(0x59),5)))
-if pk[6](pk[10][2])~=1388681906 then error(0x478c) end
-_op0NI.Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x176-0x176),Color3.fromRGB((0x19*0x8+0x0),((235+0x91)-0x91),(0x2*0x2+0xfb))),
-ColorSequenceKeypoint.new((0.3+0x0),Color3.fromRGB((0x9*0xd+0x3),(0x215-0x157),(0x6*0x2+0xf3))),
-ColorSequenceKeypoint.new((0.6*1.0),Color3.fromRGB((0x9*0x4+0x4),(0x1450-0x13ce),(0x18*0xa+0xf))),
-ColorSequenceKeypoint.new((0.8+0x0),Color3.fromRGB(((20+0x301)-0x301),(0x23*0x2+0x0),((200+0x84)-0x84))),
-ColorSequenceKeypoint.new((0x6-0x5),Color3.fromRGB((0x2*0x4+0x0),((20+0x221)-0x221),(0xd*0x2+0x22)))
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0xf252) end
+local _jJu3=fV3O.UIElements.Main
+if _jJu3 then
+local T9rv=Instance.new(((Ao9[7]("fDzestsfqRsqssqe",(0x37),6))))
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0x68de) end
+T9rv.Name=((Ao9[7]("XsXzRcbXVARVVDczczbf",(0x8b),6)))
+if(((483*762+4)%52)==0x18)then end
+T9rv.Thickness=(1.5+0x1-0x1)
+T9rv.Color=Color3.fromRGB((0x4*0x2+0x34),((150+0xcf)-0xcf),(0x27a-0x17b))
+T9rv.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+local _aLR=Instance.new(((Ao9[7]("efWDqqcXAARbXYcfYeVW",(0x17),3))))
+if(((298*1322+3)%16)==0xb)then end
+_aLR.Name=((Ao9[7]("tzsbsDqVAfqXtfAsAsARAeAY",(0x6d),4)))
+if(((3882*3293+2)%95)>=0x5f)then end
+_aLR.Color=ColorSequence.new({
+ColorSequenceKeypoint.new(((0+0x2f3)-0x2f3),Color3.fromRGB(((200+0x1ff)-0x1ff),(0xeb0-0xdc5),(0x2da-0x1db))),
+ColorSequenceKeypoint.new((0.3*1.0),Color3.fromRGB((0x2e0-0x268),(0x17*0x8+0x6),(0x1b*0x9+0xc))),
+ColorSequenceKeypoint.new((0.6+0x1-0x1),Color3.fromRGB((0x12*0x2+0x4),(0x1450-0x13ce),(0x1a*0x9+0x15))),
+ColorSequenceKeypoint.new((0.8+0x0),Color3.fromRGB((0x2d0-0x2bc),(0x10*0x4+0x6),(0x1450-0x1388))),
+ColorSequenceKeypoint.new((0x87-0x86),Color3.fromRGB(((8+0x9d)-0x9d),(0x154-0x140),(0xf*0x2+0x1e)))
 })
-_op0NI.Enabled=((not(0x1==0x0)))
-_op0NI.Offset=Vector2.new((0x22c-0x22c),(0x184-0x184))
-if(((3571*4073+6)%53)>=0x35)then end
-zZV4O.Parent=CuDr2
-_op0NI.Parent=zZV4O
+if(((3667*954+2)%30)==0x16)then end
+_aLR.Enabled=((not(0x1==0x0)))
+_aLR.Offset=Vector2.new(((0+0x179)-0x179),((0+0x8b)-0x8b))
+T9rv.Parent=_jJu3
+_aLR.Parent=T9rv
+if(((133*1192+2)%13)==0x6)then end
 task.spawn(function()
-local _qEZGd=(0xd*0x2+0xe)
-while CuDr2 and CuDr2.Parent do
+local Morw=(0x279-0x251)
+while _jJu3 and _jJu3.Parent do
 task.wait((0.01+0x1-0x1))
-_op0NI.Rotation=(_op0NI.Rotation+_qEZGd*(0.1+0x1-0x1))%(0x9e*0x2+0x2c)
+_aLR.Rotation=(_aLR.Rotation+Morw*(0.1*1.0))%((360+0x222)-0x222)
 end
 end)
 end
-if pk[6](pk[10][3])~=1922668461 then error(0xe781) end
-_RgfO2:EditOpenButton({
-Title=((pk[7]("tGWeAezDzszeqe",(0x4d),2))),
+if(((239*2951+5)%83)==0x48)then end
+fV3O:EditOpenButton({
+Title=((Ao9[7]("ttYYtcfWGfqADD",(0x5d),3))),
 Icon="",
-CornerRadius=UDim.new((0x17f-0x17f),(0xa*0x1+0x6)),
-StrokeThickness=((2+0x268)-0x268),
+CornerRadius=UDim.new((0xaa-0xaa),(0x18c-0x17c)),
+StrokeThickness=((2+0x120)-0x120),
 Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x1b2-0x1b2),Color3.fromRGB((0x426-0x35e),(0x12*0x2+0xc7),(0x448-0x349))),
-ColorSequenceKeypoint.new((0.45+0x1-0x1),Color3.fromRGB((0xa8c-0xa32),(0x1c8-0x11e),(0x1de2-0x1ce3))),
-ColorSequenceKeypoint.new((0.75*1.0),Color3.fromRGB(((30+0x1a6)-0x1a6),((110+0xce)-0xce),(0x1f*0x8+0x7))),
-ColorSequenceKeypoint.new(((1+0x148)-0x148),Color3.fromRGB((0x4*0x2+0x2),(0x18*0x1+0x6),(0xb40-0xaf0)))
+ColorSequenceKeypoint.new((0xb7-0xb7),Color3.fromRGB((0x1b58-0x1a90),((235+0x190)-0x190),(0x34a-0x24b))),
+ColorSequenceKeypoint.new((0.45*1.0),Color3.fromRGB((0xd*0x2+0x40),(0x135-0x8b),(0xf*0x11+0x0))),
+ColorSequenceKeypoint.new((0.75+0x0),Color3.fromRGB((0x11*0x1+0xd),((110+0x15e)-0x15e),(0x23*0x7+0xa))),
+ColorSequenceKeypoint.new((0x1a2-0x1a1),Color3.fromRGB((0x3*0x2+0x4),(0x107-0xe9),((80+0x95)-0x95)))
 }),
-Draggable=(((0x1+0x0)==0x1)),
+Draggable=((not(0x1==0x0))),
 })
-_RgfO2:Tag({
-Title=((pk[7]("sebAVDqGccVG",(0x31),4)) .. (pk[7]("qDcAcfqecbcf",(0x31),4)) .. (pk[7]("sefWfXqYbbVq",(0x31),4))),
-Color=Color3.fromHex(((pk[7]("sDzAsRssqGqWXG",(0x59),2))))
+if(((233*3762+2)%64)==0x3)then end
+fV3O:Tag({
+Title=((Ao9[7]("stDeYqAADX",(0x8c),5)) .. (Ao9[7]("YDsYGbGcAW",(0x8c),5)) .. (Ao9[7]("YbeGAXDADs",(0x8c),5)) .. (Ao9[7]("sADzGG",(0x8c),5))),
+Color=Color3.fromHex(((Ao9[7]("RzXqRGXVbqRebV",(0xbe),4))))
 })
-_RgfO2:Tag({
-Title=((pk[7]("zDseqDWfXAXYWWscWAqRWsDe",(0x93),5))),
-Color=Color3.fromHex(((pk[7]("VDVcGfYtYVRzGc",(0x51),6))))
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0x6236) end
+fV3O:Tag({
+Title=((Ao9[7]("AWtXGbADtzRDGAGfVseYGRcc",(0x11),6))),
+Color=Color3.fromHex(((Ao9[7]("YDYWAfYeYceAGW",(0x58),2))))
 })
-_RgfO2:Tag({
-Title=((pk[7]("ectGcefbRAbGVAeRVRbztfGeDWzz",(0xa9),6)))..os.date(((pk[7]("XRtXAGttsVzXWfAs",(0x97),1)))),
-Color=Color3.fromHex(((pk[7]("XYftffctVsVVGA",(0xf),2))))
+if(((386*1526+6)%82)==0xc)then end
+fV3O:Tag({
+Title=((Ao9[7]("RqsfXcRXDeGfeDtGVVfecRXXqsVV",(0x1a),3)))..os.date(((Ao9[7]("AzqsYqYfsVeseWtA",(0x60),4)))),
+Color=Color3.fromHex(((Ao9[7]("RqRWbDbWbbVYbX",(0x72),6))))
 })
-local eEH9=game.Players.LocalPlayer
-local j2M=eEH9.Character or eEH9.CharacterAdded:Wait()
-if pk[6](pk[10][4])~=981375323 then error(0x2fbf) end
-local _kgw=j2M:WaitForChild(((pk[7]("VDVRVzVDYVGf",(0xa),1)) .. (pk[7]("ftbecGVRYbYz",(0xa),1)) .. (pk[7]("bfbVbGbq",(0xa),1))))
-if(((728*1267+6)%74)>=0x4a)then end
-local wIPCw=((not(0x0==0x0)))
-local aacX=(0x8*0x1+0x7)
-local n7Tk=((pk[7]("eYDGtW",(0x18),6)))
-if(((72*1888+2)%14)==0xa)then end
-local jR7Yc=((0+0x40)-0x40)
-local qqps
-if pk[6](pk[10][1])~=1642772514 then error(0xb3d7) end
-local SEVh=((0x0==0x1))
-local _bKzea=((not(0x0==0x0)))
-local Sqqm=((2<1))
-local BTB=((not(0x0==0x0)))
-local DD68=((0x0==0x1))
-local ufI9h=""
-local M8V=nil
-if(((1668*2491+4)%29)>=0x1d)then end
-local n9sZ=((0x0==0x1))
-local _F87=((0x0==0x1))
-if pk[6](pk[10][2])~=1388681906 then error(0x9154) end
-local cGgO={
-[((pk[7]("tetczDzczDqDszqG",(0xd),6)) .. (pk[7]("YeRsRReqeRtWsqqz",(0xd),6)) .. (pk[7]("YGRYeAebDqDRtcWD",(0xd),6)))]=((1<2)),
-[((pk[7]("RzRGRzDzeADe",(0x5a),6)) .. (pk[7]("cebzRAesDfDW",(0x5a),6)) .. (pk[7]("VAVebAbbGqGG",(0x5a),6)) .. (pk[7]("VDVcbVbeGbYA",(0x5a),6)))]=((1<2)),
-[((pk[7]("WDtVztzVztqtssqY",(0xc),6)) .. (pk[7]("RDRqReeAeetzsAqs",(0xc),6)) .. (pk[7]("RzRfeqeYDzDGtzWW",(0xc),6)))]=(((2-1)==0x1)),
-[((pk[7]("qWXeAWXAAXAWAbXe",(0xee),5)) .. (pk[7]("scXcWDzfzbWDzGzR",(0xee),5)) .. (pk[7]("ttWYWbWDWsWfzAzz",(0xee),5)))]=((0x0==0x0)),
-[((pk[7]("VbVRGXYzYARbRRDVtfDDAYAq",(0x19),1)) .. (pk[7]("eAeYfYfDcWVVbzsXsqqAAAXe",(0x19),1)))]=((1<2)),
-[((pk[7]("cbbDcebbVRbzGAbG",(0x9),4)) .. (pk[7]("VsVRYYRYeWeqeceR",(0x9),4)) .. (pk[7]("YsYGYeRsReeWecec",(0x9),4)))]=((0x0==0x0)),
-[((pk[7]("tetAzAWcsW",(0x27),6)) .. (pk[7]("tDtRzWWGsz",(0x27),6)) .. (pk[7]("YRRARYeADV",(0x27),6)) .. (pk[7]("RtRbeqeXDz",(0x27),6)) .. (pk[7]("RbReeYDA",(0x27),6)))]=((0x0==0x0)),
-[((pk[7]("DGWttDWGteWszXWYzYsXXAfA",(0x7a),4)) .. (pk[7]("seqWqAqVqYAAAsAGXWXAXbXe",(0x7a),4)))]=((0x0==0x0)),
-[((pk[7]("GssWRteRYYqV",(0x82),3)) .. (pk[7]("DtYAbtRebGWb",(0x82),3)) .. (pk[7]("bDsAVsqVRffe",(0x82),3)) .. (pk[7]("YDeAGsWVGfDR",(0x82),3)))]=((0x0==0x0)),
-[((pk[7]("XcfRXYccfGctVscVVVbsRzez",(0xe7),4)) .. (pk[7]("bGbeGzGqGeYWYzYfYeRfRcRR",(0xe7),4)))]=((not(0x1==0x0))),
-[((pk[7]("DYWWttWYWD",(0x7b),4)) .. (pk[7]("DGtetqWqWe",(0x7b),4)) .. (pk[7]("sqqqqVqYAt",(0x7b),4)) .. (pk[7]("sVqsqDqcAz",(0x7b),4)) .. (pk[7]("sVsYqXqb",(0x7b),4)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("DftYDGWftbWDzzWc",(0x76),4)) .. (pk[7]("tttbsVqVqeAWAAAX",(0x76),4)) .. (pk[7]("scsXqWqDqGAWADAq",(0x76),4)))]=((not(0x1==0x0))),
-[((pk[7]("YYGfRtXqqfDYVDRstcGGVtRs",(0x3c),3)) .. (pk[7]("zGtfzsbDcGsfYsqDAGAfcszt",(0x3c),3)))]=((0x0==0x0)),
-[((pk[7]("YVGXYVeRRe",(0x2a),5)) .. (pk[7]("YbGDYAeAef",(0x2a),5)) .. (pk[7]("cWfVfYVRVe",(0x2a),5)) .. (pk[7]("cbcWcsVXVV",(0x2a),5)) .. (pk[7]("ctctcqVR",(0x2a),5)))]=((not(0x1==0x0))),
-[((pk[7]("bzGfbXYzGAGb",(0x21),4)) .. (pk[7]("GDbAGAYDeeDe",(0x21),4)) .. (pk[7]("eAeceGDWDDDV",(0x21),4)) .. (pk[7]("RReteeDWDsDR",(0x21),4)))]=(((2-1)==0x1)),
-[((pk[7]("RtRsDtDYWGWt",(0x5f),1)) .. (pk[7]("eAeWtDDfAqXY",(0x5f),1)) .. (pk[7]("bGbXsVqeAfAs",(0x5f),1)) .. (pk[7]("VVbDsbqVAVAb",(0x5f),1)))]=((0x0==0x0)),
-[((pk[7]("VYGtesDWtAtDWXzDWXsXzVqz",(0x16),6)) .. (pk[7]("bDbRGzGeYbYYRqRYebDWDctD",(0x16),6)))]=((1<2)),
-[((pk[7]("GqGtcRVDcGbWVbbWGbbbYfGe",(0xb7),2)) .. (pk[7]("bYGsGbYsYYRqRVeqeGeeDctW",(0xb7),2)))]=((1<2)),
-[((pk[7]("qDGWWAbctYDeWzVq",(0x7d),3)) .. (pk[7]("tsYXDWXGecWbszts",(0x7d),3)) .. (pk[7]("AsGXtWeYDfRbzAft",(0x7d),3)))]=((not(0x1==0x0))),
-[((pk[7]("fAfYVAcAbzVV",(0xdc),2)) .. (pk[7]("GVGAVzVqVtbX",(0xdc),2)) .. (pk[7]("GzGGYXYVRsRY",(0xdc),2)) .. (pk[7]("GDGeYtYfRDRq",(0xdc),2)))]=((1<2)),
-[((pk[7]("VtVsGtGYRGRtRDDG",(0x1f),1)) .. (pk[7]("bVVWfzfzbDVzbtsf",(0x1f),1)) .. (pk[7]("RXeRfVcfVAVzbAsV",(0x1f),1)))]=((1<2)),
-[((pk[7]("AeXfAefefWcb",(0xce),6)) .. (pk[7]("WbzeXWfDcsfR",(0xce),6)) .. (pk[7]("zqzRsDsbqtqf",(0xce),6)) .. (pk[7]("WGzqszsGqzqV",(0xce),6)))]=((not(0x1==0x0))),
-[((pk[7]("DRWztWWRWt",(0x7c),4)) .. (pk[7]("DYWDtAWAzD",(0x7c),4)) .. (pk[7]("sAqAqbqRAD",(0x7c),4)) .. (pk[7]("sXseqzqYAz",(0x7c),4)) .. (pk[7]("sXqWqqqb",(0x7c),4)))]=((1<2)),
-[((pk[7]("WbzeXWfDcsfRVqVRVqGqbfYt",(0x98),6)) .. (pk[7]("zzzYsssRqcAWAcXDXXftfXfR",(0x98),6)))]=((not(0x1==0x0))),
-[((pk[7]("zVWXzVqRse",(0x5a),5)) .. (pk[7]("zbWDzAqAqf",(0x5a),5)) .. (pk[7]("XWAVAYDRDf",(0x5a),5)) .. (pk[7]("XbXDXqDADf",(0x5a),5)) .. (pk[7]("XbXtXVDf",(0x5a),5)))]=((not(0x1==0x0))),
-[((pk[7]("cAbqbWYGGzYDezeYtqDbqfXV",(0xe),1)) .. (pk[7]("GbRAeefefcczVebVsGqYqWAD",(0xe),1)))]=((0x0==0x0)),
-[((pk[7]("qGARqtbWDqzA",(0xee),3)) .. (pk[7]("cceVDtVzAssX",(0xee),3)) .. (pk[7]("zftVqsAAzDRz",(0xee),3)) .. (pk[7]("AfYVWstAsDqW",(0xee),3)))]=(((2-1)==0x1)),
-[((pk[7]("VWVebWVAbXbW",(0x16),5)) .. (pk[7]("bqbcVzVzeRRR",(0x16),5)) .. (pk[7]("eeeGeeeqeYes",(0x16),5)) .. (pk[7]("RfeseeeDeteW",(0x16),5)))]=((1<2)),
-[((pk[7]("WsztWfWGzczsWtzq",(0xd3),5)) .. (pk[7]("zezXAVAWAqXAXtXW",(0xd3),5)) .. (pk[7]("AXAWAAXqXeXtXAXc",(0xd3),5)))]=((0x0==0x0)),
-[((pk[7]("efReDeDWtb",(0x4e),6)) .. (pk[7]("RceXDbDqtG",(0x4e),6)) .. (pk[7]("bbbeGAGeRz",(0x4e),6)) .. (pk[7]("bqbeYDYzYV",(0x4e),6)) .. (pk[7]("GAGfYXRt",(0x4e),6)))]=((not(0x1==0x0))),
-[((pk[7]("tWzeWWzAWXWWWbzeWtWtXftD",(0xce),5)) .. (pk[7]("seAGAGAAAXAfXVXbXVXDXVDY",(0xce),5)))]=((not(0x1==0x0))),
-[((pk[7]("WGXAXtDVcqeR",(0x26),3)) .. (pk[7]("RcRWWttbesfe",(0x26),3)) .. (pk[7]("sfqWzsRRVDWb",(0x26),3)) .. (pk[7]("WftWXsfRRDqV",(0x26),3)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("eVRXeVtRDe",(0x3a),5)) .. (pk[7]("ebRDeAtAtf",(0x3a),5)) .. (pk[7]("bWVVVYsRsV",(0x3a),5)) .. (pk[7]("bGbAbzsbsq",(0x3a),5)) .. (pk[7]("bcbXbzsV",(0x3a),5)))]=((not(0x1==0x0))),
-[((pk[7]("tDzXzDqVqY",(0x90),1)) .. (pk[7]("ttzDzGqWsV",(0x90),1)) .. (pk[7]("qfXVAXDVtf",(0x90),1)) .. (pk[7]("qXAGXeDftG",(0x90),1)) .. (pk[7]("qDAAXtDz",(0x90),1)))]=((1<2)),
-[((pk[7]("zRfqsYfzfbXt",(0xa9),3)) .. (pk[7]("ebtttYcWRVDD",(0xa9),3)) .. (pk[7]("cVYttfDXbRVs",(0xa9),3)) .. (pk[7]("DVGtXfzXzRtq",(0xa9),3)))]=(((2-1)==0x1)),
-[((pk[7]("WYsWztsYsDsqqfsR",(0x9b),4)) .. (pk[7]("zAsDAeXefsfXfYfR",(0x9b),4)) .. (pk[7]("AcAbXzXbfzXeffcW",(0x9b),4)))]=((0x0==0x0)),
-[((pk[7]("tDbVbAWtbYGXezsY",(0x95),3)) .. (pk[7]("tsRecWRsqcRzczeG",(0x95),3)) .. (pk[7]("XsGeVWfqcfWzsADc",(0x95),3)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("AtXAAqftXsXcfGfWcWcGGbYb",(0xcf),4)) .. (pk[7]("VsVXVYVRbtbzbbGWGfGVYtYX",(0xcf),4)))]=((1<2)),
-[((pk[7]("czVcVWVcGWbWGeGA",(0xc0),2)) .. (pk[7]("YWYbRsRYeseDGYGe",(0xc0),2)) .. (pk[7]("GeYYRtRVRYeqeeDq",(0xc0),2)))]=((1<2)),
-[((pk[7]("WAzbWVsAzc",(0x94),4)) .. (pk[7]("WqzfWRzRsf",(0x94),4)) .. (pk[7]("qRARXzXAXc",(0x94),4)) .. (pk[7]("AsAsXtXtXc",(0x94),4)) .. (pk[7]("AzAcAeXs",(0x94),4)))]=((1<2)),
-[((pk[7]("AsAbfsfRct",(0xdc),1)) .. (pk[7]("AqAGfffAfA",(0xdc),1)) .. (pk[7]("WGWAYzYRYt",(0xdc),1)) .. (pk[7]("WszDGVYVYq",(0xdc),1)) .. (pk[7]("WtzRGsYG",(0xdc),1)))]=(((2-1)==0x1)),
-[((pk[7]("bXbRYXGXRsYb",(0xab),2)) .. (pk[7]("ebeXYsYAYWRf",(0xab),2)) .. (pk[7]("eqefDADGtqtR",(0xab),2)) .. (pk[7]("etefDqDAtqts",(0xab),2)))]=((1<2)),
-[((pk[7]("qXXVXzcefWcXbWbR",(0xcd),1)) .. (pk[7]("sGXGztYtYRYqRsec",(0xcd),1)) .. (pk[7]("tWWfzfGeGtYtRAec",(0xcd),1)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("WbzsWbsbzRqX",(0x12),6)) .. (pk[7]("RXebWRzGqDsV",(0x12),6)) .. (pk[7]("RfeVeYDADYts",(0x12),6)) .. (pk[7]("RbefDzDzDetX",(0x12),6)))]=((1<2)),
-[((pk[7]("zDWVstsVstAtqsAY",(0xfc),6)) .. (pk[7]("ReefeeDADeWzqAAs",(0xfc),6)) .. (pk[7]("ezeADqDftqWDWVzW",(0xfc),6)))]=((not(0x1==0x0))),
-[((pk[7]("zssczfqssX",(0xa2),4)) .. (pk[7]("zzsAzGsGqA",(0xa2),4)) .. (pk[7]("AGXGftfsfX",(0xa2),4)) .. (pk[7]("XzXsXfXRfV",(0xa2),4)) .. (pk[7]("ARXVXXXG",(0xa2),4)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("szzYqsqYqsXsAXfD",(0xe9),6)) .. (pk[7]("eeDGtWtcWWzAAcXX",(0xe9),6)) .. (pk[7]("DstDtVtGWqWRzczR",(0xe9),6)))]=((not(0x1==0x0))),
-[((pk[7]("XRcYfVfsVbbf",(0xe6),1)) .. (pk[7]("AcfbcbftRWRs",(0xe6),1)) .. (pk[7]("WzGRGtYGRteG",(0xe6),1)) .. (pk[7]("zGGAGDYGRGeb",(0xe6),1)))]=((not(0x1==0x0))),
-[((pk[7]("tWDRRbRYRceeefeetfDfWqtG",(0x6a),2)) .. (pk[7]("tDtftbWzWXWbzVsWscsGqAqe",(0x6a),2)))]=(((2-1)==0x1)),
-[((pk[7]("XAXDfXcDfXVXcVbz",(0xb6),6)) .. (pk[7]("zzzesqsGqqAccGVV",(0xb6),6)) .. (pk[7]("zcsDsqqzqcAzARXs",(0xb6),6)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("WfeXRszWWtRRbYRV",(0x32),3)) .. (pk[7]("sGeWGDeXGqGVYYqb",(0x32),3)) .. (pk[7]("AGzWRDtAqsXVDfcR",(0x32),3)))]=((0x0==0x0)),
-[((pk[7]("GYRAYAezRV",(0x9c),2)) .. (pk[7]("YGYRYVeDRc",(0x9c),2)) .. (pk[7]("DbtAteWAWW",(0x9c),2)) .. (pk[7]("DetqtRWtWV",(0x9c),2)) .. (pk[7]("tAtbtGWA",(0x9c),2)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("YAqteYeXYzqY",(0x85),3)) .. (pk[7]("tzGqVYRAbWWG",(0x85),3)) .. (pk[7]("RWWqGfWzRAff",(0x85),3)) .. (pk[7]("YWtqAftzfAAc",(0x85),3)))]=((not(0x1==0x0))),
-[((pk[7]("XtfVXVcXfR",(0xf8),2)) .. (pk[7]("fDfWXRcsfY",(0xf8),2)) .. (pk[7]("VebVGzGVGA",(0xf8),2)) .. (pk[7]("VbbqGDGzGe",(0xf8),2)) .. (pk[7]("bcbcGfGG",(0xf8),2)))]=(((2-1)==0x1)),
-[((pk[7]("bAVzGAYVGbGAYXYb",(0x9c),5)) .. (pk[7]("VYVqfscscXfsfscV",(0x9c),5)) .. (pk[7]("eqesfbfbfbfDfWcf",(0x9c),5)))]=((1<2)),
-[((pk[7]("tesqecfeez",(0x2b),3)) .. (pk[7]("ARGqzceeRz",(0x2b),3)) .. (pk[7]("sbsDfGqbXX",(0x2b),3)) .. (pk[7]("DbDDWYbVfX",(0x2b),3)) .. (pk[7]("sDsYRVYX",(0x2b),3)))]=((not(0x1==0x0))),
-[((pk[7]("GzYfGXRzYAYbRRRs",(0x31),4)) .. (pk[7]("GGYADqtqtVtYtYWz",(0x31),4)) .. (pk[7]("DsDqDbtDtttRtbte",(0x31),4)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("cWbeVWbAVX",(0x8e),5)) .. (pk[7]("czbfVRbRbD",(0x8e),5)) .. (pk[7]("YVeWeqRARW",(0x8e),5)) .. (pk[7]("YqRfRfRqRX",(0x8e),5)) .. (pk[7]("YsRfRzRX",(0x8e),5)))]=((0x0==0x0)),
-[((pk[7]("VDVXGDbDGYGs",(0xc2),2)) .. (pk[7]("RsRDbYbebbYt",(0xc2),2)) .. (pk[7]("YVRWRceteRDX",(0xc2),2)) .. (pk[7]("RDRsRGeDeVDW",(0xc2),2)))]=((0x0==0x0)),
-[((pk[7]("ffctffVfcbbs",(0xb5),6)) .. (pk[7]("ssqffbccVYVX",(0xb5),6)) .. (pk[7]("sRqAqeAXAVXt",(0xb5),6)) .. (pk[7]("sqseqeAtAeXA",(0xb5),6)))]=((not(0x1==0x0))),
-[((pk[7]("VzbfVXGzbAbb",(0x11),4)) .. (pk[7]("bDVAbAGDReee",(0x11),4)) .. (pk[7]("RARcRfRGeteq",(0x11),4)) .. (pk[7]("RtRzRReseDeA",(0x11),4)))]=((0x0==0x0)),
-[((pk[7]("tWztzRqfqeAGXXXtctfeRseR",(0x92),1)) .. (pk[7]("seAWXtDttsWAWDzGGfYRRfRf",(0x92),1)))]=((0x0==0x0)),
-[((pk[7]("qActeYbXqzcY",(0x45),3)) .. (pk[7]("czDqVYVAzWRG",(0x45),3)) .. (pk[7]("eWYqVfzzAAsf",(0x45),3)) .. (pk[7]("tWzqYfAzsAfc",(0x45),3)))]=((not(0x1==0x0))),
-[((pk[7]("RXRVDzDetWWXWWsR",(0x5d),1)) .. (pk[7]("eGRGststsRAqXsDc",(0x5d),1)) .. (pk[7]("VYbfscqbqsAzXWDb",(0x5d),1)))]=(((2-1)==0x1)),
-[((pk[7]("sfRcefYcqf",(0x80),3)) .. (pk[7]("zcAczfVcsf",(0x80),3)) .. (pk[7]("sGRGfYDYYG",(0x80),3)) .. (pk[7]("eGVGqGcGsG",(0x80),3)) .. (pk[7]("GGWGXGDG",(0x80),3)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("XztqsqVXAX",(0xbf),3)) .. (pk[7]("DWcqfqYXXX",(0xbf),3)) .. (pk[7]("qXtDzDXzRz",(0xbf),3)) .. (pk[7]("WXqDctRWXz",(0xbf),3)) .. (pk[7]("qDctVWXz",(0xbf),3)))]={range=(0x24*0x2+0x67),behind=(0x4*0x2+0x9)},
-[((pk[7]("XWcefWcAfXfWfbce",(0x7e),5)) .. (pk[7]("AcccGDYfYbGDYGYW",(0x7e),5)) .. (pk[7]("zfGRGcGsGXGAYYYf",(0x7e),5)))]={range=(0xb*0x12+0x2),behind=((16+0xc8)-0xc8)},
-[((pk[7]("cfVGYeRYDtebtWtbtWzWWqzR",(0x2b),6)) .. (pk[7]("cVVXbsbAbRGGYAYVRVRYeseb",(0x2b),6)))]={range=(0x1c2-0x15e),behind=(0x270-0x260)},
-[((pk[7]("qzqVXzAzfDXX",(0xf),2)) .. (pk[7]("cXczXDXWARfs",(0xf),2)) .. (pk[7]("cDccVzVfbtbV",(0xf),2)) .. (pk[7]("cscXcYVbbtbW",(0xf),2)))]={range=(0x17*0x8+0x10),behind=(0x16*0x1+0x2)},
-[((pk[7]("sGqzqGXAXc",(0xb4),1)) .. (pk[7]("sYqsqDXRAR",(0xb4),1)) .. (pk[7]("DstRDbWAze",(0xb4),1)) .. (pk[7]("DbDztsWAzc",(0xb4),1)) .. (pk[7]("DGDztXWs",(0xb4),1)))]={range=(0x190-0x12c),behind=((75+0x312)-0x312)},
-[((pk[7]("btGVbVYXGR",(0xb8),2)) .. (pk[7]("GDGWbRYsGY",(0xb8),2)) .. (pk[7]("RReVDzDVDA",(0xb8),2)) .. (pk[7]("eWeVDDDttD",(0xb8),2)) .. (pk[7]("ecDtDWDY",(0xb8),2)))]={range=(0x118-0xf0),behind=(0x3c-0x28)}
+if(((949*2992+2)%30)==0x14)then end
+local _ZzC=game.Players.LocalPlayer
+local _NA2=_ZzC.Character or _ZzC.CharacterAdded:Wait()
+if(((783*3803+4)%29)==0xf)then end
+local _mla=_NA2:WaitForChild(((Ao9[7]("GAbtqeqYWDcY",(0xbf),3)) .. (Ao9[7]("ctVtzefGcGWD",(0xbf),3)) .. (Ao9[7]("YYfeRGYe",(0xbf),3))))
+local yfRZY=((0x0==0x1))
+local qvBV=(0x3*0x2+0x9)
+if(((3029*1016+3)%21)>=0x15)then end
+local _n8N=((Ao9[7]("tzARAt",(0xd6),1)))
+local R6Adv=((0+0x309)-0x309)
+local _a6ah
+local ir0K=((not(0x0==0x0)))
+if(((2176*1954+1)%51)>=0x33)then end
+local Noxy=(((1+1)==0x1))
+local _fPB3=(((1+1)==0x1))
+if(((825*481+5)%47)==0x7)then end
+local svN=(((1+1)==0x1))
+local LoN=((0x0==0x1))
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0x1c74) end
+local cPF0n=""
+if Ao9[6](Ao9[10][5])~=66199062 then error(0x43cf) end
+local iT0=nil
+local _ivM=(((1+1)==0x1))
+local tMyv=(((0x1-0x1)==0x2))
+local _Ocdzx={
+[((Ao9[7]("XtXVXtbtRebf",(0xbb),6)) .. (Ao9[7]("AfetXeRAbGbq",(0xbb),6)) .. (Ao9[7]("YGYfeeebDYDV",(0xbb),6)) .. (Ao9[7]("YseqebezDRGt",(0xbb),6)))]=((0x0==0x0)),
+[((Ao9[7]("VWbscWcRfXzW",(0x23),1)) .. (Ao9[7]("bbVDWcccbqbq",(0x23),1)) .. (Ao9[7]("fszAXeRcbWVX",(0x23),1)) .. (Ao9[7]("zDzeXqRsbVVf",(0x23),1)))]=((1<2)),
+[((Ao9[7]("fszDfzzDszzzqcqA",(0x73),2)) .. (Ao9[7]("tstVAqAbYqAWqbqc",(0x73),2)) .. (Ao9[7]("qWtXtVAAAWYYYWYf",(0x73),2)))]=((0x0==0x0)),
+[((Ao9[7]("ARecYRYeDYGRRXXY",(0xa7),1)) .. (Ao9[7]("ttebsVsVAXAVczce",(0xa7),1)) .. (Ao9[7]("GbsfssqAtGAAcecX",(0xa7),1)))]=(((2-1)==0x1)),
+[((Ao9[7]("bXbGcYctfqGfWWWb",(0x2),3)) .. (Ao9[7]("ccWtfssGseebVWDV",(0x2),3)) .. (Ao9[7]("VcftWsVDDYGbWXXf",(0x2),3)))]=((1<2)),
+[((Ao9[7]("DWGYXWGWRbRq",(0xf5),2)) .. (Ao9[7]("VqbWXbXcXXRf",(0xf5),2)) .. (Ao9[7]("bbbfVccAcVWY",(0xf5),2)) .. (Ao9[7]("bRVeVbcAcYcV",(0xf5),2)))]=((not(0x1==0x0))),
+[((Ao9[7]("tYAqtXtcAR",(0x53),5)) .. (Ao9[7]("teADtYtYtf",(0x53),5)) .. (Ao9[7]("DcGcGzGcGX",(0x53),5)) .. (Ao9[7]("DeDADGGVGz",(0x53),5)) .. (Ao9[7]("DsDeDqGV",(0x53),5)))]=((1<2)),
+[((Ao9[7]("DsDWGYDXGeGsDeXRRARAcfWf",(0xf5),5)) .. (Ao9[7]("AWAfAfAbAAAtAXcXcfctcqcG",(0xf5),5)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("WctfeqztXezD",(0x2e),3)) .. (Ao9[7]("qRVbsqfAfYXG",(0x2e),3)) .. (Ao9[7]("bXtbqYeDVstA",(0x2e),3)) .. (Ao9[7]("cXRbGYtDRsbt",(0x2e),3)))]=((1<2)),
+[((Ao9[7]("GXtscRtsYRqs",(0xc8),3)) .. (Ao9[7]("VWVYRRAqtXDq",(0xc8),3)) .. (Ao9[7]("DcqYXcXYGcce",(0xc8),3)) .. (Ao9[7]("sceYWcfYsceY",(0xc8),3)))]=((0x0==0x0)),
+[((Ao9[7]("qXseqcsstW",(0xc9),5)) .. (Ao9[7]("qRstqssXAb",(0xc9),5)) .. (Ao9[7]("esYXYVesDc",(0xc9),5)) .. (Ao9[7]("ezeGeWeYDf",(0xc9),5)) .. (Ao9[7]("ezeseDet",(0xc9),5)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("fAWzVcVfVbWscRWsfRWRzDfW",(0x99),2)) .. (Ao9[7]("WbfqfzzezesAsYqtqYqztGAs",(0x99),2)))]=((1<2)),
+[((Ao9[7]("RDVeVtWccAWszAzWqesVeXGb",(0xe),1)) .. (Ao9[7]("cVfDzXXVXXRGbGVqYReDeeDY",(0xe),1)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("DsGDDzGDXzGzRcRA",(0xf3),2)) .. (Ao9[7]("bqbXVqVbcqVWRbRc",(0xf3),2)) .. (Ao9[7]("bAbYbfVsVbVzcXcf",(0xf3),2)))]=((1<2)),
+[((Ao9[7]("XGXfbGRGVYbV",(0xdb),2)) .. (Ao9[7]("cVcGbYbDbtVX",(0xdb),2)) .. (Ao9[7]("cDcXWDWcfeff",(0xdb),2)) .. (Ao9[7]("cbccWDWzWWfD",(0xdb),2)))]=((not(0x1==0x0))),
+[((Ao9[7]("tbtYAVYYAVeVYfDG",(0x2),6)) .. (Ao9[7]("fRztzRsssRqWesef",(0x2),6)) .. (Ao9[7]("fzzYzfsAqsqctttc",(0x2),6)))]=(((2-1)==0x1)),
+[((Ao9[7]("XeXXbeVqVsce",(0xfb),1)) .. (Ao9[7]("RtRfVYVYzRRR",(0xfb),1)) .. (Ao9[7]("WXWVfffezAXG",(0xfb),1)) .. (Ao9[7]("ceWAfVfAzYXY",(0xfb),1)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("tzYYAAYzYtYG",(0x9d),4)) .. (Ao9[7]("AcAtYtYcGVXV",(0x9d),4)) .. (Ao9[7]("GtGeGGXsXeXD",(0x9d),4)) .. (Ao9[7]("DzGAGDGRGfXA",(0x9d),4)))]=((not(0x1==0x0))),
+[((Ao9[7]("sVsftGAAADYVYfDbGXDscWce",(0x79),1)) .. (Ao9[7]("eDeWDVDtGesVqWtftDAYctWW",(0x79),1)))]=(((2-1)==0x1)),
+[((Ao9[7]("RRRWfzDAse",(0xdd),3)) .. (Ao9[7]("fXqWtzqAqe",(0xdd),3)) .. (Ao9[7]("fWRXRbVGXq",(0xdd),3)) .. (Ao9[7]("zWzXsVsDtq",(0xdd),3)) .. (Ao9[7]("qXGVtDYq",(0xdd),3)))]=(((2-1)==0x1)),
+[((Ao9[7]("sfqVsfqtsAqfszqA",(0x40),5)) .. (Ao9[7]("qeqWYcecezecefeG",(0x40),5)) .. (Ao9[7]("YXYqYeYGYReceRee",(0x40),5)))]=((0x0==0x0)),
+[((Ao9[7]("WAfXWGzAfDfV",(0x41),4)) .. (Ao9[7]("fsWDfDzsqztz",(0x41),4)) .. (Ao9[7]("qDqRqVtttste",(0x41),4)) .. (Ao9[7]("qYqGqbqztRtf",(0x41),4)))]=((not(0x1==0x0))),
+[((Ao9[7]("VRqWsztAbe",(0x7d),3)) .. (Ao9[7]("cXRWczeAVe",(0x7d),3)) .. (Ao9[7]("cWqXGbzGtq",(0x7d),3)) .. (Ao9[7]("RWtXzVDDqq",(0x7d),3)) .. (Ao9[7]("YXWVADqq",(0x7d),3)))]=((0x0==0x0)),
+[((Ao9[7]("eDesDGGsDGXGGbRA",(0xd6),6)) .. (Ao9[7]("qeqztetcAeYRGcXb",(0xd6),6)) .. (Ao9[7]("qRtAtbAYAzYXYzeD",(0xd6),6)))]=(((2-1)==0x1)),
+[((Ao9[7]("fDzAzDfbzVzDfGsV",(0xb4),5)) .. (Ao9[7]("zWzeVYbYbGVYVDYc",(0xb4),5)) .. (Ao9[7]("bqbDVGVzVVVqVbYX",(0xb4),5)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("WGzbzAqzstqGAtAfeYeYqRAR",(0x4d),1)) .. (Ao9[7]("XbbRVfYcYXeYDfGRsWstqAtA",(0x4d),1)))]=(((2-1)==0x1)),
+[((Ao9[7]("sztYqAtztttGAbAs",(0x7d),4)) .. (Ao9[7]("qXtteqDqDDDRDbGA",(0x7d),4)) .. (Ao9[7]("YWeqeGebDADYDGGY",(0x7d),4)))]=((0x0==0x0)),
+[((Ao9[7]("GbRAXAbsRG",(0xef),2)) .. (Ao9[7]("XRXVXGRWRD",(0xef),2)) .. (Ao9[7]("VXcAccWAcz",(0xef),2)) .. (Ao9[7]("VYVccDcRWG",(0xef),2)) .. (Ao9[7]("cqcDcVWY",(0xef),2)))]=((0x0==0x0)),
+[((Ao9[7]("VcbRVsbYVqccWRcWWzWGXbXt",(0x97),5)) .. (Ao9[7]("fqzbzWzDzAXfXbXqXAXeXtRe",(0x97),5)))]=((not(0x1==0x0))),
+[((Ao9[7]("VqcDVeWqcYcRWcWtftfcqVtV",(0x1f),4)) .. (Ao9[7]("zYzGzGsqsYsAqsqDqAqRtYtt",(0x1f),4)))]=((1<2)),
+[((Ao9[7]("YGAfefeqDb",(0xff),6)) .. (Ao9[7]("AXYDebeYDV",(0xff),6)) .. (Ao9[7]("sbsfqeqfAt",(0xff),6)) .. (Ao9[7]("sYqqqztttR",(0xff),6)) .. (Ao9[7]("szqftYtb",(0xff),6)))]=((0x0==0x0)),
+[((Ao9[7]("VccAWcccfRfs",(0xa6),2)) .. (Ao9[7]("sszcWRWVWGfW",(0xa6),2)) .. (Ao9[7]("zbsesXsfqbtA",(0xa6),2)) .. (Ao9[7]("zcsqscqYqDqb",(0xa6),2)))]=((1<2)),
+[((Ao9[7]("fzztzVqGqbtztbADecYctqtq",(0x55),1)) .. (Ao9[7]("VtbqVeYtebDWGVGVsYqbtbAV",(0x55),1)))]=((0x0==0x0)),
+[((Ao9[7]("XWXYbYRGVs",(0xb9),6)) .. (Ao9[7]("GfXcbsRbVq",(0xb9),6)) .. (Ao9[7]("eseYeVDYGX",(0xb9),6)) .. (Ao9[7]("YceDDADfGA",(0xb9),6)) .. (Ao9[7]("eVDeDXGs",(0xb9),6)))]=(((2-1)==0x1)),
+[((Ao9[7]("sztYqAtztt",(0x7d),4)) .. (Ao9[7]("sftqqGtGAq",(0x7d),4)) .. (Ao9[7]("YGeGecezDe",(0x7d),4)) .. (Ao9[7]("YWesetecec",(0x7d),4)) .. (Ao9[7]("YfeYeYDs",(0x7d),4)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("ztqzstqDsGstsVqzsqsqeXGs",(0x3e),5)) .. (Ao9[7]("bzYcYbYAYtYXeXeXeXeceGDz",(0x3e),5)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("qXDeAsfcVRsYGqsc",(0xd4),3)) .. (Ao9[7]("qcAsqYtReWtsqqVW",(0xd4),3)) .. (Ao9[7]("GcqstYYXRcfscYYX",(0xd4),3)))]=((not(0x1==0x0))),
+[((Ao9[7]("stsqtftXYzecYGDqDqRzWYcf",(0x82),1)) .. (Ao9[7]("ezetDDGWsbqDqYtqAVcWWbWt",(0x82),1)))]=((0x0==0x0)),
+[((Ao9[7]("AVesAzeVYfeADDec",(0xa9),4)) .. (Ao9[7]("YYYfGWXWRtReRXRV",(0xa9),4)) .. (Ao9[7]("GbXsXtXDXzRtRbRX",(0xa9),4)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("cscWWYcXWeWs",(0xa5),5)) .. (Ao9[7]("WGWVcecWRcXc",(0xa5),5)) .. (Ao9[7]("RWRfRzRWRzRt",(0xa5),5)) .. (Ao9[7]("XYRcRRRWReRs",(0xa5),5)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("RsbeRYVsbAbX",(0xfe),4)) .. (Ao9[7]("RWRAbAbWWcfc",(0xfe),4)) .. (Ao9[7]("WAWDWRWzWWfe",(0xfe),4)) .. (Ao9[7]("cWWsWeWbWffX",(0xfe),4)))]=((1<2)),
+[((Ao9[7]("zbszzfqbsWqtteqVtVAeDYGY",(0x68),4)) .. (Ao9[7]("AWYsYAYRYGeseqefeVDDDeDb",(0x68),4)))]=((1<2)),
+[((Ao9[7]("WVftzVfVsXzz",(0x87),2)) .. (Ao9[7]("qzqVzXzbzDsc",(0x87),2)) .. (Ao9[7]("qfqftRAsARYt",(0x87),2)) .. (Ao9[7]("qVtYtGAAARAf",(0x87),2)))]=((1<2)),
+[((Ao9[7]("XbRGXbXfRzRbXARG",(0x2),5)) .. (Ao9[7]("RqRqcXcscAWXWeWs",(0x2),5)) .. (Ao9[7]("cqcecsWcWcWsWqWs",(0x2),5)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("WRzcfRfesYqR",(0x47),1)) .. (Ao9[7]("cffbzXfsYWYe",(0x47),1)) .. (Ao9[7]("XYbzbtVGYset",(0x47),1)) .. (Ao9[7]("RcbVbsVAYDeW",(0x47),1)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("ftfzztfDzGzt",(0xb6),5)) .. (Ao9[7]("zezRfAfAVfbf",(0xb6),5)) .. (Ao9[7]("VzVcVRVYVAVR",(0xb6),5)) .. (Ao9[7]("bGVWVtVDVWVX",(0xb6),5)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("bAVRVtVRWtctWzWD",(0xb0),2)) .. (Ao9[7]("fGfbzYzWsYssWWWz",(0xb0),2)) .. (Ao9[7]("ftfDfczbsqsXsWqX",(0xb0),2)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("ccfsqAtqAetzYDYzYDDDeRGt",(0xf7),6)) .. (Ao9[7]("cWWbfXfbzbzbsbqeqftqtXtz",(0xf7),6)))]=(((2-1)==0x1)),
+[((Ao9[7]("qXqzAXtXYeAc",(0x4a),2)) .. (Ao9[7]("eceXAeAGAAYR",(0x4a),2)) .. (Ao9[7]("ebDtDRDcGDGz",(0x4a),2)) .. (Ao9[7]("ebDtDeDWGqGe",(0x4a),2)))]=((1<2)),
+[((Ao9[7]("XARXXGbARDRVbfbY",(0xf1),4)) .. (Ao9[7]("XcRDceWeWbWWWzfG",(0xf1),4)) .. (Ao9[7]("ctcYcVWqWAWWWffq",(0xf1),4)))]=(((2-1)==0x1)),
+[((Ao9[7]("WbcGWbzffzfbzAfGzRfRVsbX",(0xaa),5)) .. (Ao9[7]("XGRYRGbWbRbsbGbebqVfVAVG",(0xaa),5)))]=((0x0==0x0)),
+[((Ao9[7]("VtVVVtWtceWf",(0x8b),6)) .. (Ao9[7]("DfXtVecAWGWq",(0x8b),6)) .. (Ao9[7]("DzGcXAXzRYRV",(0x8b),6)) .. (Ao9[7]("GsGVXbRsRYRf",(0x8b),6)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("sssWqYsXqeqssetRAAAADfGf",(0x45),5)) .. (Ao9[7]("eWefeReVeteAeqDbDcDzDADt",(0x45),5)))]=((not(0x1==0x0))),
+[((Ao9[7]("tYtVYYAYeqYX",(0x3e),2)) .. (Ao9[7]("DXDYYqYAAzee",(0x3e),2)) .. (Ao9[7]("DeDXGYGGXtXV",(0x3e),2)) .. (Ao9[7]("DeDeGYGXGbXY",(0x3e),2)))]=((1<2)),
+[((Ao9[7]("AeYVYYYVDYeYGqDX",(0x1e),2)) .. (Ao9[7]("GYGbXDXzRDRtDzGq",(0x1e),2)) .. (Ao9[7]("GtXsXtXVReRGRfbR",(0x1e),2)))]=(((2-1)==0x1)),
+[((Ao9[7]("DzXeGfXeRfXfbVbt",(0xe4),2)) .. (Ao9[7]("bfVYcscRWsccbRbV",(0xe4),2)) .. (Ao9[7]("VtVGVWcXcWWqWXfA",(0xe4),2)))]=((0x0==0x0)),
+[((Ao9[7]("VVcYVVWVcffG",(0x82),6)) .. (Ao9[7]("GGXVVfccfsWb",(0x82),6)) .. (Ao9[7]("GWXtXzRRRWbY",(0x82),6)) .. (Ao9[7]("XqXRXbRVbsbR",(0x82),6)))]=(((2-1)==0x1)),
+[((Ao9[7]("VYWVWYzffqzDqWqz",(0x2c),1)) .. (Ao9[7]("bzWWRDVsVWVYYfef",(0x2c),1)) .. (Ao9[7]("zAXVRfbcbDVsYqeV",(0x2c),1)))]=(((2-1)==0x1)),
+[((Ao9[7]("XsReXYbsRARXbVbqVqVVfbzb",(0xee),4)) .. (Ao9[7]("cAcDcecRcfWtWcfsftfbffzD",(0xee),4)))]=((not(0x1==0x0))),
+[((Ao9[7]("qsebzDYqAWDGVADW",(0xb5),3)) .. (Ao9[7]("WYGzWtXYWRYAWAWc",(0xb5),3)) .. (Ao9[7]("eYqzYtDeYXbAsDcR",(0xb5),3)))]=((1<2)),
+[((Ao9[7]("XfbYRWbYVWbWcbcq",(0xc5),2)) .. (Ao9[7]("cbWtWzfXfzfVcXcb",(0xc5),2)) .. (Ao9[7]("cbWsfsfDfGzqzAzV",(0xc5),2)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("WfzWfbfYsVqXAVtetWeAqsAt",(0x46),1)) .. (Ao9[7]("XAbfbeVWYsetDcDXGYstqctY",(0x46),1)))]=(((2-1)==0x1)),
+[((Ao9[7]("RYbRRXVYbGbc",(0x2),4)) .. (Ao9[7]("bqRGbGVqfszs",(0x2),4)) .. (Ao9[7]("WGWbfsfqfAfD",(0x2),4)) .. (Ao9[7]("WAWXWVftfqfX",(0x2),4)))]=(((2-1)==0x1)),
+[((Ao9[7]("DXDzGXRtRebb",(0xd8),1)) .. (Ao9[7]("GzGRDRRGWczD",(0xd8),1)) .. (Ao9[7]("AeAcAAcsWffR",(0xd8),1)) .. (Ao9[7]("tXAXAecYWAfX",(0xd8),1)))]=((0x0==0x0)),
+[((Ao9[7]("AWetYqeWesee",(0xab),4)) .. (Ao9[7]("YbYsesebXRRR",(0xab),4)) .. (Ao9[7]("XsXAXDXVXWRD",(0xab),4)) .. (Ao9[7]("GbGcXtXDXfRe",(0xab),4)))]=((0x0==0x0)),
+[((Ao9[7]("tbAGtbtfAz",(0x52),5)) .. (Ao9[7]("tVAstDtDtX",(0x52),5)) .. (Ao9[7]("DtGbGWGfGW",(0x52),5)) .. (Ao9[7]("DVDADGGbGb",(0x52),5)) .. (Ao9[7]("DVDGDGGb",(0x52),5)))]={range=(0xe*0xc+0x7),behind=(0x5*0x2+0x7)},
+[((Ao9[7]("GtRzXtRDXGXtXVRz",(0x7e),5)) .. (Ao9[7]("DRRRcsWXWVcsWcWt",(0x7e),5)) .. (Ao9[7]("AXcfcRcYcGcDWWWX",(0x7e),5)))]={range=(0x1e78-0x1db0),behind=(0xc0-0xb0)},
+[((Ao9[7]("GsXeGYRsXAXXRVRqbqbVWbfb",(0xde),4)) .. (Ao9[7]("VAVDVRVXcYcYcbWYWXWDWzfX",(0xde),4)))]={range=(0x2a*0x2+0x10),behind=(0x9*0x1+0x7)},
+[((Ao9[7]("eeefeeGeDXXq",(0xe8),6)) .. (Ao9[7]("qqteeXDDGbGY",(0xe8),6)) .. (Ao9[7]("qXqzteAsAGAf",(0xe8),6)) .. (Ao9[7]("qYtqtVtWAGYD",(0xe8),6)))]={range=(0x1f40-0x1e78),behind=((24+0x115)-0x115)},
+[((Ao9[7]("bYVRbXcYVGVc",(0x12),4)) .. (Ao9[7]("VqbGVGcqzsss",(0x12),4)) .. (Ao9[7]("fGfbfVzszXzz",(0x12),4)) .. (Ao9[7]("fefXffzAzGzc",(0x12),4)))]={range=((100+0xa0)-0xa0),behind=(0x22*0x2+0x7)},
+[((Ao9[7]("XYRRXXbYRGRcbzbe",(0xf2),4)) .. (Ao9[7]("XWRGcDWDWVWfWffR",(0xf2),4)) .. (Ao9[7]("VfcRczWAWGWXfAfG",(0xf2),4)))]={range=(0x343-0x31b),behind=(0x2*0x2+0x10)}
 }
-local Dh8Hj={
-firstskill={((pk[7]("cDcGcfcfGsebbAGfGzGqGeeX",(0xb3),2))),((pk[7]("AbXeXXctVWRDVDVDVGVqbsbRRb",(0xc7),2))),((pk[7]("DeqRqeqt",(0x5d),5)) .. (pk[7]("Wbqtqctc",(0x5d),5)) .. (pk[7]("DqsVqWtc",(0x5d),5)) .. (pk[7]("DDqzqzsR",(0x5d),5)) .. (pk[7]("zt",(0x5d),5))),((pk[7]("DYRGeGReeesGtRDWDctXtVWq",(0x4f),4))),((pk[7]("eAYsYbRfRDRWRR",(0x3a),4))),((pk[7]("XDXXfAcWfWqfVGVYbGYtbA",(0x92),6))),((pk[7]("zADsDWDXDYttsWtYzYWbWszWzXWf",(0x44),5))),((pk[7]("bcfqftfWfAfWfAfWGWfeVcbqbV",(0x1),5)))},
-secondskill={((pk[7]("eqVXGbVGYtDDqzqcXYXRfWeA",(0x1d),3))),((pk[7]("GcefRVtztcWczeztqbDcqVXVXDfG",(0x54),1))),((pk[7]("ffcDcfVsXVAtbfGWGqYcYXRqRXYW",(0x6e),6))),((pk[7]("DYWqWcstsVARAqctcAGqczVWYYYV",(0x98),1))),((pk[7]("WDzWzzztsVsDsYzz",(0x6),6))),((pk[7]("eYYsYAGAYXGGYcYYGeYq",(0x9f),5)) .. (pk[7]("YbcbRfGDYGGGGsGGYq",(0x9f),5))),((pk[7]("tsWRsVqcsqXbWVVVcffVVsVq",(0x9a),1)) .. (pk[7]("WeWWqDqqDsssXRfecqfWbb",(0x9a),1))),((pk[7]("ebYVtYcRGbtRRtzDGzYztqGsYXDq",(0x9f),3)))},
-thirdskill={((pk[7]("zqDbDeWbze",(0xcb),5))),((pk[7]("DeRXezeWDAeRsRDXqezYtXWYWDWf",(0x53),4))),((pk[7]("VGfYbYbzGDfYezebRcDY",(0x4),1))),((pk[7]("YWGRRAReRqeDRc",(0x61),6))),((pk[7]("AbbGqtbtXztfVYWRDWAA",(0xed),3))),((pk[7]("cGGcqqWAVDsGebGAesqDRezc",(0xc3),3))),((pk[7]("AWqDXfAscfYDVDbcVeYVGAGG",(0xc1),1))),((pk[7]("YfRDRstcssDXDstDDctbtGWGzssG",(0x55),2)))},
-fourthskill={((pk[7]("zzztzYsVzA",(0x14),6)) .. (pk[7]("WRWbzAWYDz",(0x14),6)) .. (pk[7]("WRDbetzRqt",(0x14),6)) .. (pk[7]("ztWYsqsfqf",(0x14),6))),((pk[7]("szzXAGXzbzbVsDesVVtRssscDRcD",(0x3b),3))),((pk[7]("VqfXVtRfeeGXYXet",(0x3),1))),((pk[7]("RbeqefeXzt",(0x82),2)) .. (pk[7]("zVeGeWDADz",(0x82),2)) .. (pk[7]("etReezDXWz",(0x82),2)) .. (pk[7]("eVDVDb",(0x82),2))),((pk[7]("fecAVfGReXbWbDbYRY",(0xc5),2))),((pk[7]("ADqfAbAbXzcXcWVR",(0xbd),1))),((pk[7]("zXzesXqXftVRXtXbXRVW",(0xe),2))),((pk[7]("bsczbbVWeeVAeWceVcbbVeVe",(0x8c),5)))}
+local XMj={
+firstskill={((Ao9[7]("zqWWWGzefbqteqAYtttYefeX",(0x33),1))),((Ao9[7]("eDDqDeGsDWDzRRWVbzRYXDXbRf",(0xf6),5))),((Ao9[7]("zVXfReAXqzWs",(0xfb),3)) .. (Ao9[7]("qzzfYYGbsVet",(0xfb),3)) .. (Ao9[7]("tzDYzXczts",(0xfb),3))),((Ao9[7]("WbzezGfszXbWWRzAzDfXqeqf",(0xb0),5))),((Ao9[7]("ARfXVXtRXRcRRV",(0xe0),3))),((Ao9[7]("WzRWeVtRtYAqfAYqszfccX",(0x22),3))),((Ao9[7]("tetztqtceDetARYfRfXsRGVRbcWV",(0x8b),1))),((Ao9[7]("RYRWbzRADcVcccWsWXfczGzWWG",(0x63),6)))},
+secondskill={((Ao9[7]("zRfcGqqeWRczWeXYGRVWssAG",(0xdc),3))),((Ao9[7]("fzzqzWWGVbqsqftYAtAbAYYGYVYt",(0xc),6))),((Ao9[7]("DqYtYcGDDXGsGRGWAsYzGzGeGGGe",(0x6a),5))),((Ao9[7]("qetYteYbGcAzAcYXYqeAeYDYDcXY",(0x1d),2))),((Ao9[7]("tGARAbAXeqYGeYAb",(0xff),6))),((Ao9[7]("zDXbfsDeXVqffYVXqzYs",(0x8b),3)) .. (Ao9[7]("tVzqVYXVbfXYeVfVtt",(0x8b),3))),((Ao9[7]("WDztfszRfzfGbXWtfbqDsfqe",(0x31),5)) .. (Ao9[7]("fWzfzbzebfWXzczGfGqfqq",(0x31),5))),((Ao9[7]("bWbfVWbXXDWDfDfbztsDseqAszsW",(0x40),6)))},
+thirdskill={((Ao9[7]("szzzzWzVqq",(0x5e),4))),((Ao9[7]("btbXVfVGWAWVVVzcbtAtqbAbAWAq",(0x8),1))),((Ao9[7]("sXtVtWAeYYqVDVeWeWeV",(0x59),5))),((Ao9[7]("DeeseqeRefYteD",(0x63),5))),((Ao9[7]("RzGRXzXGRDWzVqRWbWbD",(0xe2),4))),((Ao9[7]("WzcVcVcfWYWzWzWfAGqRfczt",(0x2b),4))),((Ao9[7]("eGGeRqReRWWeVqXsXbXzXzXW",(0x7c),5))),((Ao9[7]("ezDGGAYfAAXsRARGbfbcVVVVcAVV",(0x93),6)))},
+fourthskill={((Ao9[7]("WRcqcbWtcctezGfbzqfb",(0x28),4)) .. (Ao9[7]("VfcWqDzXWqWsWcWVfzfG",(0x28),4))),((Ao9[7]("tsqctqYWXYYDAcesYWeVeRDeDYRf",(0x15),2))),((Ao9[7]("cYffzcbecDqDsbqc",(0x37),5))),((Ao9[7]("RAbsVqXG",(0xb5),6)) .. (Ao9[7]("RWRRbcVq",(0xb5),6)) .. (Ao9[7]("XzXAeRbG",(0xb5),6)) .. (Ao9[7]("RtRRbVVG",(0xb5),6)) .. (Ao9[7]("bGbG",(0xb5),6))),((Ao9[7]("WcfAzeqVYYzzzWsbAb",(0x78),2))),((Ao9[7]("YfeXYzDGDAGGXsDf",(0xde),6))),((Ao9[7]("fzzGzzszARDDtRAAADeb",(0x56),2))),((Ao9[7]("sYsfsctsAcGAtGGbtzYbYYDW",(0x3b),2)))}
 }
-local ZNzA={
-[((pk[7]("VtfeVYfVAVDzqqzzAtARWYfc",(0x92),3)))]=((21+0x2d6)-0x2d6),
-[((pk[7]("YsRfRDeVDbscDcDctqDRtYWXqs",(0x5e),2)))]=(0x2*0x2+0xf),
-[((pk[7]("GzGXGeYzYVGe",(0x75),6)) .. (pk[7]("XqGGYGbXccRX",(0x75),6)) .. (pk[7]("YtYRYeRqGs",(0x75),6)))]=((17+0x181)-0x181),
-[((pk[7]("cqzRYbzqcDVcAzVDYGVAbzqR",(0xc5),3)))]=(18.5*1.0),
-[((pk[7]("cqbeVRYzYbRcRt",(0x15),1)))]=(18.6+0x1-0x1),
-[((pk[7]("AbsWqYqWsqDbXbscsbXGXc",(0x61),5)))]=(21.5*1.0),
-[((pk[7]("VzVRbtGbYsGGbAcYeVesDsDYteeq",(0x44),6)))]=((22+0x1ed)-0x1ed),
-[((pk[7]("ztzfzAAWccqcqcAqAYAcARXfVR",(0x7),2)))]=((23+0x77)-0x77),
-[((pk[7]("bcffAcVctb",(0xd0),3)) .. (pk[7]("ffWcGfDftc",(0xd0),3)) .. (pk[7]("DcRffVqYXc",(0xd0),3)) .. (pk[7]("ffYcYctc",(0xd0),3)))]=(0x8*0x2+0x3),
-[((pk[7]("eDetDtDcWtqetVWGWGWXzYqY",(0x4f),2)) .. (pk[7]("eADcDGDADbzzAYzDWYzczW",(0x4f),2)))]=(0x2d6-0x2c0),
-[((pk[7]("XGXRXDzWqXfzAcAbzYeRqtzzcqAq",(0xe),3)))]=(18.3*1.0),
-[((pk[7]("bYGGGYeWWsRXRseDRcebeGDGtsWG",(0x75),2)))]=(21.5+0x1-0x1),
-[((pk[7]("bGbVGcYbYWRGRetc",(0x9d),2)))]=(24.3+0x0),
-[((pk[7]("RbDqecDAtAeAYGzfzYssqsWV",(0xe),6)))]=(23.2+0x0),
-[((pk[7]("tsWWWAqGfcszsqseqtqcAeAGXfct",(0x10),2)))]=(0xf*0x1+0x6),
-[((pk[7]("AWqGqsqRqcAcAYAYXcGqcefActfR",(0xb4),4)))]=(0xf*0x1+0x6),
-[((pk[7]("YtGtbebYYz",(0x20),4)))]=(0x9a-0x8f),
-[((pk[7]("GYVqbtbDGsbGDGGqtYebYqRbYRRA",(0x11),4)))]=(17.8+0x1-0x1),
-[((pk[7]("VYbtbzVXXYRDRzRtRYGG",(0x6d),6)))]=(0xac-0x92),
-[((pk[7]("AGfDXfXecccRbq",(0xf0),2)))]=(22.3+0x1-0x1),
-[((pk[7]("sDtVzDWfzXfDqWzRsRsX",(0x83),4)))]=(21.7+0x0),
-[((pk[7]("DWWAWWzcWcWVWRsctVXsstsq",(0xd5),5)))]=(0x12f-0x11d),
-[((pk[7]("eGRDRVeDeRsfWVDztttAtftf",(0x4b),4)))]=(25.7+0x0),
-[((pk[7]("YRtsDAtDzczeqWsDsqzsszfffWcD",(0x69),1)))]=(15.7+0x1-0x1),
-[((pk[7]("befYVeRRfqYYYtee",(0xfd),1)))]=(19.5+0x0),
-[((pk[7]("fYcDfeGc",(0xea),2)) .. (pk[7]("fzcXcsce",(0xea),2)) .. (pk[7]("ctVYRXVc",(0xea),2)) .. (pk[7]("fRcXcqcc",(0xea),2)) .. (pk[7]("ccVc",(0xea),2)))]=(18.5*1.0),
-[((pk[7]("bfcsfYccYWVYfYfqfV",(0xff),5)))]=(24.8+0x0),
-[((pk[7]("bYbbGXYsGD",(0x8a),6)) .. (pk[7]("bfbqGDbXfY",(0x8a),6)) .. (pk[7]("bfcqXbGfYb",(0x8a),6)) .. (pk[7]("bbbXGeYWRW",(0x8a),6)))]=(18.7+0x1-0x1),
-[((pk[7]("GqGtGAeWWcRbRteqeWDDeRDVDcsz",(0x70),2)))]=(20.7+0x1-0x1),
-[((pk[7]("czcYcbVeGbDWbADcbRYcYzeG",(0xac),2)))]=(18.5*1.0),
-[((pk[7]("AGbVGfGXYXtXztGeAYtc",(0x62),3)))]=(0xc*0x1+0xa),
-[((pk[7]("DsDRDqtYtcWYzAWs",(0x28),6)))]=(0x126-0x111)
+local o8b={
+[((Ao9[7]("DRGeGqGqRWWYXzbqRcRfbXWs",(0xda),2)))]=(0x9*0x2+0x3),
+[((Ao9[7]("sXDRsXYRqbGWzRGRARcXARqRXV",(0x10),3)))]=(0xd2-0xbf),
+[((Ao9[7]("WXfsfYfVfs",(0x64),6)) .. (Ao9[7]("fYVzbqfzsq",(0x64),6)) .. (Ao9[7]("WffYcAbbsq",(0x64),6)) .. (Ao9[7]("zWsb",(0x64),6)))]=(0x393-0x382),
+[((Ao9[7]("tesYqYsGqGDYADqbtqtzAtAW",(0x67),4)))]=(18.5*1.0),
+[((Ao9[7]("WbfbzsfczWsXfb",(0x55),6)))]=(18.6+0x0),
+[((Ao9[7]("XtXRRXbYRYDbVfVzcffAcX",(0x80),6)))]=(21.5+0x0),
+[((Ao9[7]("XqXcXzbRVtbbRYGVWXWtftfVzWWA",(0x66),6)))]=(0x2*0x2+0x12),
+[((Ao9[7]("YzeXDbYftGGGXGXVRAbGVtVXRt",(0xa8),6)))]=(0x17d-0x166),
+[((Ao9[7]("ttAVtRYRYXYADD",(0x91),1)) .. (Ao9[7]("qeAWAqezsWGsDD",(0x91),1)) .. (Ao9[7]("szAGtzezef",(0x91),1)))]=(0x1d7-0x1c4),
+[((Ao9[7]("sbtDAYeeeVeVqYDD",(0xdb),5)) .. (Ao9[7]("tftbAteqYWefebee",(0xdb),5)) .. (Ao9[7]("DDqsAYYzezeDeR",(0xdb),5)))]=(0x7*0x3+0x1),
+[((Ao9[7]("sXeAYRGAGRDRRcXXzRXfcbcsWDfc",(0xb1),1)))]=(18.3+0x0),
+[((Ao9[7]("DWDqDeDqDcDDGRGRXXWqbVRtRWRb",(0xc0),4)))]=(21.5+0x1-0x1),
+[((Ao9[7]("RsbtbAbqVbVsVWbA",(0x96),6)))]=(24.3*1.0),
+[((Ao9[7]("RzVRbWVbcbbbRsfczqzXsXWf",(0x5a),6)))]=(23.2+0x1-0x1),
+[((Ao9[7]("GYYtVssWfRVVcXXGVYYtVqRzDWsX",(0x82),3)))]=(0x3*0x2+0xf),
+[((Ao9[7]("zDzsfXztfWzWsqsqsWeRAAqbtett",(0x48),4)))]=(0x6*0x2+0x9),
+[((Ao9[7]("ztfYRYcGqe",(0xdf),3)))]=((11+0x2b0)-0x2b0),
+[((Ao9[7]("qYWbWqXDszeGqXGVcYfVWsRGqcbq",(0xda),3)))]=(17.8+0x1-0x1),
+[((Ao9[7]("AfYbeXGYbfeVDXGbGfbz",(0x7),2)))]=(0x34-0x1a),
+[((Ao9[7]("bWRXRRXqXDXbRf",(0x7f),5)))]=(22.3*1.0),
+[((Ao9[7]("YWVADRXccqXVAqzGccXq",(0xa),3)))]=(21.7+0x0),
+[((Ao9[7]("ezDVRVRXVYbGbzcsXGWRzXzY",(0xe3),1)))]=((18+0xe2)-0xe2),
+[((Ao9[7]("YceseDezGqYfAYXtRYRfbcRY",(0xb6),6)))]=(25.7*1.0),
+[((Ao9[7]("XYGXGcGXXAGWRsRsRzfXcRbsbXbc",(0xd7),4)))]=(15.7+0x0),
+[((Ao9[7]("fVzqzAebtRsRtetA",(0x51),1)))]=(19.5+0x0),
+[((Ao9[7]("efAsAWYDYX",(0x9f),4)) .. (Ao9[7]("AsAzAGYWRG",(0x9f),4)) .. (Ao9[7]("esYsAXYsYf",(0x9f),4)) .. (Ao9[7]("AXYAAz",(0x9f),4)))]=(18.5+0x0),
+[((Ao9[7]("efDYXVRWcYRebVWqWc",(0xda),1)))]=(24.8+0x1-0x1),
+[((Ao9[7]("cAbVVYVcVD",(0x12),4)) .. (Ao9[7]("zDcXVVctVV",(0x12),4)) .. (Ao9[7]("bXVGssftVV",(0x12),4)) .. (Ao9[7]("bqbWbccsVX",(0x12),4)))]=(18.7+0x1-0x1),
+[((Ao9[7]("YGXWRXbfbtVtWWWqzzbWWssDqeAq",(0xf0),1)))]=(20.7+0x0),
+[((Ao9[7]("cXcffsWcWsbRsectqWqttXsz",(0x38),6)))]=(18.5+0x0),
+[((Ao9[7]("GfDDDzGqVbRRGVGGGVGz",(0xc2),4)))]=(0x12*0x1+0x4),
+[((Ao9[7]("qqqVqttbtDAbYAAq",(0x1b),6)))]=((21+0x27f)-0x27f)
 }
-if pk[6](pk[10][3])~=1922668461 then error(0xba69) end
-local _mn0={
-firstskill=(0xa9-0xa9),
-secondskill=((0+0x86)-0x86),
-thirdskill=(0x62-0x62),
-fourthskill=(0x0-0x0)
+if(((370*2962+3)%66)>=0x42)then end
+local xLDZ={
+firstskill=(0x1ee-0x1ee),
+secondskill=((0+0x1e6)-0x1e6),
+thirdskill=(0x371-0x371),
+fourthskill=((0+0x305)-0x305)
 }
-if pk[6](pk[10][4])~=981375323 then error(0x78ed) end
-local fZpy={
-[((pk[7]("WqWRWqsqzfqt",(0x18),6)) .. (pk[7]("RteqWfzAsVss",(0x18),6)) .. (pk[7]("RVetefeYDXDR",(0x18),6)) .. (pk[7]("RzeseYDWDGtq",(0x18),6)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("tYtceAefesDVDzDVWztzzDWX",(0x5f),2)) .. (pk[7]("tGWzWWWYztzAsDsXqDqbAtAV",(0x5f),2)))]=((0x0==0x0)),
-[((pk[7]("VAVeVAGAbcYW",(0x97),6)) .. (pk[7]("AWXAVcbXGbGq",(0x97),6)) .. (pk[7]("AsXzXcXRfffe",(0x97),6)) .. (pk[7]("AVAeXGfsfVcz",(0x97),6)))]=((0x0==0x0)),
-[((pk[7]("qVXcXAADfXcsbebc",(0xca),1)) .. (pk[7]("stXezsWRYbYARfef",(0xca),1)) .. (pk[7]("tcWbzezAGsYRRWeq",(0xca),1)))]=(((2-1)==0x1)),
-[((pk[7]("DDtADetAWetezGzz",(0x53),2)) .. (pk[7]("sWscqtqVAtqYzVzG",(0x53),2)) .. (pk[7]("zesVqDqqqXqeAGAR",(0x53),2)))]=((not(0x1==0x0))),
-[((pk[7]("cftqcDzGXcqsttbG",(0x64),3)) .. (pk[7]("eGADbseccYXDXtDY",(0x64),3)) .. (pk[7]("VGADRsWfRGqDqsDf",(0x64),3)))]=((0x0==0x0)),
-[((pk[7]("GqYVGcRqYfYYeDRAeADDWeze",(0x33),4)) .. (pk[7]("DfDbDetztbtcteWqWcWRzfzf",(0x33),4)))]=((not(0x1==0x0))),
-[((pk[7]("WfqfVcffXcff",(0x50),3)) .. (pk[7]("RYGGeccctfec",(0x50),3)) .. (pk[7]("DGzGfGWGsGqY",(0x50),3)) .. (pk[7]("XGzGRGsGDGWG",(0x50),3)))]=(((2-1)==0x1)),
-[((pk[7]("RVRtDtesDY",(0x5c),6)) .. (pk[7]("YbRceYeXDR",(0x5c),6)) .. (pk[7]("VcbtbfGtYq",(0x5c),6)) .. (pk[7]("VVbXbYGqYD",(0x5c),6)) .. (pk[7]("bWGtGqYD",(0x5c),6)))]=((1<2)),
-[((pk[7]("qYWfWtYqqfVYRDfsccRGAtDs",(0xdc),3)) .. (pk[7]("RGGfAsDDXGcfesbDYGsfqsYt",(0xdc),3)))]=((not(0x1==0x0))),
-[((pk[7]("tDeGXccsctXG",(0xa4),3)) .. (pk[7]("YqAfWcfqeDDY",(0xa4),3)) .. (pk[7]("bsGfzGzDVsVc",(0xa4),3)) .. (pk[7]("tsRftGsDbsDf",(0xa4),3)))]=(((2-1)==0x1)),
-[((pk[7]("tcRtYeAADDGfGWXbbqXYXXfe",(0x57),3)) .. (pk[7]("AfGtfVYzYsbYXAqeGDYcsWqV",(0x57),3)))]=(((2-1)==0x1)),
-[((pk[7]("ttWAtqztWs",(0x7f),4)) .. (pk[7]("tDWztcWczz",(0x7f),4)) .. (pk[7]("scqcqRAtAq",(0x7f),4)) .. (pk[7]("sYqDqcAtqe",(0x7f),4)) .. (pk[7]("sRseqAAt",(0x7f),4)))]=(((2-1)==0x1)),
-[((pk[7]("sDsYqssfqqqD",(0xe5),5)) .. (pk[7]("qXqbsqsYtGDG",(0xe5),5)) .. (pk[7]("tYtRtetVtttq",(0xe5),5)) .. (pk[7]("DVtctqtYtttW",(0xe5),5)))]=((0x0==0x0)),
-[((pk[7]("GRYXGRRRRteV",(0x6f),6)) .. (pk[7]("fVcRYtYeezRY",(0x6f),6)) .. (pk[7]("fecYceVcbDbX",(0x6f),6)) .. (pk[7]("fbccceVAbfbe",(0x6f),6)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("GXGVRzReeWDXDWWR",(0x3d),1)) .. (pk[7]("YGGGVtVtVRsqqsAc",(0x3d),1)) .. (pk[7]("fWcRVWbfbzsWqWAz",(0x3d),1)))]=((0x0==0x0)),
-[((pk[7]("XbXXqsqAqWAfAtAfftXtfRfq",(0x1),2)) .. (pk[7]("XfXVfqfcfYcbVzVbVYbAbeGf",(0x1),2)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("fDqfAWVbeqVYqXce",(0x47),3)) .. (pk[7]("GssYsAARttfczXWR",(0x47),3)) .. (pk[7]("bsXYWAGeYDDczWbb",(0x47),3)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("WWWezWWAzXzWqbseqtqtDfDD",(0xd6),5)) .. (pk[7]("XeXGXRXXXsXWDfDbDeDqDXtf",(0xd6),5)))]=((0x0==0x0)),
-[((pk[7]("fqfRfqVqcfbt",(0xb8),6)) .. (pk[7]("stqqffcAVVVs",(0xb8),6)) .. (pk[7]("sfseqsAtAXAR",(0xb8),6)) .. (pk[7]("sbsGqVAzAbXA",(0xb8),6)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("WDzAWezAsezeqGqz",(0x33),2)) .. (pk[7]("AsAXXtXVftXYqVqG",(0x33),2)) .. (pk[7]("AWAfXtXDXGfsfAct",(0x33),2)))]=((0x0==0x0)),
-[((pk[7]("RVeXRVRReeeVRzeX",(0xb2),5)) .. (pk[7]("etetVfVDVzbfbWbt",(0xb2),5)) .. (pk[7]("VtVGVzbGbcbGbAbz",(0xb2),5)))]=((1<2)),
-[((pk[7]("WbeqWYqXte",(0xc7),3)) .. (pk[7]("qVXqRYWXDe",(0xc7),3)) .. (pk[7]("qeeDqffzcb",(0xc7),3)) .. (pk[7]("DeGDYctWVb",(0xc7),3)) .. (pk[7]("VDecsWVb",(0xc7),3)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("eVtctADDWX",(0x6a),1)) .. (pk[7]("ebtRtVDfzD",(0x6a),1)) .. (pk[7]("bWqsstqDAD",(0x6a),1)) .. (pk[7]("bbsRqcqfAY",(0x6a),1)) .. (pk[7]("besYqAqA",(0x6a),1)))]=((0x0==0x0)),
-[((pk[7]("WXWVszseqWAXAWfR",(0x9d),1)) .. (pk[7]("zGWGDtDtDRWqzzGc",(0x9d),1)) .. (pk[7]("ADXeDWtVtWWDzeGY",(0x9d),1)))]=(((2-1)==0x1)),
-[((pk[7]("VfGtbtGRGq",(0xc1),2)) .. (pk[7]("bXbcbqGbGs",(0xc1),2)) .. (pk[7]("RAeteVDteY",(0xc1),2)) .. (pk[7]("RfRceceXDq",(0xc1),2)) .. (pk[7]("RYeceRDX",(0xc1),2)))]=(((2-1)==0x1)),
-[((pk[7]("XtfXfDfXVDcDVYVs",(0xe2),2)) .. (pk[7]("bsbXGWGbYWGRVbVY",(0xe2),2)) .. (pk[7]("bqbsbYGfGbYsYVRW",(0xe2),2)))]=((0x0==0x0)),
-[((pk[7]("tfAqzDRGbcDsXtDG",(0xd4),3)) .. (pk[7]("XGADtsWcqYWDttbY",(0xd4),3)) .. (pk[7]("AGADXsffzGDDDsbf",(0xd4),3)))]=((not(0x1==0x0))),
-[((pk[7]("fsccRGAtDs",(0xdc),3)) .. (pk[7]("eqtcWGttts",(0xdc),3)) .. (pk[7]("RDcGccbqfD",(0xdc),3)) .. (pk[7]("zDRGXfqstD",(0xdc),3)) .. (pk[7]("DGsfWsXD",(0xdc),3)))]=((1<2)),
-[((pk[7]("csbbbsYRGtYAeYeetXtqqRXf",(0xc),1)) .. (pk[7]("GcRfeVfRftcGVcbbsAsAqqAe",(0xc),1)))]=(((2-1)==0x1)),
-[((pk[7]("DqtcsGqVARAfXeffXececWVb",(0xbe),6)) .. (pk[7]("DftXtYWzWVzXsqsfseqYAtAf",(0xbe),6)))]=((not(0x1==0x0))),
-[((pk[7]("zezbtftVtAWGWqWGsqzqqWsc",(0x3d),2)) .. (pk[7]("zbsDsbqzqqqcAzARXtXXfzfG",(0x3d),2)))]=((1<2)),
-[((pk[7]("AYXAAYfYfDcc",(0xd0),6)) .. (pk[7]("WczYXDXRcWfG",(0xd0),6)) .. (pk[7]("WbzAsDsbseqA",(0xd0),6)) .. (pk[7]("WezszRsAqXqb",(0xd0),6)))]=((not(0x1==0x0))),
-[((pk[7]("VeGzeADstftWWczWWcsczGqq",(0x14),6)) .. (pk[7]("bfGWGqGYYARDRYefeYDXDbtW",(0x14),6)))]=(((2-1)==0x1)),
-[((pk[7]("VAbVRYebDeDcWDWcWDsDzzsG",(0x1d),6)) .. (pk[7]("VXbXbbGqYsYfRARGezefDWDc",(0x1d),6)))]=((pk[7]("qzAzAzcVfqbRbR",(0xd2),1)))
+local WrMqz={
+[((Ao9[7]("tetqzfsszcqtsVqttVqVAXtz",(0x57),2)) .. (Ao9[7]("tAtttRAYAbYqYDYzeXDADRGt",(0x57),2)))]=((1<2)),
+[((Ao9[7]("qXsztzttAV",(0x2e),6)) .. (Ao9[7]("sRqGtVteAc",(0x2e),6)) .. (Ao9[7]("WeWzfDfzsA",(0x2e),6)) .. (Ao9[7]("WcfGfWzDzW",(0x2e),6)) .. (Ao9[7]("WffGzXzW",(0x2e),6)))]=((0x0==0x0)),
+[((Ao9[7]("VXsRXXtXDReXqRVX",(0x60),3)) .. (Ao9[7]("VcecbcfWXWGcGRsR",(0x60),3)) .. (Ao9[7]("XcDcccGcYcfctcfc",(0x60),3)))]=((1<2)),
+[((Ao9[7]("VXbeVcbscW",(0x99),5)) .. (Ao9[7]("VRbtVsbXWb",(0x99),5)) .. (Ao9[7]("zsfXfVzsXc",(0x99),5)) .. (Ao9[7]("zzzDzYzsXR",(0x99),5)) .. (Ao9[7]("zbzfzczR",(0x99),5)))]=((1<2)),
+[((Ao9[7]("GsDcYRYVYGeWeDeWGDDDXAGb",(0xc),2)) .. (Ao9[7]("DbGeGVXsXtXbRGRRbebcVYVW",(0xc),2)))]=((0x0==0x0)),
+[((Ao9[7]("bebXceWqWs",(0x1b),1)) .. (Ao9[7]("bYbzcRWRcG",(0x1b),1)) .. (Ao9[7]("fWfeRtXqRq",(0x1b),1)) .. (Ao9[7]("fezAXVXXRV",(0x1b),1)) .. (Ao9[7]("fezfXzXG",(0x1b),1)))]=((1<2)),
+[((Ao9[7]("cDceftfczAsssAtWteeVsXsb",(0x3e),1)) .. (Ao9[7]("RVRDbXVfVsYYesDcGbsRsAqA",(0x3e),1)))]=(((2-1)==0x1)),
+[((Ao9[7]("qfqbzGzRzesVsYsVtYqYAqtX",(0x5e),2)) .. (Ao9[7]("qGqztDtfAYAXYDYRetebDtDV",(0x5e),2)))]=((not(0x1==0x0))),
+[((Ao9[7]("GYXbXAXbbARAVsbG",(0xdf),2)) .. (Ao9[7]("VAVWcecfWeWqbfVs",(0xdf),2)) .. (Ao9[7]("VDVGcAcXWqWYWffD",(0xdf),2)))]=((0x0==0x0)),
+[((Ao9[7]("qWqYAYtGYs",(0x29),6)) .. (Ao9[7]("sfqcAstbYq",(0x29),6)) .. (Ao9[7]("WcfYfVzYsX",(0x29),6)) .. (Ao9[7]("fsfRffzesA",(0x29),6)) .. (Ao9[7]("fGzszest",(0x29),6)))]=((not(0x1==0x0))),
+[((Ao9[7]("sGsqqXtqqXAXtVYY",(0x25),6)) .. (Ao9[7]("cXcfWDWWfDzbtWAV",(0x25),6)) .. (Ao9[7]("cDcfWcfAfGzestst",(0x25),6)))]=((1<2)),
+[((Ao9[7]("bsfYqRccbqfY",(0x3c),3)) .. (Ao9[7]("DeGsYRWWcsRe",(0x3c),3)) .. (Ao9[7]("qYcsDcDXRYAq",(0x3c),3)) .. (Ao9[7]("qYesqcDXqYfs",(0x3c),3)))]=((1<2)),
+[((Ao9[7]("XfbARtbfbqbD",(0xfc),4)) .. (Ao9[7]("RVRqbqbVWbfb",(0xfc),4)) .. (Ao9[7]("WqWYWXWRWcfe",(0xfc),4)) .. (Ao9[7]("czcWWeWDWWfX",(0xfc),4)))]=(((2-1)==0x1)),
+[((Ao9[7]("YVeYYVDVefGG",(0xf2),6)) .. (Ao9[7]("sGqVYfecGsDb",(0xf2),6)) .. (Ao9[7]("sfqXqWtDtWAY",(0xf2),6)) .. (Ao9[7]("sRqXqftcAtAW",(0xf2),6)))]=(((2-1)==0x1)),
+[((Ao9[7]("XVbsXzbVRfbAVDbcVccDzese",(0xf9),4)) .. (Ao9[7]("cfWqWYWbWXftfYfGzezXzbsY",(0xf9),4)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("fRztfRsRzcqe",(0x54),6)) .. (Ao9[7]("beVRfczbsfsX",(0x54),6)) .. (Ao9[7]("bcVDVVcYcVWt",(0x54),6)) .. (Ao9[7]("bzVYVfcAWsWc",(0x54),6)))]=((not(0x1==0x0))),
+[((Ao9[7]("beVfbfcVct",(0xc4),2)) .. (Ao9[7]("VYVDVtcXcq",(0xc4),2)) .. (Ao9[7]("feffzGzfzb",(0xc4),2)) .. (Ao9[7]("WzfWzezWzz",(0xc4),2)) .. (Ao9[7]("fWfzzbzf",(0xc4),2)))]=((not(0x1==0x0))),
+[((Ao9[7]("GsXcARtYAqbc",(0x74),3)) .. (Ao9[7]("VeqXDRAeesWW",(0x74),3)) .. (Ao9[7]("sYVXtcfssYGR",(0x74),3)) .. (Ao9[7]("AYcXeczstYbX",(0x74),3)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("fffXzzsXzzqzqttV",(0x3e),6)) .. (Ao9[7]("bbVGVWcYcWfqqYtt",(0x3e),6)) .. (Ao9[7]("VqVXVccccfWWfAfR",(0x3e),6)))]=(((2-1)==0x1)),
+[((Ao9[7]("GsRWXYRXXeXs",(0xfd),5)) .. (Ao9[7]("DGXVReRWccWc",(0xfd),5)) .. (Ao9[7]("tWcfcXcRctce",(0xfd),5)) .. (Ao9[7]("AecbcbczcGcb",(0xfd),5)))]=((not(0x1==0x0))),
+[((Ao9[7]("zsqWsYqXsessqeqRsAsAefYf",(0xbd),5)) .. (Ao9[7]("bWYfYXYRYtYVYAeReAeDeGeA",(0xbd),5)))]=((1<2)),
+[((Ao9[7]("DYzttqtfAWbb",(0x72),3)) .. (Ao9[7]("bqDDGqAzecWV",(0x72),3)) .. (Ao9[7]("cseDqYfbsXGz",(0x72),3)) .. (Ao9[7]("escDDYzbtXRf",(0x72),3)))]=((0x0==0x0)),
+[((Ao9[7]("VXcsYRYssRVs",(0x68),3)) .. (Ao9[7]("GWeYqReqDXcq",(0x68),3)) .. (Ao9[7]("zcRYccXYAcDe",(0x68),3)) .. (Ao9[7]("ccbYDceYAcVY",(0x68),3)))]=((0x0==0x0)),
+[((Ao9[7]("DqeXGXDVXY",(0xe5),6)) .. (Ao9[7]("etDsGYDfXe",(0xe5),6)) .. (Ao9[7]("tttXtzAXYc",(0xe5),6)) .. (Ao9[7]("tGAsAGAfYe",(0xe5),6)) .. (Ao9[7]("tfAXAzYR",(0xe5),6)))]=((1<2)),
+[((Ao9[7]("VzVVRXRbRDbcbebcceVeWtcR",(0xbd),2)) .. (Ao9[7]("VGVWcXWsWDWXfqfbzAzRsAsc",(0xbd),2)))]=((not(0x1==0x0))),
+[((Ao9[7]("GXDeGcDsXW",(0x79),5)) .. (Ao9[7]("GRDtGsDXRb",(0x79),5)) .. (Ao9[7]("AstXtVAscV",(0x79),5)) .. (Ao9[7]("AXAfAYAXcW",(0x79),5)) .. (Ao9[7]("AbAeAYAY",(0x79),5)))]=((0x0==0x0)),
+[((Ao9[7]("VDccceccfeWeztfR",(0x9d),2)) .. (Ao9[7]("zRzcsGqsqGqAzszt",(0x9d),2)) .. (Ao9[7]("zbzRstsWqsqRqztG",(0x9d),2)))]=((not(0x1==0x0))),
+[((Ao9[7]("YYYVDYeYGqDX",(0x1e),2)) .. (Ao9[7]("XXXYDqDAezGe",(0x1e),2)) .. (Ao9[7]("XtXeRARGbtbV",(0x1e),2)) .. (Ao9[7]("XYXRXfRGRbbt",(0x1e),2)))]=((0x0==0x0)),
+[((Ao9[7]("YsYGDsDbXWXtXqbAbAWRXbXc",(0xc0),1)) .. (Ao9[7]("qWqYtWAXczcsWtfzzzXVXtRV",(0xc0),1)))]=((0x0==0x0)),
+[((Ao9[7]("sYqqsXscqR",(0x43),5)) .. (Ao9[7]("seqDsYsYsf",(0x43),5)) .. (Ao9[7]("Ycecezecec",(0x43),5)) .. (Ao9[7]("YGYsYReceb",(0x43),5)) .. (Ao9[7]("YfYYYqee",(0x43),5)))]=((0x0==0x0)),
+[((Ao9[7]("qfAWtbtYYVeXGVDeDWRAWszt",(0x86),1)) .. (Ao9[7]("YADfDYGYsVqttbtqADctWtfz",(0x86),1)))]=((0x0==0x0)),
+[((Ao9[7]("YqYbYqDqeYDW",(0xfc),6)) .. (Ao9[7]("zWqqYYetDDDs",(0xfc),6)) .. (Ao9[7]("sAsXqeqztAtb",(0xfc),6)) .. (Ao9[7]("sqscqqqRtGAA",(0xfc),6)))]=((0x0==0x0)),
+[((Ao9[7]("VXXRXXbXDRWXqRAX",(0xe0),3)) .. (Ao9[7]("VcVcbcDWXWzcGRXR",(0xe0),3)) .. (Ao9[7]("bcccRcXcfcqctctc",(0xe0),3)))]=((1<2)),
+[((Ao9[7]("tczDGqXbReGf",(0xa6),3)) .. (Ao9[7]("fRDttqRVzYsz",(0xa6),3)) .. (Ao9[7]("DXetAYDfbsbV",(0xa6),3)) .. (Ao9[7]("RXeteYtfRsDb",(0xa6),3)))]=((1<2)),
+[((Ao9[7]("VeWXWecqfsze",(0x2b),1)) .. (Ao9[7]("btcfcYcYbRbR",(0x2b),1)) .. (Ao9[7]("fXXVRWRYbeVz",(0x2b),1)) .. (Ao9[7]("zAXARfRtbYVD",(0x2b),1)))]=((Ao9[7]("WzWRcAcscRzczD",(0xa8),5)))
 }
-if(((1619*2131+6)%64)>=0x40)then end
-local DWY={
-[((pk[7]("YcYqYARcRqRYReRDRWeVeV",(0x8a),5)))]=((1<2)),
-[((pk[7]("bqGzYDYDYGRfeseVDtDAtD",(0x18),6)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("fXfRcqcqVWVAVVbsbYGfGR",(0xf9),2)))]=((not(0x1==0x0))),
-[((pk[7]("XtXXXGfAfGctcqceVfbzbc",(0xe),2)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("YqRseefRfWcAVDbbsfqRqV",(0xe),1)))]=(((2-1)==0x1)),
-[((pk[7]("qzqGAAXDXXfzfXcfcGVsVb",(0x7d),6)))]=((not(0x1==0x0))),
-[((pk[7]("zYsDsAsssGqWqqqVqeAzAY",(0x6a),4)))]=((0x0==0x0)),
-[((pk[7]("RzeGeReDezeVetfsfcfRfY",(0x15),5)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("AfAeXGfDfVcqcbVbbDbcGD",(0x68),6)))]=((1<2)),
-[((pk[7]("ctVDbqsDqGAYAtXqDttGWY",(0x52),1)))]=((0x0==0x0)),
-[((pk[7]("GGGzYDRtetfbcVczVWbcsG",(0xf5),1)))]=((1<2)),
-[((pk[7]("bfbeGRGRYYYYRzRbeAeYDA",(0xc1),2)))]=(((2-1)==0x1)),
-[((pk[7]("GVGGYqYVYbRWRXRGRVeDef",(0xf7),4)))]=((not(0x1==0x0))),
-[((pk[7]("bzbAbqbVGtGYGcYqYzYYRA",(0xe0),4)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("YWRWecfGcRcbVzbbseqRqD",(0xf),1)))]=((not(0x1==0x0))),
-[((pk[7]("WAWYzWsDsAqDqbAtAfXsXV",(0xae),6)))]=((0x0==0x0)),
-[((pk[7]("YbYGRsRARXeseseRDtDDDR",(0x8),4)))]=((not(0x1==0x0))),
-[((pk[7]("fcYVVbRsGqDAXXfDztzWVz",(0x4f),3)))]=(((2-1)==0x1)),
-[((pk[7]("DztDtVWtWbWRzAszsVqAqb",(0xcd),6)))]=(((2-1)==0x1)),
-[((pk[7]("DbDbtVtRWDWVzqzfsssXqW",(0x75),2)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("DfDfDRtXtftYWXWcWGzAzs",(0x35),4)))]=((not(0x1==0x0))),
-[((pk[7]("qbAAXDXqfDfGcqcVVXbtbq",(0x73),6)))]=(((0x1+0x0)==0x1)),
-[((pk[7]("tcWtzDWezVstsXqWqqqbAX",(0x60),2)))]=(((2-1)==0x1)),
-[((pk[7]("WcWXzWzVsWsVqtqqqGAWAR",(0x59),2)))]=((1<2)),
-[((pk[7]("qXqsqfAqAzAzAtAcXbXYXb",(0xcb),5)))]=((not(0x1==0x0))),
-[((pk[7]("WqWbWbzczbsssAsRqqqYAV",(0x5d),2)))]=(((2-1)==0x1)),
-[((pk[7]("WfzbGXGVYGRGeGfeftcYVe",(0xd9),1)))]=((not(0x1==0x0))),
-[((pk[7]("qqqeAXXzXtXeXefXfRcAVz",(0x24),2)))]=(((0x1+0x0)==0x1))
+local x5xvz={
+[((Ao9[7]("sGqRtXARAVcqWqfXzczDXY",(0xbc),1)))]=((0x0==0x0)),
+[((Ao9[7]("YbYcYzezDADGDVGeGfXRXz",(0x38),2)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("bqVWVfVqVWVGYWYtYbYGYs",(0xb6),5)))]=((not(0x1==0x0))),
+[((Ao9[7]("bAbWVXVfcXWAWzfefczqzV",(0x2d),6)))]=((1<2)),
+[((Ao9[7]("RGRsRebfbXbtbtbAVbVbVs",(0xab),5)))]=((0x0==0x0)),
+[((Ao9[7]("AbYqYGYWeDebDDDeGqGRXt",(0x45),2)))]=((0x0==0x0)),
+[((Ao9[7]("cfWsWXWzfDfzzezRsGsWqD",(0xb1),2)))]=((0x0==0x0)),
+[((Ao9[7]("ezeXebeceGDDDWDsDeDbDR",(0x47),5)))]=((not(0x1==0x0))),
+[((Ao9[7]("sVsYsGsDqfqXqRqeqGtftz",(0xe1),5)))]=(((2-1)==0x1)),
+[((Ao9[7]("qXeYVsqctXAYqsRcAXAYqs",(0xfc),3)))]=((0x0==0x0)),
+[((Ao9[7]("RzRXRVRtRbbXbRbXbqbtbG",(0xa7),5)))]=(((2-1)==0x1)),
+[((Ao9[7]("VRVDVqYXYYYfYDYVYqeYeA",(0x3a),5)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("XVXAXYXqRbRRRbRGRVbGbR",(0x21),5)))]=((not(0x1==0x0))),
+[((Ao9[7]("VVVYVWVXYRYVYqYGYVeVec",(0xb9),5)))]=((0x0==0x0)),
+[((Ao9[7]("ffzDzRsqsesRqXtstGtbAY",(0x93),2)))]=(((2-1)==0x1)),
+[((Ao9[7]("zbzXWfXcttGsADYYXbzXcf",(0x22),3)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("stqAtVARcDcAWAfRzXXGXq",(0xbf),1)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("XGXXRsRARcRzbebebGVtVR",(0xb4),4)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("DzDfDbDqDtGfGVGzGfGYGA",(0xcf),5)))]=((1<2)),
+[((Ao9[7]("zVzVsbsfqsqbtetXAYAGYt",(0x85),2)))]=((not(0x1==0x0))),
+[((Ao9[7]("ffffzYzWzfsAsWszqtqcqb",(0x1b),4)))]=((0x0==0x0)),
+[((Ao9[7]("VAYRYRYXYAYDYteWefeYee",(0x3d),5)))]=((1<2)),
+[((Ao9[7]("VAYRYRYXYAYGYYeeebezeW",(0xbd),5)))]=((not(0x1==0x0))),
+[((Ao9[7]("GqsVszstsDsAqWqzqWqcqt",(0xde),5)))]=((1<2)),
+[((Ao9[7]("VRVWcecRWAWVWWfefczYsq",(0xc6),2)))]=((1<2)),
+[((Ao9[7]("bAbtbDbVbzVRVccDcYWsWD",(0xd0),4)))]=(((2-1)==0x1)),
+[((Ao9[7]("cfcWWqWDWbfYfDzqzGzAzR",(0xfb),4)))]=((not(0x1==0x0))),
+[((Ao9[7]("cfceWWfsztXcXXRYbtVcYY",(0xf3),1)))]=((0x0==0x0))
 }
-if pk[6](pk[10][1])~=1642772514 then error(0xb930) end
-local DvHS={
-[((pk[7]("ARAWXtDetWWYWWztGsYzRV",(0x93),1)))]=((0x0==0x0)),
-[((pk[7]("VAbcsRsfqzAsXGDctftXWs",(0x5b),1)))]=(((0x1+0x0)==0x1))
+local xL5J={
+[((Ao9[7]("WzWVWcWtWVfcfzfcfefbfG",(0x7),5)))]=((not(0x1==0x0))),
+[((Ao9[7]("WYfqfczAzcstsRqbqftGtf",(0xfa),6)))]=((not(0x1==0x0)))
 }
-local FMlD={
-[((pk[7]("XbftfWfqfVfGczcbcGVcVR",(0xa8),4)))]=(1.8+0x1-0x1),
-[((pk[7]("tzWYWcWVWWWsWzzfzczezA",(0x6d),5)))]=(1.9+0x1-0x1),
-[((pk[7]("RReYeeDADRtztbWsWezWzG",(0x8b),2)))]=(0.5*1.0),
-[((pk[7]("eAWDRWVGeRzfYVbsRAYDRW",(0xe),3)))]=(1.0+0x1-0x1),
-[((pk[7]("YbYqYAYfRfRzRDRXRAeYeb",(0x9),5)))]=(0.4+0x0),
-[((pk[7]("DWDbDYtXWXWczfzVsfsYqq",(0xd3),6)))]=(0.6+0x0),
-[((pk[7]("fsfffcczctcGcGVXVsVcVe",(0xb1),4)))]=(0.6*1.0),
-[((pk[7]("seqWqXqfqRAtAfAVXsXAft",(0x7c),4)))]=(0.5*1.0),
-[((pk[7]("zbssseqsqbAsXsXYfsfYcD",(0x98),6)))]=(0.9*1.0),
-[((pk[7]("VcVYVzbfbqbfbRbWbAsbsc",(0xb2),5)))]=(0.6+0x0),
-[((pk[7]("zbztztzDGbGzGYGqGzYVYe",(0x79),5)))]=(0.8*1.0),
-[((pk[7]("DbDbtWtfteWtWtWRzWzfzc",(0x38),4)))]=(0.7*1.0)
+if(((997*1077+3)%59)>=0x3b)then end
+local atg={
+[((Ao9[7]("efDYDeDXDWDzGDGfGzXcRq",(0x8b),4)))]=(1.8+0x1-0x1),
+[((Ao9[7]("YzYRYWYDYDeXezeceeeVet",(0xbf),5)))]=(1.9*1.0),
+[((Ao9[7]("GsssqGtfAVAGcDWsfzzWXD",(0xb1),1)))]=(0.5+0x1-0x1),
+[((Ao9[7]("sYsGscsWqAqeqWtDtGtWtf",(0x31),4)))]=(1.0+0x1-0x1),
+[((Ao9[7]("WqzbeADYzWADXzVsGRVtWV",(0x37),3)))]=(0.4+0x0),
+[((Ao9[7]("zDzbzVsesAsfscqXqfqctq",(0x23),4)))]=(0.6+0x1-0x1),
+[((Ao9[7]("GGDDDefYXVWbGRfXRzWffW",(0x1),3)))]=(0.6+0x1-0x1),
+[((Ao9[7]("beVYYRebeDDVGsssqXtXtA",(0x5e),1)))]=(0.5+0x0),
+[((Ao9[7]("GWsttGbYsRYftADsYesbbz",(0x43),3)))]=(0.9+0x1-0x1),
+[((Ao9[7]("WzWWfRfXfVzXzDststsGsz",(0xc),4)))]=(0.6*1.0),
+[((Ao9[7]("btVsYceWDbDbGssXqbtVtt",(0x5f),1)))]=(0.8+0x1-0x1),
+[((Ao9[7]("WtfszWXzRfRDbcVRYRezeY",(0xf),1)))]=(0.7+0x0)
 }
-local _wej={
-[((pk[7]("qYYcDqztYe",(0x4),3)) .. (pk[7]("DYebfqttAY",(0x4),3)) .. (pk[7]("XYVfRqWtAY",(0x4),3)) .. (pk[7]("VcAXttDY",(0x4),3)))]=((1<2))
+local uTK={
+[((Ao9[7]("YtRzXRVbbGWDWc",(0xf2),1)) .. (Ao9[7]("DGVtXXVsbqWfcD",(0xf2),1)) .. (Ao9[7]("DRRcXXRsbX",(0xf2),1)))]=((1<2))
 }
-if pk[6](pk[10][2])~=1388681906 then error(0xf51b) end
-local function hIL0T(CYD)
-if(((3413*937+5)%54)>=0x36)then end
-local XIXMB={}
-for _iJwsH,_QCka in pairs(game.Players:GetPlayers())do
-if _QCka~=eEH9 then
-local _Dcej=_QCka.Character
-if(((3889*2297+2)%85)==0x3e)then end
-if _Dcej then
-local _fb1Y=_Dcej:FindFirstChild(((pk[7]("cccbcGVsbfbzbWRA",(0xca),2)) .. (pk[7]("fccWVVGWVqbtbfYG",(0xca),2))))
-if pk[6](pk[10][3])~=1922668461 then error(0xef4e) end
-if _fb1Y and(_fb1Y.Position-_kgw.Position).Magnitude<=CYD then
-table.insert(XIXMB,_QCka)
+local function _Wsa(_wXKLh)
+local zmW={}
+for _JhjES,tRj in pairs(game.Players:GetPlayers())do
+if tRj~=_ZzC then
+local tmLl=tRj.Character
+if tmLl then
+local XJzJ=tmLl:FindFirstChild(((Ao9[7]("GVRsbqGW",(0xc2),6)) .. (Ao9[7]("GfXcRVbA",(0xc2),6)) .. (Ao9[7]("XfRtRVXG",(0xc2),6)) .. (Ao9[7]("XfReXWXe",(0xc2),6))))
+if(((2180*3344+2)%94)==0x45)then end
+if XJzJ and(XJzJ.Position-_mla.Position).Magnitude<=_wXKLh then
+table.insert(zmW,tRj)
 end
 end
 end
 end
-return XIXMB
+if(((2732*3647+2)%75)==0x27)then end
+return zmW
 end
-if pk[6](pk[10][4])~=981375323 then error(0x3dda) end
-local function pUba(_vUW,_M6Oy)
-local Q30jW=_vUW.CFrame.lookVector
-if(((3825*2397+6)%34)==0xb)then end
-local _Tni=(_M6Oy.Position-_vUW.Position).unit
-if(((2022*1032+3)%75)==0x3f)then end
-return Q30jW:Dot(_Tni)>(0.5+0x1-0x1)
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0x384d) end
+local function _qi7H(NUmp,_bRAci)
+local _k7D=NUmp.CFrame.lookVector
+local KAgV=(_bRAci.Position-NUmp.Position).unit
+return _k7D:Dot(KAgV)>(0.5+0x1-0x1)
 end
-local function AlqC()
-local _eMReY=tick()
-if(((3053*1517+5)%11)>=0xb)then end
-if _eMReY-jR7Yc<(0.1+0x1-0x1)then
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0x24ad) end
+local function _DS8w()
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0x1c4b) end
+local HUhIi=tick()
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0xab34) end
+if HUhIi-R6Adv<(0.1*1.0)then
 return
 end
-local MvYlp=hIL0T(aacX)
-for Mix,_yAv in pairs(MvYlp)do
-local HBSfa=_yAv.Character
-if(((1752*336+5)%95)==0x16)then end
-if HBSfa then
-local _SvYyx=HBSfa:FindFirstChild(((pk[7]("YfRAeqeYecDRteeb",(0x44),6)) .. (pk[7]("RfReRXYeDGtDtcDq",(0x44),6))))
-if _SvYyx then
-if(n7Tk==((pk[7]("ccctcs",(0x29),5)))or pUba(_kgw,_SvYyx))then
-for JCeVz,W07T in pairs(HBSfa:FindFirstChildOfClass(((pk[7]("DtDfDzVVbqWGDAWG",(0x57),3)))):GetPlayingAnimationTracks())do
-local _oQM=W07T.Animation.AnimationId
-if(((2560*2995+1)%17)==0x9)then end
-local _DsIb=cGgO[_oQM]
-if _DsIb then
-local yzd2=(type(_DsIb)==((pk[7]("XDADcGcXcY",(0x7c),5)))and _DsIb.behind)or(0x251-0x23f)
-if(((3370*3205+2)%13)>=0xd)then end
-local uAvT=_SvYyx.Position-_SvYyx.CFrame.lookVector*yzd2+Vector3.new(math.random(-(0x35f-0x35e),(0x1f4-0x1f3)),(0x2f0-0x2f0),math.random(-(0x354-0x353),(0x5b-0x5a)))
-_kgw.CFrame=CFrame.new(uAvT)
-if pk[6](pk[10][1])~=1642772514 then error(0xd86b) end
-jR7Yc=_eMReY
-if pk[6](pk[10][2])~=1388681906 then error(0x6830) end
+if(((3276*1976+2)%84)>=0x54)then end
+local spN=_Wsa(qvBV)
+if Ao9[6](Ao9[10][5])~=66199062 then error(0x3299) end
+for g7hzv,_Jer in pairs(spN)do
+local r7MO=_Jer.Character
+if r7MO then
+local hvbqF=r7MO:FindFirstChild(((Ao9[7]("YGGGRXXR",(0xe3),1)) .. (Ao9[7]("DqDWRcXc",(0xe3),1)) .. (Ao9[7]("eWDWRbRc",(0xe3),1)) .. (Ao9[7]("ezDAXGRc",(0xe3),1))))
+if hvbqF then
+if(_n8N==((Ao9[7]("scsYqe",(0xb3),1)))or _qi7H(_mla,hvbqF))then
+for _aVt,WEcB in pairs(r7MO:FindFirstChildOfClass(((Ao9[7]("XRDAfWbGGqeVfYeW",(0x26),3)))):GetPlayingAnimationTracks())do
+local nmSAa=WEcB.Animation.AnimationId
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0xdec6) end
+local veM=_Ocdzx[nmSAa]
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0x84b7) end
+if veM then
+local _Zew=(type(veM)==((Ao9[7]("cYWcfsWVfG",(0x34),4)))and veM.behind)or(0x8*0x2+0x2)
+local tWX=hvbqF.Position-hvbqF.CFrame.lookVector*_Zew+Vector3.new(math.random(-((1+0x109)-0x109),(0x37c-0x37b)),(0x372-0x372),math.random(-((1+0x16f)-0x16f),(0x177-0x176)))
+_mla.CFrame=CFrame.new(tWX)
+R6Adv=HUhIi
+if(((1850*1551+6)%59)==0xa)then end
 return
 end
 end
@@ -443,312 +446,307 @@ end
 end
 end
 end
-if(((3612*665+3)%79)==0x10)then end
-local _QvM=game:GetService(((pk[7]("bfcWfVbWbbVcVRbGbtVV",(0x9),5))))
-local function wpqM()
-if(((3827*855+4)%52)==0xe)then end
-local _Cq6Fq
-_Cq6Fq=_QvM.Heartbeat:Connect(function()
-if wIPCw then
-AlqC()
+if(((3328*2920+6)%85)>=0x55)then end
+local T9B5=game:GetService(((Ao9[7]("AfqcsXAssetztcAfAGAY",(0x48),5))))
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0x244d) end
+local function vAzy()
+local o6c
+o6c=T9B5.Heartbeat:Connect(function()
+if yfRZY then
+_DS8w()
 else
-_Cq6Fq:Disconnect()
+o6c:Disconnect()
 end
 end)
 end
-if pk[6](pk[10][3])~=1922668461 then error(0xc89f) end
-local function _fX5(Iy1)
-if pk[6](pk[10][4])~=981375323 then error(0xa1b9) end
-j2M=Iy1
-if(((2259*1871+2)%65)==0x31)then end
-_kgw=j2M:WaitForChild(((pk[7]("YYYfYXDb",(0xa5),2)) .. (pk[7]("YVYGYYRq",(0xa5),2)) .. (pk[7]("GVYAYYDt",(0xa5),2)) .. (pk[7]("GVYzRbDz",(0xa5),2))))
-if pk[6](pk[10][1])~=1642772514 then error(0x6fb9) end
-if wIPCw then
-wpqM()
+if(((2794*788+6)%15)==0x3)then end
+local function _PZZl(w2fF3)
+if(((1308*2458+4)%79)==0x20)then end
+_NA2=w2fF3
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0xba3f) end
+_mla=_NA2:WaitForChild(((Ao9[7]("zYccWVWt",(0x20),5)) .. (Ao9[7]("WtWDWzWG",(0x20),5)) .. (Ao9[7]("ffWDWRcG",(0x20),5)) .. (Ao9[7]("fcWXcYcG",(0x20),5))))
+if(((4011*1783+3)%89)>=0x59)then end
+if yfRZY then
+vAzy()
 end
 end
-eEH9.CharacterAdded:Connect(_fX5)
-if pk[6](pk[10][2])~=1388681906 then error(0x44e1) end
-local function M5o(XzqAO)
-if(((2299*347+5)%76)>=0x4c)then end
-local _p6R=XzqAO:FindFirstChildOfClass(((pk[7]("qcAXXAXRXVfeVDXG",(0xc3),6))))
-if _p6R then
-for u0K,mGk in pairs(_p6R:GetPlayingAnimationTracks())do
-if fZpy[mGk.Animation.AnimationId]then
-return fZpy[mGk.Animation.AnimationId]
-end
-end
-end
-return(((0x1-0x1)==0x2))
-end
-local function _jsXO(O0o,q3N,iXl)
-local OFD=q3N.Character
-if pk[6](pk[10][3])~=1922668461 then error(0x9c18) end
-if OFD then
-local xGkN=OFD:FindFirstChild(((pk[7]("bVbGbYGqYcYsYzDX",(0xa9),2)) .. (pk[7]("VVbzGbRzGAYWYceY",(0xa9),2))))
-if pk[6](pk[10][4])~=981375323 then error(0xccd4) end
-local _SJD=O0o.Character:FindFirstChild(((pk[7]("esGGYbYWYRGW",(0xa0),5)) .. (pk[7]("YqYYRsYGYeYc",(0xa0),5)) .. (pk[7]("RGYfGsGX",(0xa0),5))))
-if pk[6](pk[10][1])~=1642772514 then error(0x6666) end
-if xGkN and _SJD then
-local GG5C=xGkN.CFrame.lookVector*-iXl
-if pk[6](pk[10][2])~=1388681906 then error(0xdb16) end
-_SJD.CFrame=CFrame.new(xGkN.Position+GG5C,xGkN.Position)
+if Ao9[6](Ao9[10][5])~=66199062 then error(0xd69d) end
+_ZzC.CharacterAdded:Connect(_PZZl)
+local function GIwH(bTxcj)
+local U7xP=bTxcj:FindFirstChildOfClass(((Ao9[7]("cfscsqAfActbeqYz",(0x6c),1))))
+if U7xP then
+for AJa,_vBFM in pairs(U7xP:GetPlayingAnimationTracks())do
+if WrMqz[_vBFM.Animation.AnimationId]then
+return WrMqz[_vBFM.Animation.AnimationId]
 end
 end
 end
-if pk[6](pk[10][3])~=1922668461 then error(0xc3d4) end
-local function EByU(_N2Sy,rhq3)
-local G6exG=_N2Sy.Character
-if G6exG then
-local _NElQj=_N2Sy.Backpack
-if pk[6](pk[10][4])~=981375323 then error(0xb730) end
-local pvQJ=workspace:FindFirstChild(((pk[7]("btGVRqeY",(0xc6),3))))
-if pk[6](pk[10][1])~=1642772514 then error(0x15a5) end
-if _NElQj and pvQJ then
-for Qas,_vSJ in pairs(Dh8Hj[rhq3])do
-local y0Un=_NElQj:FindFirstChild(_vSJ)or G6exG:FindFirstChild(_vSJ)
-if y0Un then
-G6exG.Humanoid:EquipTool(y0Un)
-if pk[6](pk[10][2])~=1388681906 then error(0x4696) end
-local c7EF={
-[(0x1b-0x1a)]={
-[((pk[7]("AecGRYbVsbDV",(0x21),3)))]=((0x0==0x0)),
-[((pk[7]("tYzWcbGW",(0x49),3)))]=((pk[7]("VztcYeVqscYDYXcYWt",(0x1a),3)))
+return((0x0==0x1))
+end
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0x9249) end
+local function CbnH(c7xE9,Vxx,N3d)
+if(((2457*3013+1)%64)==0x2c)then end
+local OEnJ=Vxx.Character
+if OEnJ then
+local RSN7=OEnJ:FindFirstChild(((Ao9[7]("csVVVbff",(0xc2),2)) .. (Ao9[7]("VWVzcscX",(0xc2),2)) .. (Ao9[7]("bWVRcsfY",(0xc2),2)) .. (Ao9[7]("bWVDcffD",(0xc2),2))))
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0x65cc) end
+local _otq=c7xE9.Character:FindFirstChild(((Ao9[7]("GtYteResYsYYYqYq",(0x61),5)) .. (Ao9[7]("DXeXeVYeGfYbebeq",(0x61),5))))
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0xd165) end
+if RSN7 and _otq then
+local PIw=RSN7.CFrame.lookVector*-N3d
+_otq.CFrame=CFrame.new(RSN7.Position+PIw,RSN7.Position)
+end
+end
+end
+if(((2206*3954+2)%95)==0x50)then end
+local function JmtWJ(roP,Ix7Al)
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0x1c70) end
+local baj=roP.Character
+if baj then
+local hG16t=roP.Backpack
+local i9n=workspace:FindFirstChild(((Ao9[7]("cXfXsXqf",(0x3c),5))))
+if Ao9[6](Ao9[10][5])~=66199062 then error(0xc648) end
+if hG16t and i9n then
+for y6Q,s8l7 in pairs(XMj[Ix7Al])do
+local ij2o=hG16t:FindFirstChild(s8l7)or baj:FindFirstChild(s8l7)
+if ij2o then
+baj.Humanoid:EquipTool(ij2o)
+local hz2vy={
+[((1+0x83)-0x83)]={
+[((Ao9[7]("VscscDcXWfce",(0x7f),6)))]=(((0x1+0x0)==0x1)),
+[((Ao9[7]("bAVebfWW",(0xd4),2)))]=((Ao9[7]("cWqqsqtfsftcebYeGt",(0x71),1)))
 }
 }
-game:GetService(((pk[7]("ssXYAeXWAYXXXt",(0xf4),5)))).LocalPlayer.Character.Communicate:FireServer(unpack(c7EF))
+game:GetService(((Ao9[7]("bqbRbectVAcGVY",(0x93),6)))).LocalPlayer.Character.Communicate:FireServer(unpack(hz2vy))
+if(((1128*3762+5)%39)==0x14)then end
 wait((0.02+0x1-0x1))
-if(((2909*3537+3)%29)==0x1)then end
-local uDhh={
-[(0x9c-0x9b)]={
-[((pk[7]("YzYtRfGc",(0x75),6)))]=((pk[7]("DcDsDGeG",(0x47),6)) .. (pk[7]("efDXtzez",(0x47),6)) .. (pk[7]("DtDzectb",(0x47),6)) .. (pk[7]("eVttDftq",(0x47),6))),
-[((pk[7]("qXAXAYAefqAG",(0xd8),6)))]=((not(0x1==0x0)))
+local qmwp9={
+[((1+0x37)-0x37)]={
+[((Ao9[7]("fXceWXWt",(0x2b),4)))]=((Ao9[7]("XfXRRqXq",(0xc2),6)) .. (Ao9[7]("GWXcRXGX",(0xc2),6)) .. (Ao9[7]("XDXXGfbs",(0xc2),6)) .. (Ao9[7]("GzRDXWRb",(0xc2),6))),
+[((Ao9[7]("cWqtqXqfqXqY",(0xbe),5)))]=(((0x1+0x0)==0x1))
 }
 }
-game:GetService(((pk[7]("YeRRtsttzRzGzW",(0x63),1)))).LocalPlayer.Character.Communicate:FireServer(unpack(uDhh))
-G6exG.Humanoid:UnequipTools()
-if pk[6](pk[10][3])~=1922668461 then error(0xb75a) end
-if ZNzA[_vSJ]then
-_mn0[rhq3]=tick()
-if(((3568*900+2)%56)>=0x38)then end
-wait(ZNzA[_vSJ])
+game:GetService(((Ao9[7]("DGesDsYWDDefDt",(0xb3),4)))).LocalPlayer.Character.Communicate:FireServer(unpack(qmwp9))
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0x8566) end
+baj.Humanoid:UnequipTools()
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0x77f3) end
+if o8b[s8l7]then
+xLDZ[Ix7Al]=tick()
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0x6ba6) end
+wait(o8b[s8l7])
 end
 end
 end
 end
 end
 end
-local function _xOvb(Q0ZA)
-if pk[6](pk[10][4])~=981375323 then error(0x3d31) end
-local MyWW=game:GetService(((pk[7]("AAqeqtqsseqqqX",(0x63),5)))):GetPlayers()
-local _v6m7=nil
-local J8Qe=math.huge
-if pk[6](pk[10][1])~=1642772514 then error(0x4d08) end
-for vjX,QJm in pairs(MyWW)do
-local CIx3Z=string.len(QJm.Name)+string.len(Q0ZA)-(0x2*0x1+0x0)*string.len(QJm.Name:sub((0x33d-0x33c),string.len(Q0ZA)))
-if CIx3Z<J8Qe then
-J8Qe=CIx3Z
-if pk[6](pk[10][2])~=1388681906 then error(0xc4f4) end
-_v6m7=QJm
+if(((2278*2932+5)%67)>=0x43)then end
+local function JnJv(fwR)
+local _q4XF=game:GetService(((Ao9[7]("sXzqsqffsGzzsA",(0x54),4)))):GetPlayers()
+local Owynv=nil
+local _AUAp=math.huge
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0xad0a) end
+for AbeJm,cCdh in pairs(_q4XF)do
+local wV1W=string.len(cCdh.Name)+string.len(fwR)-(0x2*0x1+0x0)*string.len(cCdh.Name:sub((0x2a4-0x2a3),string.len(fwR)))
+if(((2520*3014+1)%77)==0x4c)then end
+if wV1W<_AUAp then
+_AUAp=wV1W
+Owynv=cCdh
 end
 end
-if pk[6](pk[10][3])~=1922668461 then error(0xe921) end
-return _v6m7
+return Owynv
 end
-if(((3143*750+1)%74)>=0x4a)then end
-local function _vPHL()
-if pk[6](pk[10][4])~=981375323 then error(0xe2df) end
-local wvw=game:GetService(((pk[7]("ftAVXVAXfDXfXG",(0xcd),4)))).LocalPlayer
-if pk[6](pk[10][1])~=1642772514 then error(0x96f6) end
-local JHsKY
+local function sppty()
+local uCfd=game:GetService(((Ao9[7]("qcseqestqVqAqG",(0x68),4)))).LocalPlayer
+local uGy
 while((1<2))do
 wait((0.02*1.0))
-if M8V then
-JHsKY=M8V
+if iT0 then
+uGy=iT0
 else
-if(((2487*3317+1)%19)>=0x13)then end
-if not JHsKY or not JHsKY.Character or not JHsKY.Character:FindFirstChild(((pk[7]("GeVXbsGq",(0x13),4)) .. (pk[7]("VcVYbfGW",(0x13),4)) .. (pk[7]("GqVYbWbW",(0x13),4)) .. (pk[7]("GXbbVebW",(0x13),4))))or JHsKY.Character:FindFirstChildOfClass(((pk[7]("AVAVXtXfXfXGXcAc",(0xed),5)))).Health<=(0x44-0x44)then
-local O1i=game:GetService(((pk[7]("fRcAcWVeVDbsVt",(0xa6),6)))):GetPlayers()
-if pk[6](pk[10][2])~=1388681906 then error(0xded3) end
+if(((966*1422+1)%18)==0xa)then end
+if not uGy or not uGy.Character or not uGy.Character:FindFirstChild(((Ao9[7]("XcctcGzc",(0x2e),1)) .. (Ao9[7]("bbWXcAzR",(0x2e),1)) .. (Ao9[7]("RDWXcefR",(0x2e),1)) .. (Ao9[7]("RYWDWXfR",(0x2e),1))))or uGy.Character:FindFirstChildOfClass(((Ao9[7]("WbzbfqfXfXfcfRqR",(0xb5),5)))).Health<=(0x1a6-0x1a6)then
+local lNNbI=game:GetService(((Ao9[7]("VbctWDcRfXfYsG",(0xa1),2)))):GetPlayers()
+if(((2827*225+1)%23)>=0x17)then end
 repeat
-JHsKY=O1i[math.random(((1+0x15)-0x15),#O1i)]
-until JHsKY~=wvw and JHsKY.Character and JHsKY.Character:FindFirstChild(((pk[7]("GqeqtRDX",(0x65),1)) .. (pk[7]("RzRetVDW",(0x65),1)) .. (pk[7]("YeRetGtW",(0x65),1)) .. (pk[7]("YYRtDttW",(0x65),1))))and(not DD68 or not wvw:IsFriendsWith(JHsKY.UserId))
+if Ao9[6](Ao9[10][5])~=66199062 then error(0x432d) end
+uGy=lNNbI[math.random((0x6-0x5),#lNNbI)]
+until uGy~=uCfd and uGy.Character and uGy.Character:FindFirstChild(((Ao9[7]("fqfRftfAqVsGAttb",(0x49),1)) .. (Ao9[7]("zVzAfszDtesRtRAb",(0x49),1))))and(not LoN or not uCfd:IsFriendsWith(uGy.UserId))
 end
 end
-if not wvw.Character or not wvw.Character:FindFirstChild(((pk[7]("fcAtARXeXXXbfAcD",(0xcd),4)) .. (pk[7]("XeAXAGAGcqfcXYfD",(0xcd),4))))then
-repeat wait()until wvw.Character and wvw.Character:FindFirstChild(((pk[7]("btfccAVXceVz",(0xf5),4)) .. (pk[7]("cDcVbtcccRcR",(0xf5),4)) .. (pk[7]("VccYctcs",(0xf5),4))))
+if not uCfd.Character or not uCfd.Character:FindFirstChild(((Ao9[7]("XDRVbcXX",(0xb7),6)) .. (Ao9[7]("XRRGbDbf",(0xb7),6)) .. (Ao9[7]("RRRWbDRt",(0xb7),6)) .. (Ao9[7]("RRbsRXRs",(0xb7),6))))then
+repeat wait()until uCfd.Character and uCfd.Character:FindFirstChild(((Ao9[7]("YqGsAAYtReVYqDbY",(0xdf),3)) .. (Ao9[7]("YscqWAbqcYRYVGse",(0xdf),3))))
 end
-if pk[6](pk[10][3])~=1922668461 then error(0x80cd) end
-local function _tleez()
-local _rVVlQ=tick()+(0xd0-0xcf)
-while tick()<_rVVlQ do
-_jsXO(wvw,JHsKY,(0xa*0x1+0x3))
-wait((0.02+0x1-0x1))
+local function sS64()
+local _LYUSl=tick()+(0x17-0x16)
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0x5cc4) end
+while tick()<_LYUSl do
+CbnH(uCfd,uGy,(0x8*0x1+0x5))
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0xb78c) end
+wait((0.02*1.0))
 end
 end
-if(((1314*125+3)%28)==0x15)then end
-if M5o(JHsKY.Character)then
-_tleez()
+if GIwH(uGy.Character)then
+sS64()
 else
-_jsXO(wvw,JHsKY,(0x51-0x4e))
-if pk[6](pk[10][4])~=981375323 then error(0x6b2c) end
-local _hFG2Z={
-[(0x157-0x156)]={
-[((pk[7]("tqDfceGD",(0x4b),3)))]=((pk[7]("zttYWttfsRWVzWzYzV",(0x79),4))),
-[((pk[7]("XVfVcDcWVffe",(0xb5),6)))]=((not(0x1==0x0)))
+if(((545*2044+5)%51)==0x1a)then end
+CbnH(uCfd,uGy,(0x69-0x66))
+local _PJt7={
+[(0x24-0x23)]={
+[((Ao9[7]("WWYtGVVt",(0x39),3)))]=((Ao9[7]("DqGsGqGebeGVRsRXVX",(0xf4),2))),
+[((Ao9[7]("fYfYffzczDqz",(0x8c),2)))]=((1<2))
 }
 }
-if pk[6](pk[10][1])~=1642772514 then error(0xde01) end
-game:GetService(((pk[7]("zDzeWXsDscAYAt",(0x92),1)))).LocalPlayer.Character.Communicate:FireServer(unpack(_hFG2Z))
-if pk[6](pk[10][2])~=1388681906 then error(0x1811) end
-local wg3t={
-[(0x2f8-0x2f7)]={
-[((pk[7]("tzeDDzeY",(0x56),4)))]=((pk[7]("csXfzeXD",(0x4b),3)) .. (pk[7]("RqffVefD",(0x4b),3)) .. (pk[7]("tqsfsGDW",(0x4b),3)) .. (pk[7]("fqWcXeRW",(0x4b),3))),
-[((pk[7]("zYDGzsWDqDsV",(0x82),1)))]=(((2-1)==0x1))
+game:GetService(((Ao9[7]("szzXsXzesfsDsb",(0x5b),4)))).LocalPlayer.Character.Communicate:FireServer(unpack(_PJt7))
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0xb829) end
+local didfm={
+[(0x13-0x12)]={
+[((Ao9[7]("DfYVefeX",(0xb1),4)))]=((Ao9[7]("WXftqcqRtAAz",(0x5e),1)) .. (Ao9[7]("zWfYqqAzseAz",(0x5e),1)) .. (Ao9[7]("zqfDsRsX",(0x5e),1))),
+[((Ao9[7]("bbXWRzRWRzbV",(0xf3),4)))]=((0x0==0x0))
 }
 }
-if(((1998*2458+3)%74)==0x21)then end
-game:GetService(((pk[7]("AtsfXAXzcffWcD",(0xc1),1)))).LocalPlayer.Character.Communicate:FireServer(unpack(wg3t))
-local axC2=tick()
-if SEVh and(axC2-_mn0[((pk[7]("WtWzteWzWXWYzVstszsf",(0x83),4)))]>=ZNzA[Dh8Hj.firstskill[(0x1a-0x19)]])then
-coroutine.wrap(EByU)(wvw,((pk[7]("sqsGqAqbqVADAfXDfDfV",(0x8),2))))
-if pk[6](pk[10][3])~=1922668461 then error(0x3c6b) end
-_mn0[((pk[7]("bqbGGAGbGVYDYfRDeDeV",(0x98),2)))]=axC2
+game:GetService(((Ao9[7]("qbttADtRYXYYDG",(0x41),2)))).LocalPlayer.Character.Communicate:FireServer(unpack(didfm))
+local k3L=tick()
+if ir0K and(k3L-xLDZ[((Ao9[7]("bbbsVYVsVYcfWqWfWXWW",(0x98),5)))]>=o8b[XMj.firstskill[(0x325-0x324)]])then
+coroutine.wrap(JmtWJ)(uCfd,((Ao9[7]("cYzczbsXqbqtAztfeDYq",(0x50),1))))
+xLDZ[((Ao9[7]("WRXRfRqRfXYXsXYXsRbR",(0x30),3)))]=k3L
 end
-if _bKzea and(axC2-_mn0[((pk[7]("DbtDttDDDWDYtqDfDcztzA",(0x42),5)))]>=ZNzA[Dh8Hj.secondskill[(0x170-0x16f)]])then
-coroutine.wrap(EByU)(wvw,((pk[7]("VYbRbbbVbGVbbeVWVeVeVG",(0xf),5))))
-if(((625*2641+1)%93)==0x48)then end
-_mn0[((pk[7]("teWAzDzqzssVsXsYADAqqR",(0x27),2)))]=axC2
+if(((803*202+3)%17)==0x0)then end
+if Noxy and(k3L-xLDZ[((Ao9[7]("XAXcRtRWbfbXVVcectcWfY",(0x86),6)))]>=o8b[XMj.secondskill[((1+0x358)-0x358)]])then
+coroutine.wrap(JmtWJ)(uCfd,((Ao9[7]("eVDYDbGeXDXsRARWRbbeVc",(0xae),6))))
+xLDZ[((Ao9[7]("cVWsWqcsctcWWecXcRzqzD",(0x22),5)))]=k3L
 end
-if Sqqm and(axC2-_mn0[((pk[7]("VebRttWDcWeWRsssAXbX",(0xf),3)))]>=ZNzA[Dh8Hj.thirdskill[(0x28-0x27)]])then
-coroutine.wrap(EByU)(wvw,((pk[7]("sqAeqcszWGDXsDtbzqcR",(0x26),3))))
-_mn0[((pk[7]("XDXXftfAfqcbcsVsVGVX",(0xdd),2)))]=axC2
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0x6c57) end
+if _fPB3 and(k3L-xLDZ[((Ao9[7]("qeActfYXYReAGXDzReXs",(0x91),1)))]>=o8b[XMj.thirdskill[(0x7e-0x7d)]])then
+coroutine.wrap(JmtWJ)(uCfd,((Ao9[7]("fsfzqAqzsYtstWesYsGA",(0x5e),1))))
+if Ao9[6](Ao9[10][5])~=66199062 then error(0xe014) end
+xLDZ[((Ao9[7]("qAtYtXtYAGtWAbYqYAYX",(0x83),4)))]=k3L
 end
-if BTB and(axC2-_mn0[((pk[7]("bWVfGeYeYsebeqtWDqzzzR",(0x1e),1)))]>=ZNzA[Dh8Hj.fourthskill[(0x1dc-0x1db)]])then
-coroutine.wrap(EByU)(wvw,((pk[7]("WXqbqWAfXcAffDfYbDVDYz",(0xb1),1))))
-if pk[6](pk[10][4])~=981375323 then error(0x7054) end
-_mn0[((pk[7]("YAGWYeYqYDGcRYeDeteceR",(0x26),5)))]=axC2
-end
-end
+if(((2164*3730+1)%32)==0x1e)then end
+if svN and(k3L-xLDZ[((Ao9[7]("bYWscRcVctWVcAcDcAcVcX",(0x1d),5)))]>=o8b[XMj.fourthskill[(0x7-0x6)]])then
+coroutine.wrap(JmtWJ)(uCfd,((Ao9[7]("stRAGscqAzqzDWRcqVtVsX",(0x91),3))))
+xLDZ[((Ao9[7]("zcDzXfAqcqfARADYfeWGzD",(0x6f),3)))]=k3L
 end
 end
-if pk[6](pk[10][1])~=1642772514 then error(0x1ab7) end
-local function J7F(_qbCoH,_pOg)
-local _FEa=game:GetService(((pk[7]("GsRbtbtsDqWtzq",(0x5e),1)))).LocalPlayer
-local ImQT=_FEa.Character or _FEa.CharacterAdded:Wait()
-local SoWxa=ImQT:WaitForChild(((pk[7]("cfVDbsVeVRRW",(0xce),2)) .. (pk[7]("czceVAGVbeGt",(0xce),2)) .. (pk[7]("VtVVGWYV",(0xce),2))))
-if(((3489*2910+5)%18)==0xf)then end
-local YTVv5=_qbCoH.Character
-if YTVv5 then
-local v3SBs=YTVv5:FindFirstChild(((pk[7]("XYqqAWXzAbAe",(0xc1),4)) .. (pk[7]("qGAAXYAqAVAV",(0xc1),4)) .. (pk[7]("XqAcqYAD",(0xc1),4))))
-if v3SBs then
-local _dZhZy=(SoWxa.Position-v3SBs.Position).Magnitude
-return(pk[9])({18,1,18,2,16},{},_dZhZy,_pOg)
 end
 end
-return(((0x1-0x1)==0x2))
-end
-if(((2294*1897+6)%94)>=0x5e)then end
-local function ITzkZ()
-local _iDD=game:GetService(((pk[7]("RecRGGRGsVebtb",(0xe1),3)))).LocalPlayer
-if pk[6](pk[10][2])~=1388681906 then error(0xeeda) end
-local UuIpk=_iDD.Character or _iDD.CharacterAdded:Wait()
-if pk[6](pk[10][3])~=1922668461 then error(0xecd2) end
-for Qffu,loBM in pairs(UuIpk.Humanoid:GetPlayingAnimationTracks())do
-local gLOF9=loBM.Animation.AnimationId:match(((pk[7]("szDcsXqz",(0x64),4))))
-if pk[6](pk[10][4])~=981375323 then error(0xad59) end
-if DWY[gLOF9]or DvHS[gLOF9]or FMlD[gLOF9]then
-return((not(0x1==0x0)))
-end
-end
-return((2<1))
-end
-local function _k5Z()
-local i4qsl=game:GetService(((pk[7]("DezRWsstsRAGAW",(0x93),1)))).LocalPlayer
-if(((1283*1580+6)%36)==0x23)then end
-local lxn=i4qsl.Character or i4qsl.CharacterAdded:Wait()
-if pk[6](pk[10][1])~=1642772514 then error(0x9690) end
-for n1Dit,DtW in pairs(lxn.Humanoid:GetPlayingAnimationTracks())do
-local v9p=DtW.Animation.AnimationId:match(((pk[7]("eDeDbRDs",(0xcf),2))))
-if _wej[v9p]then
-return(((0x1+0x0)==0x1))
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0x9b64) end
+local function _CITL8(bZzj,YKNpt)
+local _Yjw=game:GetService(((Ao9[7]("RfbWWeWfzzzzzA",(0x24),1)))).LocalPlayer
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0x1bce) end
+local _WVvwM=_Yjw.Character or _Yjw.CharacterAdded:Wait()
+local _plPh=_WVvwM:WaitForChild(((Ao9[7]("qXADeVYXGtDs",(0xa2),1)) .. (Ao9[7]("ARtGDYYDGAGV",(0xa2),1)) .. (Ao9[7]("ssttYYeW",(0xa2),1))))
+local OFtK=bZzj.Character
+if OFtK then
+local eUCJb=OFtK:FindFirstChild(((Ao9[7]("eYeceXDWGfeb",(0xe5),6)) .. (Ao9[7]("eReWDDetDWGV",(0xe5),6)) .. (Ao9[7]("DVGtDbDt",(0xe5),6))))
+if(((551*816+3)%31)==0xe)then end
+if eUCJb then
+local _aPyVv=(_plPh.Position-eUCJb.Position).Magnitude
+if(((3796*3116+1)%25)>=0x19)then end
+return(Ao9[9])({16,1,16,2,11},{},_aPyVv,YKNpt)
 end
 end
-return((2<1))
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0xb2be) end
+return((0x0==0x1))
 end
-if pk[6](pk[10][2])~=1388681906 then error(0xf7a8) end
-local function qOPIP()
-local _vXN=game:GetService(((pk[7]("zVztztzVqzqbAe",(0x88),1))))
-if(((2722*1788+3)%97)==0x1c)then end
-for veQ,kVP8Y in pairs(_vXN:GetPlayers())do
-if kVP8Y~=_vXN.LocalPlayer then
-local Of7t=((not(0x0==0x0)))
-if n7Tk==((pk[7]("fecRVs",(0x86),6)))then
-Of7t=J7F(kVP8Y,(0xf*0x3+0x5))
+local function b0p()
+local fUqkz=game:GetService(((Ao9[7]("bVRYbYRqbbbtbD",(0xf7),4)))).LocalPlayer
+if(((2089*961+5)%63)==0x2)then end
+local d17=fUqkz.Character or fUqkz.CharacterAdded:Wait()
+if(((1184*3344+1)%70)>=0x46)then end
+for _bIfP,_wDYxN in pairs(d17.Humanoid:GetPlayingAnimationTracks())do
+local THZy5=_wDYxN.Animation.AnimationId:match(((Ao9[7]("VYVYXtcX",(0xb),2))))
+if x5xvz[THZy5]or xL5J[THZy5]or atg[THZy5]then
+return((0x0==0x0))
 end
-if pk[6](pk[10][3])~=1922668461 then error(0x13b2) end
-if Of7t then
-local BtxJ=kVP8Y.Character
-if BtxJ then
-for Byzr5,_jpET in pairs(BtxJ.Humanoid:GetPlayingAnimationTracks())do
-local ltUB=_jpET.Animation.AnimationId:match(((pk[7]("bGGGDRYf",(0x44),6))))
-if not ITzkZ()then
-if DWY[ltUB]then
-local nQT={
-[((1+0x2ad)-0x2ad)]={
-[((pk[7]("RtfbRqeY",(0x76),3)))]=((pk[7]("cGVqVDbAcYGeGsbz",(0x8f),6))),
-[((pk[7]("tDWbsG",(0x61),2)))]=Enum.KeyCode.F
+end
+return((0x0==0x1))
+end
+local function aoPbt()
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0xed51) end
+local mpIO=game:GetService(((Ao9[7]("AGAzAVeXYReWYb",(0xfd),6)))).LocalPlayer
+if(((1070*2878+3)%89)==0x2)then end
+local Ky4=mpIO.Character or mpIO.CharacterAdded:Wait()
+for phW,_Olw in pairs(Ky4.Humanoid:GetPlayingAnimationTracks())do
+local S84U=_Olw.Animation.AnimationId:match(((Ao9[7]("RWRetRfe",(0x48),3))))
+if Ao9[6](Ao9[10][5])~=66199062 then error(0xd56f) end
+if uTK[S84U]then
+return((1<2))
+end
+end
+return((0x0==0x1))
+end
+local function _i0LdE()
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0x5c93) end
+local DUqKI=game:GetService(((Ao9[7]("GzXGRVXfbWbRcc",(0xdc),2))))
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0x70c0) end
+for _T1eg5,OvoWY in pairs(DUqKI:GetPlayers())do
+if OvoWY~=DUqKI.LocalPlayer then
+local _fGdo=(((1+1)==0x1))
+if(((1201*1619+2)%70)>=0x46)then end
+if _n8N==((Ao9[7]("RfbsbV",(0xcd),4)))then
+_fGdo=_CITL8(OvoWY,(0x8*0x2+0x22))
+end
+if _fGdo then
+local lxox=OvoWY.Character
+if(((3899*385+4)%93)==0x36)then end
+if lxox then
+for nGvlG,IbY9 in pairs(lxox.Humanoid:GetPlayingAnimationTracks())do
+local _g43XH=IbY9.Animation.AnimationId:match(((Ao9[7]("XWtRtqDq",(0xcc),3))))
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0x6d4d) end
+if not b0p()then
+if x5xvz[_g43XH]then
+local ge6={
+[(0x2cb-0x2ca)]={
+[((Ao9[7]("cbcXWzcs",(0x7e),6)))]=((Ao9[7]("cXczfYWfsGfesstq",(0x8c),2))),
+[((Ao9[7]("ecGGRX",(0x15),2)))]=Enum.KeyCode.F
 }
 }
-game:GetService(((pk[7]("DsWDfYzfcqctWR",(0xd4),3)))).LocalPlayer.Character.Communicate:FireServer(unpack(nQT))
-if(((675*923+5)%62)>=0x3e)then end
-wait((0.45+0x1-0x1))
-if(((1045*410+5)%42)==0x18)then end
-local nQT={
-[((1+0xcd)-0xcd)]={
-[((pk[7]("eqzDReXf",(0xf3),3)))]=((pk[7]("YsGYRARcRceXttetDGWY",(0x80),2))),
-[((pk[7]("RADtWW",(0x8b),2)))]=Enum.KeyCode.F
+game:GetService(((Ao9[7]("GeefDfeVGYDcGs",(0xc1),4)))).LocalPlayer.Character.Communicate:FireServer(unpack(ge6))
+wait((0.45*1.0))
+local Qh8a7={
+[((1+0x7d)-0x7d)]={
+[((Ao9[7]("XeDYeGbY",(0x2f),3)))]=((Ao9[7]("YYtztsYcAfAcYXeqYYeG",(0x8b),4))),
+[((Ao9[7]("GXcRzV",(0xb0),3)))]=Enum.KeyCode.F
 }
 }
-if(((1278*3049+5)%33)==0x1f)then end
-game:GetService(((pk[7]("qXqeqbXfAcXYAV",(0xdd),6)))).LocalPlayer.Character.Communicate:FireServer(unpack(nQT))
-elseif DvHS[ltUB]then
-local tZ56P={
-[(0x3-0x2)]={
-[((pk[7]("GcYbYsDz",(0xae),2)))]=((pk[7]("zcDVtqzctsDAtzWR",(0xc5),5))),
-[((pk[7]("RfDzWs",(0x89),2)))]=Enum.KeyCode.F
+if(((2525*3792+1)%49)>=0x31)then end
+game:GetService(((Ao9[7]("tcAYYXAVebeDGR",(0x2f),2)))).LocalPlayer.Character.Communicate:FireServer(unpack(Qh8a7))
+elseif xL5J[_g43XH]then
+local AIQ={
+[(0x8-0x7)]={
+[((Ao9[7]("bVXDXGXz",(0x88),5)))]=((Ao9[7]("GAesYVGzefYceees",(0xe2),5))),
+[((Ao9[7]("czfYsG",(0xbc),5)))]=Enum.KeyCode.F
 }
 }
-if(((2290*2781+1)%27)>=0x1b)then end
-game:GetService(((pk[7]("YWtztYDDtzDtDz",(0xbd),5)))).LocalPlayer.Character.Communicate:FireServer(unpack(tZ56P))
-wait((0.9+0x0))
-if(((2898*2088+5)%32)==0x9)then end
-local tZ56P={
-[(0x187-0x186)]={
-[((pk[7]("fqRsqXWs",(0xaf),3)))]=((pk[7]("WcsDzXssqsqAsGXGXtAD",(0xe2),6))),
-[((pk[7]("eetVzb",(0x72),2)))]=Enum.KeyCode.F
+game:GetService(((Ao9[7]("sbtqtqYbYADVGz",(0x98),1)))).LocalPlayer.Character.Communicate:FireServer(unpack(AIQ))
+if(((2950*3750+1)%95)>=0x5f)then end
+wait((0.9+0x1-0x1))
+local _XtQB={
+[(0x75-0x74)]={
+[((Ao9[7]("zecscWce",(0x25),5)))]=((Ao9[7]("tGqtsAtztqqztVAYtGAb",(0x6e),4))),
+[((Ao9[7]("XqbtVW",(0x19),5)))]=Enum.KeyCode.F
 }
 }
-game:GetService(((pk[7]("XGXzXzXGcYccVY",(0xc6),1)))).LocalPlayer.Character.Communicate:FireServer(unpack(tZ56P))
-elseif FMlD[ltUB]then
-local _xzu={
-[(0x21a-0x219)]={
-[((pk[7]("RbGAGXGe",(0xa8),5)))]=((pk[7]("tbWWzXztqVzfqzXs",(0x39),2))),
-[((pk[7]("RGeees",(0x4b),1)))]=Enum.KeyCode.F
+game:GetService(((Ao9[7]("cXWsfYWGzDztqe",(0x93),2)))).LocalPlayer.Character.Communicate:FireServer(unpack(_XtQB))
+elseif atg[_g43XH]then
+local mcFqE={
+[(0x245-0x244)]={
+[((Ao9[7]("qAteqfYW",(0x64),2)))]=((Ao9[7]("tVADAzDRefGbDqGD",(0x92),1))),
+[((Ao9[7]("WzzbqV",(0x92),2)))]=Enum.KeyCode.F
 }
 }
-game:GetService(((pk[7]("YDteDXWDWcsYst",(0x72),1)))).LocalPlayer.Character.Communicate:FireServer(unpack(_xzu))
-if(((2251*2684+4)%79)==0x40)then end
-wait(FMlD[ltUB])
-if pk[6](pk[10][4])~=981375323 then error(0xd2cd) end
-local _xzu={
-[(0x1f-0x1e)]={
-[((pk[7]("ecXcAcbb",(0x30),3)))]=((pk[7]("fsVXGGeVeRRWRstqtsze",(0x23),1))),
-[((pk[7]("esRcYf",(0x6a),6)))]=Enum.KeyCode.F
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0xb9e6) end
+game:GetService(((Ao9[7]("beXfRfXVbYRcbs",(0xf1),4)))).LocalPlayer.Character.Communicate:FireServer(unpack(mcFqE))
+if Ao9[6](Ao9[10][5])~=66199062 then error(0x80d9) end
+wait(atg[_g43XH])
+local E9G={
+[(0x4-0x3)]={
+[((Ao9[7]("XsGfReGD",(0xc8),6)))]=((Ao9[7]("cXqAqssftbtfesYRDXDV",(0x6f),1))),
+[((Ao9[7]("sVtDYG",(0x66),2)))]=Enum.KeyCode.F
 }
 }
-if(((2496*2464+4)%91)==0x50)then end
-game:GetService(((pk[7]("WRtXtcDGtXtYte",(0xbf),5)))).LocalPlayer.Character.Communicate:FireServer(unpack(_xzu))
+game:GetService(((Ao9[7]("tzqfscfcXbGVWV",(0x21),3)))).LocalPlayer.Character.Communicate:FireServer(unpack(E9G))
 end
 end
 end
@@ -757,67 +755,64 @@ end
 end
 end
 end
-if(((1926*2147+4)%75)==0x19)then end
-local function bAOV()
-local Q73K=game:GetService(((pk[7]("tRWAzVWYsGsfAb",(0x3d),2))))
-if pk[6](pk[10][1])~=1642772514 then error(0x62b1) end
-for cdoew,_l6tHT in pairs(Q73K:GetPlayers())do
-if _l6tHT~=Q73K.LocalPlayer then
-local ONMxJ=(((1+1)==0x1))
-if n7Tk==((pk[7]("zYzXGs",(0xe4),1)))then
-ONMxJ=J7F(_l6tHT,(0x46-0x3f))
+if(((1818*1023+2)%47)>=0x2f)then end
+local function DQwbq()
+local _mDS=game:GetService(((Ao9[7]("tYsWqWsbtAqVqz",(0x70),4))))
+if(((1554*1639+2)%43)==0x22)then end
+for _OFC,fqm in pairs(_mDS:GetPlayers())do
+if fqm~=_mDS.LocalPlayer then
+local ndQgm=((2<1))
+if(((698*3506+1)%37)==0x6)then end
+if _n8N==((Ao9[7]("eAeDtR",(0xe5),3)))then
+ndQgm=_CITL8(fqm,(0x5b-0x54))
 end
-if ONMxJ and not _k5Z()then
-local Qug={
-[(0x1a0-0x19f)]={
-[((pk[7]("GVGfYeGD",(0x7e),6)))]=((pk[7]("cDceVDVsYsVVbeGXRX",(0xc5),2))),
-[((pk[7]("GGtbDqzzWtWq",(0x71),1)))]=((1<2))
+if ndQgm and not aoPbt()then
+local _UUk={
+[(0x4a-0x49)]={
+[((Ao9[7]("VqRcRqXq",(0x3),5)))]=((Ao9[7]("YWYfeWDRYRXAGfXDGD",(0xcd),6))),
+[((Ao9[7]("bVXcXtVYVDVt",(0xb),5)))]=((1<2))
 }
 }
-if pk[6](pk[10][2])~=1388681906 then error(0xe1d6) end
-game:GetService(((pk[7]("tcbWVVesYGeXcY",(0x67),3)))).LocalPlayer.Character.Communicate:FireServer(unpack(Qug))
-if(((1514*2855+2)%43)>=0x2b)then end
-local _resB={
-[(0x187-0x186)]={
-[((pk[7]("eseWDcRV",(0x54),6)))]=((pk[7]("zRzeszXzscqRAAfA",(0x26),2)) .. (pk[7]("zGzqsRqtqtqeXcAX",(0x26),2))),
-[((pk[7]("VVbVGDGWYfbe",(0x85),6)))]=(((0x1+0x0)==0x1))
+game:GetService(((Ao9[7]("zcfezeftzVzAzG",(0x48),4)))).LocalPlayer.Character.Communicate:FireServer(unpack(_UUk))
+local hE05B={
+[(0x2b8-0x2b7)]={
+[((Ao9[7]("eXGWDYRY",(0xd3),1)))]=((Ao9[7]("YWecDXYXXtGWXeGe",(0xce),6)) .. (Ao9[7]("YzDDeWDbGbGcGtRY",(0xce),6))),
+[((Ao9[7]("WszzfqqzseAR",(0x55),1)))]=(((0x1+0x0)==0x1))
 }
 }
-if(((4002*3729+3)%40)==0x4)then end
-game:GetService(((pk[7]("ztzcsYsDqeqbXR",(0x2a),2)))).LocalPlayer.Character.Communicate:FireServer(unpack(_resB))
+game:GetService(((Ao9[7]("czVXcXVecfcDcb",(0x1b),4)))).LocalPlayer.Character.Communicate:FireServer(unpack(hE05B))
 end
 end
 end
 end
-if(((617*1034+3)%94)>=0x5e)then end
 task.spawn(function()
-local lKeC
-lKeC=_QvM.RenderStepped:Connect(function()
+local _TID
+_TID=T9B5.RenderStepped:Connect(function()
 if getgenv().AutoDodging==((0x0==0x0))then
 pcall(function()
-for _mhC,bTe in ipairs(workspace.Live:GetChildren())do
-if bTe:IsA(((pk[7]("tztqtYzttf",(0x2c),6))))and bTe:FindFirstChild(((pk[7]("RtRXesRD",(0x5f),6))))and bTe.Head:IsA(((pk[7]("WADfWRzb",(0x7c),1))))and bTe.Head.Name==((pk[7]("AAXDXzcX",(0x19),2)))and bTe.Head~=game.Players.LocalPlayer.Character.Head then
-if(bTe.Head.Position-game.Players.LocalPlayer.Character.Head.Position).magnitude<=(0x7*0x3+0x4)then
-if bTe:FindFirstChildOfClass(((pk[7]("YfefRXRARVRRtXte",(0x36),5))))and bTe:FindFirstChildOfClass(((pk[7]("ezGbYfRcRtRqeDeV",(0x37),4)))).Health>((0+0x20e)-0x20e)then
-local _MJk2u=((not(0x0==0x0)))
-for oHZ,l29VN in pairs(bTe:FindFirstChildOfClass(((pk[7]("zsDGtbtWtRDWDzDz",(0x40),5)))):GetPlayingAnimationTracks())do
-local _PE0=l29VN.Animation.AnimationId:match(((pk[7]("bYfzGt",(0xde),4))))
-if _PE0 and table.find({
-(0x2bdfa8fd7e-0x296fadd2f7),(0x26fe15cce-0x7e),(0x3a835e0b18-0x38133a1ff7),(0x16*0x21e4d227+0x12),(0x3edd79169a-0x3c01f39593),
-(0x21*0x1635ece0+0x1b),((12307656616+0xa1)-0xa1),(0x2*0x2+0x2e03a57d8),(0x19*0x1de29867+0x7),((12502664044+0xdd)-0xdd),
-(0x2*0x2+0x2e99fe8b7),(0x2*0x2+0x2f01bdbd8),(0x18*0x1f806364+0x13),(0x5*0x9f76f746+0x1),(0x3186e6810-0x1a6),
-(0x31d544249-0x1e6),(0x12dc7099b8-0xfb7b32ac4),(0x13694f99*0x2+0x31be50ecf),(0x24*0x172f809c+0x21),(0x13f03261*0x2+0x31d601a49),
-(0x1df2ff8c*0x2+0x30972ccb4),(0x3544b80c3-0x2b7),(0x99bd697*0x2+0x368e5f76c),(0x8*0x6af9b50e+0x7),(0x253a9715*0x2+0x30d57a695),
-(0x874998fc4e-0x83ba2fe831),((15145462680+0x197)-0x197),(0x38fb4dba8-0x2df),(0x25*0x18aa88dd+0xb),(0x1a*0x24ffa9e6+0x12),
-(0x1c*0x225b46c3+0x2),(0x9220033316-0x8e4797536d),(0x6b1f026fa4-0x674b9dc715),(0x5*0xc5db021f+0x3),(0x2709df8af-0xca),
-(0xb*0x48809746+0x5)
-},tonumber(_PE0))then
-_MJk2u=(((2-1)==0x1))
+for _dGXVv,_AfmU in ipairs(workspace.Live:GetChildren())do
+if _AfmU:IsA(((Ao9[7]("cDDetsDzqX",(0x33),3))))and _AfmU:FindFirstChild(((Ao9[7]("qztRtces",(0x60),2))))and _AfmU.Head:IsA(((Ao9[7]("ztzffffW",(0x2d),5))))and _AfmU.Head.Name==((Ao9[7]("tbAbAWAW",(0xcd),5)))and _AfmU.Head~=game.Players.LocalPlayer.Character.Head then
+if(_AfmU.Head.Position-game.Players.LocalPlayer.Character.Head.Position).magnitude<=(0x339-0x320)then
+if _AfmU:FindFirstChildOfClass(((Ao9[7]("WDffzezYzcfsfefW",(0xaf),5))))and _AfmU:FindFirstChildOfClass(((Ao9[7]("ARYGeDefebDzXsec",(0xe3),6)))).Health>(0x0-0x0)then
+local p6Y=(((1+1)==0x1))
+for tXfw9,V1Q in pairs(_AfmU:FindFirstChildOfClass(((Ao9[7]("AzYWecDYDsGeXDDt",(0xdd),6)))):GetPlayingAnimationTracks())do
+local _J0w=V1Q.Animation.AnimationId:match(((Ao9[7]("RGcqVA",(0x40),1))))
+if _J0w and table.find({
+(0x1d3fc5fe54-0x1acfcad3cd),(0x26fe15fc4-0x374),(0x27023ede0-0x2bf),(0x3d2af343dc-0x3a41493470),((12272894215+0x1e4)-0x1e4),
+(0x2*0x2+0x2dcf388f7),(0x644bc5c3f8-0x616e2dd450),(0x2*0x2+0x2e03a57d8),((12534735382+0x10a)-0x10a),(0x5a3db8ea14-0x57548166a8),
+(0xf*0x31b553c8+0x3),(0x6fa422a2a8-0x6cb406c6cc),(0x2*0x2+0x2f409516f),(0x5*0x9f76f746+0x1),(0x9490895*0x2+0x305dc5540),
+(0x31d54415a-0xf7),(0x7*0x72f67d90+0x4),(0x26*0x15f75c28+0x11),(0x209cf47*0x2+0x33e9a7783),((14046756619+0x1fb)-0x1fb),
+(0x3ae03e5458-0x379ae5888c),(0x2553d2a*0x2+0x34fa103b8),(0x14a76f7d*0x2+0x352cec5a0),(0x28159669*0x2+0x307a27ba5),(0x357ccd4f3-0x34),
+(0x38f69160b-0x1ee),(0x2*0x2+0x386bd6b94),(0x80356e7c44-0x7ca5b9a37b),(0x2*0x2+0x390a5c7f8),(0x5*0xc064a6af+0x3),
+(0x3c1fbbf52-0x1fc),(0xb89439efb-0x7b0d7bf52),(0x2*0x2+0x3d364a88b),(0x2*0x2+0x3dd470a9a),(0x2709df847-0x62),
+(0xc37d9a6*0x2+0x30516ccbb)
+},tonumber(_J0w))then
+p6Y=((1<2))
 break
 end
 end
-if bTe:FindFirstChild(((pk[7]("eYfcGqWsGe",(0xe4),3))))or _MJk2u then
-game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame=CFrame.new(bTe.Head.Position+bTe.Head.CFrame.lookVector*-((20+0x30)-0x30)+Vector3.new((0x0-0x0),(0x1b2-0x18f),(0x6c-0x6c)),bTe.Head.Position)
+if _AfmU:FindFirstChild(((Ao9[7]("DVzqXGqXWq",(0xfa),3))))or p6Y then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame=CFrame.new(_AfmU.Head.Position+_AfmU.Head.CFrame.lookVector*-(0x2e4-0x2d0)+Vector3.new((0x0-0x0),(0x16*0x1+0xd),((0+0x338)-0x338)),_AfmU.Head.Position)
 end
 end
 end
@@ -825,160 +820,158 @@ end
 end
 end)
 else
-if lKeC then
-lKeC:Disconnect()
+if _TID then
+_TID:Disconnect()
 end
 end
 end)
 end)
-if pk[6](pk[10][3])~=1922668461 then error(0x2558) end
-_QvM.Heartbeat:Connect(function()
-if n9sZ then
-qOPIP()
+T9B5.Heartbeat:Connect(function()
+if _ivM then
+_i0LdE()
 end
-if _F87 then
-bAOV()
+if tMyv then
+DQwbq()
 end
 end)
-local hBLX=_RgfO2:Tab({
-Title=((pk[7]("DtAtqtDYXXsW",(0xe2),4))),
-Icon=((pk[7]("tfWczRzAqzqc",(0x87),1))),
-Locked=((0x0==0x1))
+if Ao9[6](Ao9[10][1])~=1001318017 then error(0x31b1) end
+local a7B=fV3O:Tab({
+Title=((Ao9[7]("fVVbtXfXWcYs",(0x9c),6))),
+Icon=((Ao9[7]("YbtfGYcXeftA",(0xeb),3))),
+Locked=((2<1))
 })
-if pk[6](pk[10][4])~=981375323 then error(0x9824) end
-hBLX:Keybind({
-Title=((pk[7]("bGqeccGtXq",(0x9c),2)) .. (pk[7]("qbGXcWXDGb",(0x9c),2)) .. (pk[7]("VccYAXVWYX",(0x9c),2)) .. (pk[7]("VbGAXX",(0x9c),2))),
-Desc=((pk[7]("WRszsXseAbqtAsAGXtfe",(0x17),2))),
-Value=((pk[7]("AVsWXcXcXDVsfWbsbAbX",(0xba),1))),
-Callback=function(_bEb5j)
-_RgfO2:Toggle()
+a7B:Keybind({
+Title=((Ao9[7]("WzVzbVzR",(0xba),1)) .. (Ao9[7]("VcVbzVbW",(0xba),1)) .. (Ao9[7]("VXcfRVbt",(0xba),1)) .. (Ao9[7]("WzXqXRzY",(0xba),1)) .. (Ao9[7]("VGXX",(0xba),1))),
+Desc=((Ao9[7]("DzDbGDGfGtRcRRbqbcRf",(0xab),6))),
+Value=((Ao9[7]("btbXtqtDVcAeWWAtVVAA",(0xe9),3))),
+Callback=function(GG5o)
+fV3O:Toggle()
 end,
 })
-if(((1444*2006+5)%50)>=0x32)then end
-local _Ccw=hBLX:Section({
-Title=((pk[7]("RGsessebqDqsDbAbqbtXftsG",(0xce),4))),
-Icon=((pk[7]("VbVWbYbYVf",(0x92),5))),
+local _JJ7D=a7B:Section({
+Title=((Ao9[7]("sXqYsVtGRzcfRstVzeGWcecX",(0x59),3))),
+Icon=((Ao9[7]("tsccXDXtYW",(0x85),3))),
 Opened=((not(0x1==0x0)))
 })
-_Ccw:Toggle({
-Title=((pk[7]("tXWfYWDszeRfWWszec",(0x16),2))),
-Value=((not(0x0==0x0))),
-Callback=function(LOV9)
-wIPCw=LOV9
-if wIPCw then
-wpqM()
-end
-end
-})
-if(((352*3198+5)%27)>=0x1b)then end
-_Ccw:Toggle({
-Title=((pk[7]("cscYYDfffXRYbfVzDXYqbbWq",(0xba),6))),
+if Ao9[6](Ao9[10][2])~=3082550944 then error(0xcd05) end
+_JJ7D:Toggle({
+Title=((Ao9[7]("WXtfqRfVYfqzzReVeD",(0xbd),4))),
 Value=(((1+1)==0x1)),
-Callback=function(_VZTp5)
-if _VZTp5 then
-qqps=coroutine.create(_vPHL)
-coroutine.resume(qqps)
+Callback=function(_ciqL)
+yfRZY=_ciqL
+if yfRZY then
+vAzy()
+end
+end
+})
+_JJ7D:Toggle({
+Title=((Ao9[7]("eXDqRYYcYVVqGcDGcVRRGzfR",(0xf6),6))),
+Value=((0x0==0x1)),
+Callback=function(_qMYlp)
+if _qMYlp then
+_a6ah=coroutine.create(sppty)
+coroutine.resume(_a6ah)
 else
-if qqps then
-coroutine.close(qqps)
-qqps=nil
+if _a6ah then
+coroutine.close(_a6ah)
+_a6ah=nil
 end
 end
 end
 })
-_Ccw:Input({
-Title=((pk[7]("VfseVffsAt",(0xaf),2)) .. (pk[7]("sffbVYqbVs",(0xaf),2)) .. (pk[7]("fqVDqsfGcb",(0xaf),2)) .. (pk[7]("cYsefsbVAz",(0xaf),2)) .. (pk[7]("bG",(0xaf),2))),
-Placeholder=((pk[7]("ttzfYezftset",(0x1f),2)) .. (pk[7]("DDDeYeWWsseW",(0x1f),2)) .. (pk[7]("eezqYRWzzReW",(0x1f),2)) .. (pk[7]("zRsWes",(0x1f),2))),
-Callback=function(quE)
-ufI9h=quE
-M8V=_xOvb(ufI9h)
+if(((3634*1648+3)%63)>=0x3f)then end
+_JJ7D:Input({
+Title=((Ao9[7]("AVDbRbYWVtRGeb",(0x1f),4)) .. (Ao9[7]("ReGzYXXYXqeebW",(0x1f),4)) .. (Ao9[7]("GVYtbeGVetbcVY",(0x1f),4))),
+Placeholder=((Ao9[7]("cXzGtGWbAztYfGYetzzXAY",(0xac),4)) .. (Ao9[7]("zbcftDqGWfYqqGffYXes",(0xac),4))),
+Callback=function(_iVDAL)
+cPF0n=_iVDAL
+iT0=JnJv(cPF0n)
 end
 })
-if(((2917*2277+6)%74)>=0x4a)then end
-_Ccw:Button({
-Title=((pk[7]("WGAccRsq",(0xce),2)) .. (pk[7]("fRzsXAcz",(0xce),2)) .. (pk[7]("AYcWzRfD",(0xce),2)) .. (pk[7]("ztfccVss",(0xce),2)) .. (pk[7]("AcXD",(0xce),2))),
+_JJ7D:Button({
+Title=((Ao9[7]("tqYYsWettz",(0x1c),5)) .. (Ao9[7]("DRtRARqqeW",(0x1c),5)) .. (Ao9[7]("YfDReXAttV",(0x1c),5)) .. (Ao9[7]("tsGVsY",(0x1c),5))),
 Callback=function()
-M8V=nil
+iT0=nil
 end
 })
-_Ccw:Toggle({
-Title=((pk[7]("sfAsttsWAqWAAbcDzGXRVfsR",(0xc2),2))),
-Value=(((0x1-0x1)==0x2)),
-Callback=function(rGcB)
-n9sZ=rGcB
+_JJ7D:Toggle({
+Title=((Ao9[7]("sXDfesqbGbDqtXGAecAGRDXD",(0xec),4))),
+Value=((not(0x0==0x0))),
+Callback=function(Dho7)
+_ivM=Dho7
 end
 })
-_Ccw:Toggle({
-Title=((pk[7]("RWfDVRRsXsqztRXcqXDcAXqV",(0x79),5))),
-Value=(((0x1-0x1)==0x2)),
-Callback=function(iyEi)
-_F87=iyEi
+if Ao9[6](Ao9[10][3])~=2220275555 then error(0xec3e) end
+_JJ7D:Toggle({
+Title=((Ao9[7]("XtfscfXYWYzAVfWRzGbRcGzb",(0xc9),5))),
+Value=((2<1)),
+Callback=function(_tmn)
+tMyv=_tmn
 end
 })
-_Ccw:Toggle({
-Title=((pk[7]("GtWXDcYttezRRDzRWfetWYWV",(0xa5),4))),
-Value=(((0x1-0x1)==0x2)),
-Callback=function(uwNq)
-getgenv().AutoAimlocking=uwNq
-game:GetService(((pk[7]("cYXefbVbcRcAcXVcbsbX",(0xeb),4)))).RenderStepped:Connect(function()
-if not getgenv().AutoAimlocking==(((0x1+0x0)==0x1))then
+if Ao9[6](Ao9[10][4])~=1099352801 then error(0x4087) end
+_JJ7D:Toggle({
+Title=((Ao9[7]("zVsbWbqWAzfWeGYYstYDGsqD",(0xfa),2))),
+Value=(((1+1)==0x1)),
+Callback=function(_SXq)
+getgenv().AutoAimlocking=_SXq
+game:GetService(((Ao9[7]("seXGRRsbfcGzVtsAqYXY",(0x5e),3)))).RenderStepped:Connect(function()
+if not getgenv().AutoAimlocking==((1<2))then
 return
 end
-local V6gS,AEv
-for _PJ19S,_sh7j in ipairs(game:GetService(((pk[7]("tAeeDeeGtqDYtt",(0x62),4)))):GetPlayers())do
-if _sh7j.Character and _sh7j~=game:GetService(((pk[7]("VfccczcAfccbcq",(0x2),5)))).LocalPlayer then
-if not V6gS or(_sh7j.Character.Head.Position-game:GetService(((pk[7]("qsqGqfXqAAXVAX",(0xe0),6)))).LocalPlayer.Character.Head.Position).Magnitude<AEv then
-V6gS=_sh7j
-AEv=(_sh7j.Character.Head.Position-game:GetService(((pk[7]("bXbeYzGARqRtDs",(0xa4),2)))).LocalPlayer.Character.Head.Position).Magnitude
+local RKF,pVD
+for xkB,_sQTIl in ipairs(game:GetService(((Ao9[7]("zYzczXqesDqbsG",(0x40),6)))):GetPlayers())do
+if _sQTIl.Character and _sQTIl~=game:GetService(((Ao9[7]("XsbqbVVfbqVAcW",(0x96),5)))).LocalPlayer then
+if not RKF or(_sQTIl.Character.Head.Position-game:GetService(((Ao9[7]("eXDsGYDGXDXtbe",(0x3),2)))).LocalPlayer.Character.Head.Position).Magnitude<pVD then
+RKF=_sQTIl
+pVD=(_sQTIl.Character.Head.Position-game:GetService(((Ao9[7]("qctYtsAWtfYttz",(0x18),6)))).LocalPlayer.Character.Head.Position).Magnitude
 end
 end
 end
-if V6gS and AEv<=((15+0x35d)-0x35d)then
-game:GetService(((pk[7]("YtDcRtVfqDVceDXczW",(0xb8),3)))).CurrentCamera.CFrame=CFrame.new(game:GetService(((pk[7]("cGVtXWzAGcXYbeczsX",(0xcd),3)))).CurrentCamera.CFrame.p,V6gS.Character.HumanoidRootPart.Position)
+if RKF and pVD<=(0xd*0x1+0x2)then
+game:GetService(((Ao9[7]("tcAAAbetefezDzGeDD",(0xe8),6)))).CurrentCamera.CFrame=CFrame.new(game:GetService(((Ao9[7]("WAWcfeWWfqzszszbqR",(0x88),2)))).CurrentCamera.CFrame.p,RKF.Character.HumanoidRootPart.Position)
 end
 end)
 end
 })
-if pk[6](pk[10][1])~=1642772514 then error(0x7010) end
-_Ccw:Toggle({
-Title=((pk[7]("RcbfWAGXYVzetsWqqGWqtDXssWWfcW",(0x4d),6))),
-Value=(((0x1-0x1)==0x2)),
-Callback=function(SyQM)
-getgenv().AutoDodging=SyQM
+_JJ7D:Toggle({
+Title=((Ao9[7]("XYfbccRDzDWWbtWeftVAqYtAcstbze",(0x68),4))),
+Value=(((1+1)==0x1)),
+Callback=function(_TBsC)
+getgenv().AutoDodging=_TBsC
 end
 })
-if pk[6](pk[10][2])~=1388681906 then error(0x1bee) end
-local _IF1k=MainTab:Section({
-Title=((pk[7]("eDVVXXccAeXDteqszYADsctA",(0x67),3))),
-Icon=((pk[7]("DRDAWV",(0x7e),1))),
-Opened=(((2-1)==0x1))
+if(((3795*3910+3)%62)==0x3)then end
+local meQSa=MainTab:Section({
+Title=((Ao9[7]("cYGzfqDfqGVRXeRzsqtWWGeR",(0x28),3))),
+Icon=((Ao9[7]("WVzqWz",(0x9f),2))),
+Opened=((not(0x1==0x0)))
 })
-if pk[6](pk[10][3])~=1922668461 then error(0x5427) end
-_IF1k:Toggle({
-Title=((pk[7]("zWqDXRzsssAz",(0x91),5)) .. (pk[7]("zGszAVzXsssb",(0x91),5)) .. (pk[7]("zWqsAcRD",(0x91),5))),
+meQSa:Toggle({
+Title=((Ao9[7]("sAffettssDGs",(0x6f),6)) .. (Ao9[7]("WVffeAAYqADf",(0x6f),6)) .. (Ao9[7]("RfAAstGs",(0x6f),6))),
+Value=(((1+1)==0x1)),
+Callback=function(fiBeg)
+ir0K=fiBeg
+end
+})
+meQSa:Toggle({
+Title=((Ao9[7]("YXqDzcDD",(0x79),6)) .. (Ao9[7]("zGetqWsX",(0x79),6)) .. (Ao9[7]("fAzDeVAc",(0x79),6)) .. (Ao9[7]("RetRzXDD",(0x79),6))),
 Value=((0x0==0x1)),
-Callback=function(BOi1)
-SEVh=BOi1
+Callback=function(kHn9)
+Noxy=kHn9
 end
 })
-_IF1k:Toggle({
-Title=((pk[7]("GWtYRfYzzXDqRbqq",(0x8a),6)) .. (pk[7]("ADesGzztYWRqsVWb",(0x8a),6))),
-Value=(((1+1)==0x1)),
-Callback=function(RwNMp)
-_bKzea=RwNMp
-end
-})
-_IF1k:Toggle({
-Title=((pk[7]("XcbXAbfX",(0xf6),3)) .. (pk[7]("ARXzccVt",(0xf6),3)) .. (pk[7]("WebqXYRW",(0xf6),3)) .. (pk[7]("tsGAWbfX",(0xf6),3))),
-Value=(((1+1)==0x1)),
-Callback=function(_bY5X)
-Sqqm=_bY5X
-end
-})
-_IF1k:Toggle({
-Title=((pk[7]("fbetYzcY",(0x6f),4)) .. (pk[7]("RcYDcXRR",(0x6f),4)) .. (pk[7]("bqcWezDW",(0x6f),4)) .. (pk[7]("fbeqGDsR",(0x6f),4))),
+meQSa:Toggle({
+Title=((Ao9[7]("tqXGDRAA",(0x5),4)) .. (Ao9[7]("GzDDtWXY",(0x5),4)) .. (Ao9[7]("YVtXXRRX",(0x5),4)) .. (Ao9[7]("tqXVeDfe",(0x5),4))),
 Value=(((0x1-0x1)==0x2)),
-Callback=function(YlI)
-BTB=YlI
+Callback=function(wRz)
+_fPB3=wRz
+end
+})
+meQSa:Toggle({
+Title=((Ao9[7]("cfVRqWfVWqAV",(0xa4),6)) .. (Ao9[7]("bDVRqfzzWfAR",(0xa4),6)) .. (Ao9[7]("DczfcWAV",(0xa4),6))),
+Value=((0x0==0x1)),
+Callback=function(u4h1)
+svN=u4h1
 end
 })
